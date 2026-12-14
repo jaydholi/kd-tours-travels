@@ -37,7 +37,7 @@ export default function App() {
   const [name,setName] = useState('');
   const [mobile,setMobile] = useState('');
   const [details,setDetails] = useState('');
-  const sendEnquiry = (e: FormEvent) => {
+  const sendEnquiry = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const msg = `Hello KD Tours & Travels, I would like to enquire about a trip.%0AName: ${encodeURIComponent(name)}%0AMobile: ${encodeURIComponent(mobile || 'Not provided')}%0AService: ${encodeURIComponent(service)}%0ADetails: ${encodeURIComponent(details || 'Please contact me.')}`;
     window.open(`https://wa.me/${phone1}?text=${msg}`,'_blank','noopener,noreferrer');
