@@ -22,3 +22,13 @@ footer{background:#080808;color:white;padding:34px 0 18px;border-top:1px solid #
 
 .brand-image{display:block;width:245px;height:66px;object-fit:contain;object-position:left center}
 @media(max-width:720px){.brand-image{width:205px;height:58px}}
+
+/* Premium homepage hero refinement */
+.hero-bg{overflow:hidden;background:radial-gradient(ellipse at 78% 48%,#ff7a0030 0%,transparent 34%),radial-gradient(ellipse at 92% 12%,#ffffff0b 0%,transparent 28%),linear-gradient(112deg,#050505 0%,#090909 54%,#050505 100%)}
+.hero-bg:before{content:'';position:absolute;width:min(66vw,820px);aspect-ratio:1;border:1px solid #ff7a0022;border-radius:50%;right:-13%;top:50%;transform:translateY(-50%);box-shadow:0 0 0 42px #ff7a0008,0 0 0 96px #ffffff05,0 0 110px #ff7a0010;pointer-events:none}
+.hero-bg:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,#050505ed 34%,#05050570 68%,#050505b8 100%),radial-gradient(#ffffff12 .65px,transparent .65px);background-size:auto,9px 9px;mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 100%)}
+.hero-grid{z-index:1}
+.hero-visual{isolation:isolate}
+.hero-visual:before{content:'';position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1px solid #ff7a002b;box-shadow:0 0 0 22px #ff7a0008,0 0 80px #ff7a0015;pointer-events:none}
+.hero-visual:after{content:'';position:absolute;inset:12% 2%;background:radial-gradient(ellipse at center,#ff7a0012,transparent 62%);z-index:-1;pointer-events:none}
+@media(max-width:720px){.hero-bg:before{width:115vw;right:-42%;top:65%}.hero-bg:after{background:linear-gradient(180deg,#050505 0%,#050505e8 48%,#0505059c 100%),radial-gradient(#ffffff10 .6px,transparent .6px);background-size:auto,9px 9px;mask-image:none}.hero-visual:before{width:88%}}
