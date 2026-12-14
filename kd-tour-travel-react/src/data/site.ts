@@ -48,3 +48,11 @@ export const destinations = [
   { title: 'Aina Mahal', ...photo('Aina Mahal 01.jpg'), alt: 'Aina Mahal in Bhuj', text: 'The palace of mirrors in Bhuj, known for its ornate interiors.' },
   { title: 'Vijay Vilas Palace', ...photo('Vijay Vilas Palace.jpg'), alt: 'Vijay Vilas Palace near Mandvi', text: 'A royal summer palace near Mandvi with domes and carved stonework.' },
 ];
+
+/**
+ * Real KD photos. Put the file in public/photos/ and set its path here,
+ * e.g. hero: '/photos/innova.png'. Until then the built-in artwork is shown.
+ */
+export const ownPhotos: { hero?: string; vehicles: Partial<Record<VehicleKind, string>> } = {
+  vehicles: {},
+};

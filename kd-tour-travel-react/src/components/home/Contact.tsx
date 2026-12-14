@@ -1,9 +1,15 @@
 import { useState, type FormEvent } from 'react';
-import { MessageCircle, Phone } from 'lucide-react';
-import { services, wa, newTab, TEL_MAIN, TEL_ALT, PHONE_MAIN, PHONE_ALT } from '../../data/site';
+import { MapPin, MessageCircle, Phone, User } from 'lucide-react';
+import { services, photo, wa, newTab, TEL_MAIN, TEL_ALT, PHONE_MAIN, PHONE_ALT } from '../../data/site';
+import Photo from '../common/Photo';
+import SectionHead from '../common/SectionHead';
+
+const desert = photo('White salt desert at Rann of Kutch.jpg', 2000);
+const trips = ['One Way', 'Round Trip', 'Local Rental', 'Tour Package'];
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', mobile: '', service: services[0].title, details: '' });
+  const [trip, setTrip] = useState(trips[0]);
+  const [form, setForm] = useState({ pickup: '', drop: '', date: '', time: '', name: '', mobile: '', service: services[0].title });
   const bind = (key: keyof typeof form) => ({
     name: key,
     value: form[key],
@@ -13,50 +19,61 @@ export default function Contact() {
   const send = (e: FormEvent) => {
     e.preventDefault();
     const message = [
-      'Hello KD Tours & Travels, I would like to enquire about a trip.',
-      `Name: ${form.name}`,
-      `Mobile: ${form.mobile || 'Not provided'}`,
+      'Hello KD Tours & Travels, I would like to book a trip.',
+      `Trip type: ${trip}`,
       `Service: ${form.service}`,
-      `Details: ${form.details || 'Please contact me.'}`,
+      `Pickup: ${form.pickup}`,
+      `Drop: ${form.drop || 'To be discussed'}`,
+      `Date: ${form.date || 'To be discussed'} ${form.time}`.trim(),
+      `Name: ${form.name}`,
+      `Mobile: ${form.mobile}`,
     ].join('\n');
     window.open(wa(message), '_blank', 'noopener,noreferrer');
   };
 
+  const cards = [
+    [Phone, 'Call or WhatsApp', <a href={TEL_MAIN}>{PHONE_MAIN}</a>],
+    [Phone, 'Alternate number', <a href={TEL_ALT}>{PHONE_ALT}</a>],
+    [User, 'Contact person', 'Chandrakant'],
+    [MessageCircle, 'WhatsApp booking', <a href={wa('Hello KD Tours & Travels, I have a travel enquiry.')} {...newTab}>Send us your route</a>],
+    [MapPin, 'Location', 'Meghpar – Kutch, Gujarat, India'],
+  ] as const;
+
   return (
-    <section className="section contact" id="contact" aria-labelledby="contact-title">
-      <div className="container contact-grid">
-        <div>
-          <h2 id="contact-title">Your Kutch Journey Starts Here.</h2>
-          <p className="lead">
-            Planning a trip to Bhuj, Kutch or anywhere in Gujarat? Contact KD Tours &amp; Travels and let us help you plan your
-            journey.
-          </p>
-          <div className="actions">
-            <a className="btn btn-dark" href={TEL_MAIN}><Phone size={18} aria-hidden="true" /> Call Now</a>
-            <a className="btn btn-white" href={wa('Hello KD Tours & Travels, I have a travel enquiry.')} {...newTab}>
-              <MessageCircle size={18} aria-hidden="true" /> WhatsApp Us
-            </a>
-          </div>
-          <address>
-            Contact: Chandrakant<br />
-            <a href={TEL_MAIN}>{PHONE_MAIN}</a> (phone and WhatsApp)<br />
-            <a href={TEL_ALT}>{PHONE_ALT}</a> (alternate)<br />
-            Meghpar – Kutch, Gujarat, India
-          </address>
+    <section className="section inquiry" id="contact" aria-labelledby="contact-title">
+      <Photo src={desert.src} alt="White salt desert of Kutch" />
+      <a className="credit inquiry-credit" href={desert.credit} {...newTab}>Photo: Wikimedia Commons</a>
+      <div className="container">
+        <SectionHead id="contact-title" title="Your Kutch Journey" accent="Starts Here." text="Planning a trip to Bhuj, Kutch or anywhere in Gujarat? Contact KD Tours & Travels and let us help you plan your journey." />
+        <div className="split contact">
+          <ul className="contact-cards">
+            {cards.map(([Icon, label, value]) => (
+              <li className="card" key={label}>
+                <span className="icon"><Icon size={20} aria-hidden="true" /></span>
+                <div><span>{label}</span><strong>{value}</strong></div>
+              </li>
+            ))}
+          </ul>
+          <form className="card booking" onSubmit={send}>
+            <div className="tabs" role="group" aria-label="Trip type">
+              {trips.map((t) => (
+                <button type="button" key={t} aria-pressed={trip === t} onClick={() => setTrip(t)}>{t}</button>
+              ))}
+            </div>
+            <label>Pickup city<input {...bind('pickup')} placeholder="Bhuj" required /></label>
+            <label>Drop city<input {...bind('drop')} placeholder="Ahmedabad" /></label>
+            <label>Pickup date<input {...bind('date')} type="date" /></label>
+            <label>Pickup time<input {...bind('time')} type="time" /></label>
+            <label>Your name<input {...bind('name')} autoComplete="name" required /></label>
+            <label>Mobile number<input {...bind('mobile')} type="tel" autoComplete="tel" required /></label>
+            <label className="wide">
+              Service
+              <select {...bind('service')}>{services.map((s) => <option key={s.title}>{s.title}</option>)}</select>
+            </label>
+            <button className="btn btn-green wide" type="submit"><MessageCircle size={18} aria-hidden="true" /> Book on WhatsApp</button>
+            <small className="wide">Your enquiry opens in WhatsApp. No payment is collected on this website.</small>
+          </form>
         </div>
-        <form className="enquiry" onSubmit={send}>
-          <label>Your name<input {...bind('name')} autoComplete="name" required /></label>
-          <label>Mobile number<input {...bind('mobile')} type="tel" autoComplete="tel" /></label>
-          <label>
-            Service required
-            <select {...bind('service')}>
-              {services.map((s) => <option key={s.title}>{s.title}</option>)}
-            </select>
-          </label>
-          <label>Trip details<textarea {...bind('details')} placeholder="Travel date, destination, number of travellers" /></label>
-          <button className="btn btn-orange" type="submit">Send Enquiry on WhatsApp</button>
-          <small>Your enquiry opens in WhatsApp. No payment is collected on this website.</small>
-        </form>
       </div>
     </section>
   );

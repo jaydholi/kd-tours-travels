@@ -1,6 +1,7 @@
 import { Component, Suspense, lazy, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { wa, newTab } from '../../data/site';
+import { MapPin, MessageCircle, Phone, Route, Users } from 'lucide-react';
+import { wa, newTab, TEL_MAIN, ownPhotos } from '../../data/site';
 import VehicleArt from '../common/VehicleArt';
 
 const Scene3D = lazy(() => import('../Scene3D'));
@@ -21,6 +22,13 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 
+const highlights = [
+  [Route, 'Nine travel services', 'Taxi, rental, tours and groups'],
+  [MapPin, 'Bhuj, Kutch & Gujarat', 'Based in Meghpar, Kutch'],
+  [Users, 'Solo to group travel', 'Cars to mini bus'],
+  [MessageCircle, 'Direct WhatsApp booking', 'Talk to Chandrakant'],
+] as const;
+
 function hasWebGL() {
   try {
     const gl = document.createElement('canvas').getContext('webgl2');
@@ -37,7 +45,7 @@ export default function Hero() {
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
-      <div className="hero-horizon" aria-hidden="true" />
+      <div className="hero-road" aria-hidden="true" />
       <div className="container hero-grid">
         <motion.div
           className="hero-copy"
@@ -45,20 +53,25 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h1 id="hero-title">Explore Kutch &amp; Gujarat in Comfort and Style.</h1>
           <p className="hero-tagline">Your Journey, Our Responsibility.</p>
+          <h1 id="hero-title">
+            Explore Kutch &amp; Gujarat <span>in Comfort and Style.</span>
+          </h1>
           <p className="hero-text">
             Discover Bhuj, Kutch and Gujarat with comfortable, safe and reliable travel services from KD Tours &amp; Travels.
           </p>
           <div className="actions">
             <a className="btn btn-orange" href="#services">Explore Our Services</a>
-            <a className="btn btn-ghost" href={wa('Hello KD Tours & Travels, I would like to plan a trip.')} {...newTab}>
-              WhatsApp Enquiry
+            <a className="btn btn-dark" href={TEL_MAIN}><Phone size={17} aria-hidden="true" /> Call Now</a>
+            <a className="btn btn-green" href={wa('Hello KD Tours & Travels, I would like to plan a trip.')} {...newTab}>
+              <MessageCircle size={17} aria-hidden="true" /> WhatsApp Enquiry
             </a>
           </div>
         </motion.div>
         <div className="hero-visual">
-          {webgl ? (
+          {ownPhotos.hero ? (
+            <img className="hero-photo" src={ownPhotos.hero} alt="KD Tours & Travels vehicle" />
+          ) : webgl ? (
             <SceneBoundary>
               <Suspense fallback={<Fallback />}>
                 <Scene3D animate={!reduce} onLost={() => setWebgl(false)} />
@@ -69,6 +82,14 @@ export default function Hero() {
           )}
         </div>
       </div>
+      <ul className="container highlights">
+        {highlights.map(([Icon, title, text]) => (
+          <li key={title}>
+            <Icon size={24} aria-hidden="true" />
+            <div><strong>{title}</strong><span>{text}</span></div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

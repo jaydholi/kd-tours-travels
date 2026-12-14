@@ -1,37 +1,36 @@
+import { Check } from 'lucide-react';
 import { enquire, newTab, type VehicleKind } from '../../data/site';
-import VehicleArt from '../common/VehicleArt';
+import Vehicle from '../common/Vehicle';
+import SectionHead from '../common/SectionHead';
 
-const fleet: { title: string; art: VehicleKind; text: string }[] = [
-  { title: 'Cars', art: 'sedan', text: 'For city rides, transfers and outstation trips.' },
-  { title: 'SUVs', art: 'suv', text: 'For families and longer road journeys across Kutch.' },
-  { title: 'Tempo Traveller', art: 'traveller', text: 'For friends and families travelling together in Kutch.' },
-  { title: 'Force Urbania', art: 'urbania', text: 'Force Urbania rental for premium group travel in Gujarat.' },
-  { title: 'Mini Bus', art: 'bus', text: 'For larger groups, events and group tours.' },
+const fleet: { title: string; art: VehicleKind; points: string[] }[] = [
+  { title: 'Cars', art: 'sedan', points: ['City rides', 'Airport and station transfers', 'Outstation trips'] },
+  { title: 'SUVs', art: 'suv', points: ['Family travel', 'Longer road journeys', 'Kutch sightseeing'] },
+  { title: 'Tempo Traveller', art: 'traveller', points: ['Friends and families', 'Excursions', 'Kutch group tours'] },
+  { title: 'Force Urbania', art: 'urbania', points: ['Premium group travel', 'Weddings and functions', 'Gujarat road journeys'] },
+  { title: 'Mini Bus', art: 'bus', points: ['Larger groups', 'Events', 'Group tours'] },
 ];
 
 export default function Fleet() {
   return (
-    <section className="section fleet" id="fleet" aria-labelledby="fleet-title">
+    <section className="section" id="fleet" aria-labelledby="fleet-title">
       <div className="container">
-        <header className="section-head">
-          <h2 id="fleet-title">Our Fleet</h2>
-          <p>Tell us your group size and route, and we will confirm which vehicle suits the trip.</p>
-        </header>
-        <ul className="fleet-list">
+        <SectionHead id="fleet-title" title="Choose a Vehicle That Fits" accent="Your Journey" text="Tell us your group size and route, and we will confirm which vehicle suits the trip." />
+        <div className="fleet">
           {fleet.map((v) => (
-            <li key={v.title}>
-              <div className="stage"><VehicleArt kind={v.art} label={v.title} /></div>
-              <div>
+            <article className="card vehicle" key={v.title}>
+              <div className="stage"><Vehicle kind={v.art} label={v.title} /></div>
+              <div className="vehicle-body">
                 <h3>{v.title}</h3>
-                <p>{v.text}</p>
+                <ul>
+                  {v.points.map((p) => <li key={p}><Check size={16} aria-hidden="true" />{p}</li>)}
+                </ul>
+                <a className="btn btn-orange" href={enquire(`the ${v.title} option`)} aria-label={`Book ${v.title} on WhatsApp`} {...newTab}>Book Now</a>
               </div>
-              <a className="btn btn-line" href={enquire(`the ${v.title} option`)} aria-label={`Enquire about ${v.title}`} {...newTab}>
-                Enquire
-              </a>
-            </li>
+            </article>
           ))}
-        </ul>
-        <p className="note">Illustrations are indicative. Vehicle availability and specifications are confirmed at enquiry.</p>
+        </div>
+        <p className="note">Vehicle availability and specifications are confirmed at enquiry.</p>
       </div>
     </section>
   );

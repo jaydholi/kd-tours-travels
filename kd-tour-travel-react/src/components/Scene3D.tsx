@@ -92,7 +92,7 @@ function Vehicle() {
   );
   useEffect(() => () => Object.values(geo).forEach((g) => g.dispose()), [geo]);
 
-  const paint = <meshPhysicalMaterial color="#eef0f2" metalness={0.6} roughness={0.3} clearcoat={1} clearcoatRoughness={0.08} />;
+  const paint = <meshPhysicalMaterial color="#e4e7eb" metalness={0.7} roughness={0.24} clearcoat={1} clearcoatRoughness={0.08} />;
   const gloss = <meshPhysicalMaterial color="#05070a" metalness={0.6} roughness={0.06} clearcoat={1} />;
   const trim = <meshStandardMaterial color="#0d0e0f" roughness={0.55} metalness={0.3} />;
 
@@ -237,7 +237,7 @@ export default function Scene3D({ animate, onLost }: { animate: boolean; onLost:
           <Lightformer intensity={2.2} color="#f47721" position={[-6, 1.5, -1]} rotation={[0, Math.PI / 2, 0]} scale={[6, 1.5, 1]} />
         </Environment>
         <Rig animate={animate} />
-        <ContactShadows position={[0, 0.005, 0]} opacity={0.75} scale={9} blur={2.2} far={2.4} color="#000000" />
+        <ContactShadows position={[0, 0.005, 0]} opacity={0.45} scale={9} blur={2.2} far={2.4} color="#000000" />
       </Canvas>
     </div>
   );
