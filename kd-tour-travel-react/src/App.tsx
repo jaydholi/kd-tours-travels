@@ -15,8 +15,8 @@ import {
   MessageCircle,
   ChevronRight,
 } from 'lucide-react';
-import Brand from './components/Brand';
 import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
 import Scene3D from './components/Scene3D';
 
 const phone1 = '917621813464';
@@ -565,23 +565,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer>
-        <div className="container footer-top">
-          <Brand />
-          <div className="footer-tagline">
-            TRAVEL WELL.
-            <br />
-            <em>LIVE THE JOURNEY.</em>
-          </div>
-          <a className="back-top" href="#home">
-            BACK TO TOP ↑
-          </a>
-        </div>
-        <div className="container footer-bottom">
-          <span>© {new Date().getFullYear()} KD TOURS & TRAVELS · MEGHPAR – KUTCH</span>
-          <span>TOURS • TRAVELS • TRANSPORTATION</span>
-        </div>
-      </footer>
+      <Footer />
 
       <a
         className="floating-wa"

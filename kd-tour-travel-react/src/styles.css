@@ -85,3 +85,39 @@ footer{background:#080808;color:white;padding:34px 0 18px;border-top:1px solid #
   .nav-links>a:not(.nav-book){padding:14px 5px;border-bottom:1px solid #ffffff20;font-size:12px}
   .nav-book{display:none}
 }
+
+
+/* KD location-led hero atmosphere: dark reading area, warm Kutch-side glow */
+.hero { isolation: isolate; }
+.hero-bg {
+  background:
+    radial-gradient(ellipse at 78% 48%, #ff7a0030 0%, #ff7a0010 28%, transparent 54%),
+    linear-gradient(90deg, #050505 0%, #050505 47%, #100c08 74%, #050505 100%);
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -9%;
+  width: min(58vw, 720px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border: 1px solid #ff7a0028;
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px #ff7a0009, 0 0 0 85px #ffffff05, 0 0 100px #ff7a0012;
+  pointer-events: none;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #050505 0%, #050505e8 35%, #05050545 75%, #050505a8 100%);
+  pointer-events: none;
+}
+.hero-grid { position: relative; z-index: 2; }
+@media (max-width: 720px) {
+  .hero-bg::before { width: 115vw; right: -45%; top: 65%; }
+  .hero-bg::after {
+    background: linear-gradient(180deg, #050505 0%, #050505e8 48%, #05050570 100%);
+  }
+}
