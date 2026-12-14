@@ -2,8 +2,6 @@ import { useState, type FormEvent } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import {
   ArrowUpRight,
-  Menu,
-  X,
   Phone,
   MapPin,
   CarFront,
@@ -18,6 +16,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import Brand from './components/Brand';
+import Navbar from './components/layout/Navbar';
 import Scene3D from './components/Scene3D';
 
 const phone1 = '917621813464';
@@ -136,7 +135,6 @@ const fadeUp: Variants = {
 };
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [service, setService] = useState('Car Rental');
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -156,7 +154,6 @@ export default function App() {
     window.open(wa(message), '_blank', 'noopener,noreferrer');
   };
 
-  const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="site-shell">
@@ -171,33 +168,7 @@ export default function App() {
         </div>
       </div>
 
-      <header className="header">
-        <div className="container nav-wrap">
-          <Brand />
-          <nav className={menuOpen ? 'nav-links is-open' : 'nav-links'}>
-            {['Services', 'Destinations', 'Fleet', 'Rann Utsav', 'Contact'].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase().replace(' ', '-')}`}
-                onClick={closeMenu}
-              >
-                {item}
-              </a>
-            ))}
-          </nav>
-          <a className="nav-book" href="#contact" onClick={closeMenu}>
-            BOOK YOUR RIDE <ArrowUpRight size={15} />
-          </a>
-          <button
-            className="mobile-menu"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-        </div>
-      </header>
+      <Navbar />
 
       <main>
         <section className="hero" id="home">
