@@ -32,7 +32,7 @@ After successful deployment, add `kdtourstravels.com` and `www.kdtourstravels.co
 
 ## Brand
 
-- Orange: `#FF7A00`
+- Orange: `#F47721`
 - Black: `#000000`
 - White: `#FFFFFF`
 - Silver: `#D9D9D9`

@@ -1,20 +1,31 @@
-import { useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import Brand from '../Brand';
+import { navLinks as links, wa, newTab } from '../../data/site';
 import './Navbar.css';
 
-const links = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'Destinations', href: '#destinations' },
-  { label: 'Fleet', href: '#fleet' },
-  { label: 'Rann Utsav', href: '#rann-utsav' },
-  { label: 'Contact', href: '#contact' },
-];
+const trip = wa('Hello KD Tours & Travels, I would like to plan a trip.');
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      toggle.current?.focus();
+    };
+    const wide = window.matchMedia('(min-width: 1121px)');
+    window.addEventListener('keydown', onKey);
+    wide.addEventListener('change', closeMenu);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', closeMenu);
+    };
+  }, [menuOpen]);
 
   return (
     <header className="kd-navbar">
@@ -27,13 +38,13 @@ export default function Navbar() {
         </nav>
         <a
           className="kd-navbar-cta"
-          href="https://wa.me/917621813464?text=Hello%20KD%20Tours%20%26%20Travels%2C%20I%20would%20like%20to%20plan%20a%20trip."
-          target="_blank"
-          rel="noopener noreferrer"
+          href={trip}
+          {...newTab}
         >
-          BOOK YOUR RIDE <ArrowUpRight size={16} />
+          WhatsApp Us
         </a>
         <button
+          ref={toggle}
           className="kd-navbar-toggle"
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
@@ -52,11 +63,10 @@ export default function Navbar() {
           ))}
           <a
             className="kd-mobile-cta"
-            href="https://wa.me/917621813464?text=Hello%20KD%20Tours%20%26%20Travels%2C%20I%20would%20like%20to%20plan%20a%20trip."
-            target="_blank"
-            rel="noopener noreferrer"
+            href={trip}
+            {...newTab}
           >
-            BOOK YOUR RIDE <ArrowUpRight size={16} />
+            WhatsApp Us
           </a>
         </nav>
       )}

@@ -1,34 +1,17 @@
-import { ArrowUpRight, MapPin, Phone, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, MessageCircle } from 'lucide-react';
 import Brand from '../Brand';
+import { services, navLinks, enquire } from '../../data/site';
 import './Footer.css';
-
-const services = [
-  'Car Rental',
-  'Self Drive Car',
-  'Tempo Traveller',
-  'Force Urbania',
-  'Mini Bus',
-  'One Way Taxi',
-  'Kutch Tour Package',
-  'Rann Utsav Booking',
-  'Group Booking',
-];
-
-const enquiryLink = (service: string) =>
-  `https://wa.me/917621813464?text=${encodeURIComponent(
-    `Hello KD Tours & Travels, I would like to enquire about ${service}. Please share details.`
-  )}`;
 
 export default function Footer() {
   return (
     <footer className="kd-footer">
-      <div className="kd-footer-glow" aria-hidden="true" />
       <div className="container kd-footer-main">
         <div className="kd-footer-brand">
           <Brand />
           <p>
-            Comfortable journeys, thoughtful travel assistance and memorable
-            experiences across Kutch and Gujarat.
+            We offer comfortable, safe and reliable travel services to make your
+            trip in Bhuj, Kutch or Gujarat memorable.
           </p>
           <div className="kd-footer-location">
             <MapPin size={17} />
@@ -40,44 +23,39 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <MessageCircle size={17} /> CHAT WITH OUR TEAM <ArrowUpRight size={16} />
+            <MessageCircle size={17} /> WhatsApp Enquiry
           </a>
         </div>
 
         <nav className="kd-footer-column" aria-label="Footer quick links">
-          <h3>QUICK LINKS</h3>
-          <a href="#home">Home</a>
-          <a href="#services">Our Services</a>
-          <a href="#destinations">Destinations</a>
-          <a href="#fleet">Our Fleet</a>
-          <a href="#rann-utsav">Rann Utsav</a>
-          <a href="#contact">Contact Us</a>
+          <h3>Quick links</h3>
+          {navLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
 
         <div className="kd-footer-column kd-footer-services">
-          <h3>OUR SERVICES</h3>
-          {services.map((service) => (
-            <a key={service} href={enquiryLink(service)} target="_blank" rel="noopener noreferrer">
-              {service}
+          <h3>Our services</h3>
+          {services.map(({ title }) => (
+            <a key={title} href={enquire(title)} target="_blank" rel="noopener noreferrer">
+              {title}
             </a>
           ))}
         </div>
 
         <div className="kd-footer-column kd-footer-contact">
-          <h3>GET IN TOUCH</h3>
-          <span className="kd-footer-contact-label">CALL / WHATSAPP</span>
+          <h3>Get in touch</h3>
+          <span className="kd-footer-contact-label">Call or WhatsApp</span>
           <a href="tel:+917621813464"><Phone size={15} /> +91 76218 13464</a>
-          <span className="kd-footer-contact-label">ALTERNATE NUMBER</span>
+          <span className="kd-footer-contact-label">Alternate number</span>
           <a href="tel:+919924509219"><Phone size={15} /> +91 99245 09219</a>
-          <span className="kd-footer-contact-label">LOCATION</span>
+          <span className="kd-footer-contact-label">Location</span>
           <p>Meghpar – Kutch, Gujarat, India</p>
         </div>
       </div>
 
       <div className="container kd-footer-bottom">
         <span>© {new Date().getFullYear()} KD Tours & Travels. All rights reserved.</span>
-        <span>MEGHPAR · KUTCH · GUJARAT</span>
-        <a href="#home">BACK TO TOP ↑</a>
+        <span>Meghpar, Kutch, Gujarat</span>
+        <a href="#home">Back to top</a>
       </div>
     </footer>
   );

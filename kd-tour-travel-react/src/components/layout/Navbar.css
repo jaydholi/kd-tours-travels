@@ -1,124 +1,17 @@
-.kd-navbar {
-  position: absolute;
-  z-index: 50;
-  top: 34px;
-  left: 0;
-  right: 0;
-  color: #fff;
-  background: linear-gradient(180deg, #05050575, transparent);
-}
-
-.kd-navbar-inner {
-  min-height: 88px;
-  display: grid;
-  grid-template-columns: minmax(190px, 1fr) auto minmax(155px, 1fr);
-  align-items: center;
-  gap: 22px;
-  border-bottom: 1px solid #ffffff35;
-}
-
-.kd-navbar-inner > .brand { width: clamp(190px, 21vw, 255px); }
-.kd-navbar-inner .brand-image {
-  display: block;
-  width: 100%;
-  height: 66px;
-  object-fit: contain;
-  object-position: left center;
-}
-
-.kd-navbar-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(13px, 1.7vw, 24px);
-  white-space: nowrap;
-}
-
-.kd-navbar-links a {
-  color: #f5f5f5;
-  font-size: 12px;
-  font-weight: 700;
-  text-shadow: 0 1px 8px #0008;
-  transition: color .2s ease;
-}
-.kd-navbar-links a:hover,
-.kd-navbar-links a:focus-visible { color: #ff7a00; }
-
-.kd-navbar-cta {
-  justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 0 16px;
-  background: #ff7a00;
-  color: #080808;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: .08em;
-  white-space: nowrap;
-  transition: background .2s ease, transform .2s ease;
-}
-.kd-navbar-cta:hover { background: #ff963d; transform: translateY(-2px); }
-
+.kd-navbar { position: sticky; top: 0; z-index: 50; background: #000; color: #fff; border-bottom: 1px solid #ffffff1f; }
+.kd-navbar-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.kd-navbar-inner .brand { width: 168px; flex-shrink: 0; }
+.kd-navbar-inner .brand-image { display: block; width: 100%; height: 60px; object-fit: contain; object-position: left center; }
+.kd-navbar-links { display: flex; gap: 24px; white-space: nowrap; }
+.kd-navbar-links a { font-size: 14px; font-weight: 500; color: #d9d9d9; padding: 8px 0; }
+.kd-navbar-links a:hover { color: #f47721; }
+.kd-navbar-cta, .kd-mobile-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; background: #f47721; color: #000; font-weight: 700; font-size: 14px; white-space: nowrap; }
 .kd-navbar-toggle, .kd-mobile-panel { display: none; }
 
-@media (max-width: 1050px) {
-  .kd-navbar-inner { grid-template-columns: 180px 1fr auto; gap: 13px; }
-  .kd-navbar-inner > .brand { width: 180px; }
-  .kd-navbar-links { gap: 11px; }
-  .kd-navbar-links a { font-size: 10px; }
-  .kd-navbar-cta { padding-inline: 12px; font-size: 9px; }
-}
-
-@media (max-width: 760px) {
-  .kd-navbar { top: 32px; }
-  .kd-navbar-inner {
-    min-height: 76px;
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .kd-navbar-inner > .brand { width: 205px; }
-  .kd-navbar-inner .brand-image { height: 58px; }
+@media (max-width: 1120px) {
   .kd-navbar-links, .kd-navbar-cta { display: none; }
-  .kd-navbar-toggle {
-    display: grid;
-    place-items: center;
-    padding: 10px;
-    color: #fff;
-    background: #08080880;
-    border: 1px solid #ffffff65;
-    cursor: pointer;
-  }
-  .kd-mobile-panel {
-    position: absolute;
-    top: 76px;
-    left: 17px;
-    right: 17px;
-    display: flex;
-    flex-direction: column;
-    padding: 12px 18px 18px;
-    background: #090909f5;
-    border: 1px solid #ffffff30;
-    box-shadow: 0 18px 35px #0007;
-  }
-  .kd-mobile-panel > a {
-    padding: 14px 4px;
-    color: #fff;
-    font-size: 13px;
-    border-bottom: 1px solid #ffffff20;
-  }
-  .kd-mobile-panel .kd-mobile-cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 13px;
-    background: #ff7a00;
-    color: #080808;
-    font-weight: 900;
-    border: 0;
-  }
+  .kd-navbar-toggle { display: grid; place-items: center; width: 46px; height: 46px; background: none; color: #fff; border: 1px solid #ffffff55; cursor: pointer; }
+  .kd-mobile-panel { display: flex; flex-direction: column; position: absolute; top: 76px; left: 0; right: 0; max-height: calc(100dvh - 76px); overflow-y: auto; padding: 4px 24px 20px; background: #000; border-bottom: 2px solid #f47721; }
+  .kd-mobile-panel > a { padding: 13px 0; border-bottom: 1px solid #ffffff1f; }
+  .kd-mobile-panel .kd-mobile-cta { margin-top: 16px; border: 0; }
 }
