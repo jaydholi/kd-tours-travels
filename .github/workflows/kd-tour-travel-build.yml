@@ -1,0 +1,33 @@
+name: Build KD Tours & Travels
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "kd-tour-travel-react/**"
+      - ".github/workflows/kd-tour-travel-build.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "kd-tour-travel-react/**"
+      - ".github/workflows/kd-tour-travel-build.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kd-tour-travel-react
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: kd-tour-travel-react/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Build production site
+        run: npm run build
