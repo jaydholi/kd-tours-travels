@@ -184,12 +184,12 @@ export default function App() {
                 <span /> WELCOME TO KD TOURS & TRAVELS
               </motion.div>
               <motion.h1 variants={fadeUp}>
-                THE ROAD IS<br />
-                YOURS TO <em>EXPLORE.</em>
+                YOUR JOURNEY,<br />
+                OUR <em>RESPONSIBILITY.</em>
               </motion.h1>
               <motion.p variants={fadeUp}>
-                From the white desert of Kutch to the heart of Gujarat — travel comfortably,
-                discover freely and make every kilometre count.
+                Discover Kutch and Gujarat with comfortable, safe and reliable travel services.
+                From a local ride to a group journey, we're here to help you plan the road ahead.
               </motion.p>
               <motion.div className="hero-actions" variants={fadeUp}>
                 <a
