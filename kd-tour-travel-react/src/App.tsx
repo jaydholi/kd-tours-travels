@@ -184,10 +184,10 @@ export default function App() {
                 {item}
               </a>
             ))}
-            <a className="nav-book" href="#contact" onClick={closeMenu}>
-              BOOK YOUR RIDE <ArrowUpRight size={15} />
-            </a>
           </nav>
+          <a className="nav-book" href="#contact" onClick={closeMenu}>
+            BOOK YOUR RIDE <ArrowUpRight size={15} />
+          </a>
           <button
             className="mobile-menu"
             onClick={() => setMenuOpen(!menuOpen)}
