@@ -1,3 +1,4 @@
+import { useReveal } from '../useReveal';
 import Hero from '../components/home/Hero';
 import Services from '../components/home/Services';
 import Packages from '../components/home/Packages';
@@ -12,6 +13,7 @@ import Faq from '../components/home/Faq';
 import Contact from '../components/home/Contact';
 
 export default function Home() {
+  useReveal();
   return (
     <main id="main">
       <Hero />

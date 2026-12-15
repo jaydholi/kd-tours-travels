@@ -1,7 +1,7 @@
 import { Component, Suspense, lazy, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { MapPin, MessageCircle, Phone, Route, Users } from 'lucide-react';
-import { wa, newTab, TEL_MAIN, ownPhotos } from '../../data/site';
+import { wa, newTab, TEL_MAIN, vehiclePhotos } from '../../data/site';
 import VehicleArt from '../common/VehicleArt';
 
 const Scene3D = lazy(() => import('../Scene3D'));
@@ -42,6 +42,8 @@ function hasWebGL() {
 export default function Hero() {
   const reduce = useReducedMotion();
   const [webgl, setWebgl] = useState(hasWebGL);
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const hero = photoFailed ? undefined : vehiclePhotos.hero;
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
@@ -69,8 +71,16 @@ export default function Hero() {
           </div>
         </motion.div>
         <div className="hero-visual">
-          {ownPhotos.hero ? (
-            <img className="hero-photo" src={ownPhotos.hero} alt="KD Tours & Travels vehicle" />
+          {hero ? (
+            <motion.figure
+              className="hero-frame"
+              initial={reduce ? false : { opacity: 0, x: 160 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1.1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <img src={hero.src} alt="White Toyota Innova Crysta, representative photo" onError={() => setPhotoFailed(true)} />
+              {hero.credit && <a className="credit" href={hero.credit} {...newTab}>Photo: Wikimedia Commons</a>}
+            </motion.figure>
           ) : webgl ? (
             <SceneBoundary>
               <Suspense fallback={<Fallback />}>

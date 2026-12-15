@@ -50,9 +50,15 @@ export const destinations = [
 ];
 
 /**
- * Real KD photos. Put the file in public/photos/ and set its path here,
- * e.g. hero: '/photos/innova.png'. Until then the built-in artwork is shown.
+ * Vehicle photos. These are representative Wikimedia Commons pictures.
+ * To use KD's own, put the file in public/photos/ and set e.g. { src: '/photos/innova.jpg' }.
  */
-export const ownPhotos: { hero?: string; vehicles: Partial<Record<VehicleKind, string>> } = {
-  vehicles: {},
+type VehiclePhoto = { src: string; credit?: string };
+export const vehiclePhotos: { hero?: VehiclePhoto; fleet: Partial<Record<VehicleKind, VehiclePhoto>> } = {
+  hero: photo('Toyota Innova Crysta 2.4 Z front right.jpg', 1400),
+  fleet: {
+    sedan: photo('Maruti Suzuki Dzire VXi VVT (front).JPG', 800),
+    suv: photo('Toyota Innova Crysta.jpg', 800),
+    traveller: photo('Force Traveller Luxury.jpg', 800),
+  },
 };
