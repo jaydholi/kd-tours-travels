@@ -1,30 +1,31 @@
-import { destinations, enquire, newTab, photo } from '../../data/site';
+import { enquire, newTab, photo } from '../../data/site';
 import Photo from '../common/Photo';
-import SectionHead from '../common/SectionHead';
 
-const by = (title: string) => destinations.find((d) => d.title === title)!;
-
+const backdrop = photo('Rann of Kutch - White Desert.jpg', 1800);
 const packages = [
-  { ...photo('Somnath temple Gujarat India.jpg'), alt: 'Somnath Temple in Gujarat', title: 'Gujarat Tour Package', text: 'Temples, heritage and road trips across Gujarat, planned around your dates.' },
-  { ...by('Bhuj'), title: 'Kutch Tour Package', text: 'Bhuj, Mandvi, Kala Dungar and more in one trip.' },
-  { ...by('White Desert'), title: 'Rann Utsav Package', text: 'White Rann travel and booking assistance.' },
+  { title: 'Gujarat Tour Package', alt: 'Somnath Temple in Gujarat', ...photo('Somnath temple Gujarat India.jpg', 800) },
+  { title: 'Kutch Tour Package', alt: 'Prag Mahal palace in Bhuj', ...photo('Prag Mahal Palace Bhuj.jpg', 800) },
+  { title: 'Kutch Rann Utsav Package', alt: 'Rann Utsav in Kutch', ...photo('Rann Utsav Begins (11475093753).jpg', 800) },
 ];
 
 export default function Packages() {
   return (
-    <section className="section tinted" id="packages" aria-labelledby="packages-title">
+    <section className="section band" id="packages" aria-labelledby="packages-title">
+      <Photo src={backdrop.src} alt="" />
       <div className="container">
-        <SectionHead id="packages-title" title="Kutch & Gujarat" accent="Tour Packages" text="For families, couples and groups. Tell us where you want to go." />
-        <div className="grid-3">
+        <header className="head" id="rann-utsav">
+          <h2 id="packages-title">Tour Package</h2>
+          <p>KD Tours &amp; Travels plans tour packages for families, couples and groups.</p>
+        </header>
+        <div className="packages">
           {packages.map((p) => (
-            <article className="card package" key={p.title}>
+            <article className="package" key={p.title}>
               <div className="package-photo">
                 <Photo src={p.src} alt={p.alt} />
                 <a className="credit" href={p.credit} {...newTab}>Photo: Wikimedia Commons</a>
               </div>
               <h3>{p.title}</h3>
-              <p>{p.text}</p>
-              <a className="btn btn-orange" href={enquire(`the ${p.title}`)} {...newTab}>Enquire Now</a>
+              <a className="btn" href={enquire(`the ${p.title}`)} aria-label={`Explore the ${p.title}`} {...newTab}>Explore All</a>
             </article>
           ))}
         </div>

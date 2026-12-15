@@ -1,105 +1,76 @@
-import { Component, Suspense, lazy, useState, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { MapPin, MessageCircle, Phone, Route, Users } from 'lucide-react';
-import { wa, newTab, TEL_MAIN, vehiclePhotos } from '../../data/site';
-import VehicleArt from '../common/VehicleArt';
+import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { enquire, newTab, photo, wa } from '../../data/site';
+import Photo from '../common/Photo';
 
-const Scene3D = lazy(() => import('../Scene3D'));
-
-const Fallback = () => (
-  <div className="scene-fallback">
-    <VehicleArt kind="suv" label="SUV" />
-  </div>
-);
-
-class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? <Fallback /> : this.props.children;
-  }
-}
-
-const highlights = [
-  [Route, 'Nine travel services', 'Taxi, rental, tours and groups'],
-  [MapPin, 'Bhuj, Kutch & Gujarat', 'Based in Meghpar, Kutch'],
-  [Users, 'Solo to group travel', 'Cars to mini bus'],
-  [MessageCircle, 'Direct WhatsApp booking', 'Talk to Chandrakant'],
-] as const;
-
-function hasWebGL() {
-  try {
-    const gl = document.createElement('canvas').getContext('webgl2');
-    gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    return Boolean(gl);
-  } catch {
-    return false;
-  }
-}
+const slides = [
+  {
+    title: 'Explore Kutch & Gujarat in Comfort and Style.',
+    text: 'Your Journey, Our Responsibility. Car rental, self drive car and taxi service in Bhuj and Kutch.',
+    cta: 'Contact Us',
+    href: '#contact',
+    alt: 'White Toyota Innova Crysta, representative photo',
+    ...photo('Toyota Innova Crysta 2.4 Z front right.jpg', 1400),
+  },
+  {
+    title: 'Explore the Magic of Rann Utsav',
+    text: 'White salt, warm sunsets and the culture of Kutch. Ask us about booking and travel.',
+    cta: 'Enquire Now',
+    href: enquire('Rann Utsav'),
+    alt: 'White Rann of Kutch',
+    ...photo('White Rann of Kutch.jpg', 1400),
+  },
+  {
+    title: 'Comfortable Travel for Your Whole Group',
+    text: 'Tempo Traveller, Force Urbania and mini bus for families, friends and events.',
+    cta: 'Contact Us',
+    href: wa('Hello KD Tours & Travels, I need a vehicle for a group.'),
+    alt: 'Force Traveller, representative photo',
+    ...photo('Force Traveller Luxury.jpg', 1400),
+  },
+];
 
 export default function Hero() {
-  const reduce = useReducedMotion();
-  const [webgl, setWebgl] = useState(hasWebGL);
-  const [photoFailed, setPhotoFailed] = useState(false);
-  const hero = photoFailed ? undefined : vehiclePhotos.hero;
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const go = (step: number) => setIndex((i) => (i + step + slides.length) % slides.length);
+
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setTimeout(() => setIndex((i) => (i + 1) % slides.length), 6000);
+    return () => window.clearTimeout(timer);
+  }, [index, paused]);
 
   return (
-    <section className="hero" id="home" aria-labelledby="hero-title">
-      <div className="hero-road" aria-hidden="true" />
-      <div className="container hero-grid">
-        <motion.div
-          className="hero-copy"
-          initial={reduce ? false : { opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <p className="hero-tagline">Your Journey, Our Responsibility.</p>
-          <h1 id="hero-title">
-            Explore Kutch &amp; Gujarat <span>in Comfort and Style.</span>
-          </h1>
-          <p className="hero-text">
-            Discover Bhuj, Kutch and Gujarat with comfortable, safe and reliable travel services from KD Tours &amp; Travels.
-          </p>
-          <div className="actions">
-            <a className="btn btn-orange" href="#services">Explore Our Services</a>
-            <a className="btn btn-dark" href={TEL_MAIN}><Phone size={17} aria-hidden="true" /> Call Now</a>
-            <a className="btn btn-green" href={wa('Hello KD Tours & Travels, I would like to plan a trip.')} {...newTab}>
-              <MessageCircle size={17} aria-hidden="true" /> WhatsApp Enquiry
-            </a>
+    <section className="hero" id="home" aria-label="Highlights" aria-roledescription="carousel"
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
+      {slides.map((s, i) => {
+        const Heading = i === 0 ? 'h1' : 'h2';
+        const external = !s.href.startsWith('#');
+        return (
+          <div className={i === index ? 'slide is-active' : 'slide'} key={s.title} inert={i !== index}>
+            <div className="container slide-grid">
+              <div className="slide-copy">
+                <Heading>{s.title}</Heading>
+                <p>{s.text}</p>
+                <a className="btn" href={s.href} {...(external ? newTab : {})}>{s.cta}</a>
+              </div>
+              <figure className="slide-photo">
+                <Photo src={s.src} alt={s.alt} eager={i === 0} />
+                <a className="credit" href={s.credit} {...newTab}>Photo: Wikimedia Commons</a>
+              </figure>
+            </div>
           </div>
-        </motion.div>
-        <div className="hero-visual">
-          {hero ? (
-            <motion.figure
-              className="hero-frame"
-              initial={reduce ? false : { opacity: 0, x: 160 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1.1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <img src={hero.src} alt="White Toyota Innova Crysta, representative photo" onError={() => setPhotoFailed(true)} />
-              {hero.credit && <a className="credit" href={hero.credit} {...newTab}>Photo: Wikimedia Commons</a>}
-            </motion.figure>
-          ) : webgl ? (
-            <SceneBoundary>
-              <Suspense fallback={<Fallback />}>
-                <Scene3D animate={!reduce} onLost={() => setWebgl(false)} />
-              </Suspense>
-            </SceneBoundary>
-          ) : (
-            <Fallback />
-          )}
-        </div>
-      </div>
-      <ul className="container highlights">
-        {highlights.map(([Icon, title, text]) => (
-          <li key={title}>
-            <Icon size={24} aria-hidden="true" />
-            <div><strong>{title}</strong><span>{text}</span></div>
-          </li>
+        );
+      })}
+      <button type="button" className="arrow prev" onClick={() => go(-1)} aria-label="Previous slide"><ChevronLeft /></button>
+      <button type="button" className="arrow next" onClick={() => go(1)} aria-label="Next slide"><ChevronRight /></button>
+      <div className="dots">
+        {slides.map((s, i) => (
+          <button type="button" key={s.title} aria-label={`Show slide ${i + 1}`} aria-current={i === index} onClick={() => setIndex(i)} />
         ))}
-      </ul>
+      </div>
     </section>
   );
 }

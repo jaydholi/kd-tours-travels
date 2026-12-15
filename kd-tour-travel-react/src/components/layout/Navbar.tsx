@@ -1,75 +1,58 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react';
 import Brand from '../Brand';
-import { navLinks as links, wa, newTab } from '../../data/site';
+import { enquire, navLinks, newTab, services, wa } from '../../data/site';
 import './Navbar.css';
 
-const trip = wa('Hello KD Tours & Travels, I would like to plan a trip.');
+const menus: Record<string, string[]> = {
+  Services: services.slice(0, 6).map((s) => s.title),
+  'Tour Package': ['Gujarat Tour Package', ...services.slice(6).map((s) => s.title)],
+};
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
+  const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const close = () => setOpen(false);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      setMenuOpen(false);
+      setOpen(false);
       toggle.current?.focus();
     };
-    const wide = window.matchMedia('(min-width: 1121px)');
     window.addEventListener('keydown', onKey);
-    wide.addEventListener('change', closeMenu);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      wide.removeEventListener('change', closeMenu);
-    };
-  }, [menuOpen]);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <header className="kd-navbar">
-      <div className="container kd-navbar-inner">
+    <header className="nav">
+      <div className="container nav-inner">
         <Brand />
-        <nav className="kd-navbar-links" aria-label="Main navigation">
-          {links.map((link) => (
-            <a key={link.label} href={link.href}>{link.label}</a>
+        <nav id="nav-menu" className={open ? 'nav-menu is-open' : 'nav-menu'} aria-label="Main navigation">
+          {navLinks.map((link) => (
+            <div className="nav-item" key={link.href}>
+              <a className={link.href === '#home' ? 'nav-link active' : 'nav-link'} href={link.href} onClick={close}>
+                {link.label}
+                {menus[link.label] && <ChevronDown size={14} aria-hidden="true" />}
+              </a>
+              {menus[link.label] && (
+                <div className="nav-drop">
+                  {menus[link.label].map((item) => (
+                    <a key={item} href={enquire(item)} onClick={close} {...newTab}>{item}</a>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </nav>
-        <a
-          className="kd-navbar-cta"
-          href={trip}
-          {...newTab}
-        >
-          WhatsApp Us
+        <a className="nav-wa" href={wa('Hello KD Tours & Travels, I would like to plan a trip.')} aria-label="WhatsApp KD Tours & Travels" {...newTab}>
+          <MessageCircle size={22} aria-hidden="true" />
         </a>
-        <button
-          ref={toggle}
-          className="kd-navbar-toggle"
-          type="button"
-          onClick={() => setMenuOpen((open) => !open)}
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          aria-controls="kd-mobile-navigation"
-        >
-          {menuOpen ? <X size={23} /> : <Menu size={23} />}
+        <button ref={toggle} type="button" className="nav-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="nav-menu" onClick={() => setOpen((v) => !v)}>
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
-
-      {menuOpen && (
-        <nav id="kd-mobile-navigation" className="kd-mobile-panel" aria-label="Mobile navigation">
-          {links.map((link) => (
-            <a key={link.label} href={link.href} onClick={closeMenu}>{link.label}</a>
-          ))}
-          <a
-            className="kd-mobile-cta"
-            href={trip}
-            {...newTab}
-          >
-            WhatsApp Us
-          </a>
-        </nav>
-      )}
     </header>
   );
 }

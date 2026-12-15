@@ -1,6 +1,5 @@
-import { ArrowRight, BusFront, CalendarDays, CarFront, KeyRound, Map, Route, Users, Caravan, Bus } from 'lucide-react';
-import { services, enquire, newTab, type VehicleKind } from '../../data/site';
-import SectionHead from '../common/SectionHead';
+import { Bus, BusFront, CalendarDays, Caravan, CarFront, KeyRound, Map, Route, Users } from 'lucide-react';
+import { enquire, newTab, services, type VehicleKind } from '../../data/site';
 
 const icons: Record<VehicleKind, typeof CarFront> = {
   sedan: CarFront, suv: KeyRound, traveller: Caravan, urbania: BusFront, bus: Bus, taxi: Route, desert: Map, tent: CalendarDays, group: Users,
@@ -10,18 +9,19 @@ export default function Services() {
   return (
     <section className="section" id="services" aria-labelledby="services-title">
       <div className="container">
-        <SectionHead id="services-title" title="Travel Services for" accent="Every Journey" text="Car rental and taxi service in Bhuj and Kutch, group vehicles, tour packages and Rann Utsav booking." />
-        <div className="grid-3">
+        <header className="head">
+          <h2 id="services-title">Our Services</h2>
+          <p>Choose car rental, self drive, taxi or a group vehicle for a comfortable, safe and reliable trip in Kutch and Gujarat.</p>
+        </header>
+        <div className="services">
           {services.map((s) => {
             const Icon = icons[s.art];
             return (
-              <article className="card service" key={s.title}>
-                <span className="icon"><Icon size={24} aria-hidden="true" /></span>
+              <article className="service" key={s.title}>
+                <span className="service-icon"><Icon size={44} strokeWidth={1.4} aria-hidden="true" /></span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
-                <a className="more" href={enquire(s.title)} aria-label={`Enquire on WhatsApp about ${s.title}`} {...newTab}>
-                  Enquire on WhatsApp <ArrowRight size={16} aria-hidden="true" />
-                </a>
+                <a className="btn" href={enquire(s.title)} aria-label={`Book ${s.title} on WhatsApp`} {...newTab}>Book Now</a>
               </article>
             );
           })}

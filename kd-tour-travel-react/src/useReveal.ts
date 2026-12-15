@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 export function useReveal() {
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const items = document.querySelectorAll<HTMLElement>('main .head, main .card, main .tile, main .about-photo');
+    const items = document.querySelectorAll<HTMLElement>('main .head, main .service, main .package, main figure:not(.slide-photo)');
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
