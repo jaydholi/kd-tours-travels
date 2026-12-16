@@ -6,6 +6,9 @@ import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
 import Vehicle from '../components/common/Vehicle';
 import CtaBand from '../components/common/CtaBand';
+import Faq from '../components/common/Faq';
+import EnquiryCard from '../components/common/EnquiryCard';
+import PlacesStrip from '../components/common/PlacesStrip';
 import Contact from '../components/home/Contact';
 
 export default function ServicePage() {
@@ -46,6 +49,7 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
           <aside className="detail-side" aria-label="Vehicle">
             <div className="stage"><Vehicle kind={page.art} label={page.title} /></div>
             <p className="note">Images are representative. Availability is confirmed at enquiry.</p>
+            <EnquiryCard subject={page.title} />
           </aside>
         </div>
       </section>
@@ -59,6 +63,8 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
           </ol>
         </div>
       </section>
+      <PlacesStrip />
+      <Faq />
       <section className="section">
         <div className="container">
           <header className="head"><h2>{pkg ? 'Other packages' : 'Other services'}</h2></header>

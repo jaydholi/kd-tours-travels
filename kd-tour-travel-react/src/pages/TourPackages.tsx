@@ -6,6 +6,7 @@ import PageHero from '../components/layout/PageHero';
 import Photo from '../components/common/Photo';
 import Destinations from '../components/home/Destinations';
 import CtaBand from '../components/common/CtaBand';
+import Faq from '../components/common/Faq';
 import Contact from '../components/home/Contact';
 
 export default function TourPackages() {
@@ -33,6 +34,7 @@ export default function TourPackages() {
         <p className="note"><Link to={servicePath('Kutch Tour Package')}>See how Kutch tour packages work</Link></p>
       </section>
       <Destinations />
+      <Faq />
       <CtaBand />
       <Contact />
     </main>

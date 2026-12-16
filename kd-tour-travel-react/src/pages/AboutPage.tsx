@@ -4,6 +4,7 @@ import About from '../components/home/About';
 import WhyChooseUs from '../components/home/WhyChooseUs';
 import Fleet from '../components/home/Fleet';
 import CtaBand from '../components/common/CtaBand';
+import Faq from '../components/common/Faq';
 import Contact from '../components/home/Contact';
 
 export default function AboutPage() {
@@ -14,6 +15,7 @@ export default function AboutPage() {
       <About />
       <WhyChooseUs />
       <Fleet />
+      <Faq />
       <CtaBand />
       <Contact />
     </main>
