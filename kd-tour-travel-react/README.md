@@ -37,7 +37,7 @@ After successful deployment, add `kdtourstravels.com` and `www.kdtourstravels.co
 - White: `#FFFFFF`
 - Silver: `#D9D9D9`
 
-Brand artwork: `public/kd-brand-logo.webp` and `public/kd-brand-lockup.jpg`.
+Brand artwork: `public/kd-brand-logo.svg` (vector logo; the .webp is kept as a fallback) and `public/kd-brand-lockup.jpg`.
 
 ## Enquiries
 
