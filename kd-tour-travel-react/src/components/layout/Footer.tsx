@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="kd-footer">
       <div className="container kd-footer-main">
         <div className="kd-footer-brand">
-          <Brand />
+          <Brand onDark />
           <p>
             We offer comfortable, safe and reliable travel services to make your
             trip in Bhuj, Kutch or Gujarat memorable.

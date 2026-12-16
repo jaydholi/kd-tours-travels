@@ -320,3 +320,8 @@ a.reason { display: block; }
 .strip h3 { margin-top: 10px; font-size: 16px; color: var(--heading); }
 .reasons.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 760px) { .reasons.three { grid-template-columns: minmax(0, 1fr); } }
+
+/* Theme-aware logo */
+.logo-on-dark { display: none !important; }
+:root[data-theme='dark'] .logo-on-light { display: none !important; }
+:root[data-theme='dark'] .logo-on-dark { display: block !important; }

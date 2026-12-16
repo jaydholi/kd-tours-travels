@@ -3,7 +3,7 @@
 @keyframes nav-in { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
 .nav-inner { height: 84px; display: flex; align-items: center; gap: 12px; }
 /* The logo has white lettering, so it sits on a black plate */
-.nav .brand { width: 164px; flex-shrink: 0; margin-right: auto; padding: 4px 10px; background: #000; border-radius: 10px; }
+.nav .brand { width: 150px; flex-shrink: 0; margin-right: auto; padding: 2px 0; }
 .nav .brand-image { display: block; width: 100%; height: 56px; object-fit: contain; }
 .nav-menu { display: flex; gap: 2px; }
 .nav-item { position: relative; }
