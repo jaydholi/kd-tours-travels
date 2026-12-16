@@ -1,4 +1,5 @@
 import HeroSlider from '../components/HeroSlider';
+import PromoBanner from '../components/home/PromoBanner';
 import Marquee from '../components/common/Marquee';
 import RoadDivider from '../components/common/RoadDivider';
 import About from '../components/home/About';
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <main id="main">
       <HeroSlider />
+      <PromoBanner />
       <Marquee />
       <About />
       <Services />

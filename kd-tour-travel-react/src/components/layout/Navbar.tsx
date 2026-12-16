@@ -4,15 +4,15 @@ import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react';
 import Brand from '../Brand';
 import ThemeToggle from '../../theme';
 import { navLinks, newTab, services, wa } from '../../data/site';
-import { servicePath } from '../../data/pages';
+import { packagePath, servicePath } from '../../data/pages';
 import './Navbar.css';
 
 const menus: Record<string, { label: string; to: string }[]> = {
   Services: services.map((s) => ({ label: s.title, to: servicePath(s.title) })),
   'Tour Package': [
-    { label: 'Gujarat Tour Package', to: '/tour-packages' },
-    { label: 'Kutch Tour Package', to: servicePath('Kutch Tour Package') },
-    { label: 'Rann Utsav Package', to: servicePath('Rann Utsav Booking') },
+    { label: 'Gujarat Tour Package', to: packagePath('gujarat-tour-package') },
+    { label: 'Kutch Tour Package', to: packagePath('kutch-tour-package') },
+    { label: 'Kutch Rann Utsav Package', to: packagePath('kutch-rann-utsav-package') },
   ],
 };
 

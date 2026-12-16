@@ -288,3 +288,8 @@ a.reason { display: block; }
 .cta-band { background-size: 200% 100%; animation: band-shift 9s ease-in-out infinite alternate; }
 @keyframes band-shift { from { background-position: 0 0; } to { background-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; } .marquee-row[aria-hidden] { display: none; } }
+
+.promo { background: var(--peach); border-bottom: 1px solid var(--line); }
+.promo-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 0; }
+.promo p { color: var(--text); }
+.promo strong { color: var(--orange); font-size: 1.15em; }

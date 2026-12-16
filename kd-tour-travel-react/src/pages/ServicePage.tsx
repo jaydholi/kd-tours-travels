@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Check, MessageCircle, Phone } from 'lucide-react';
-import { bySlug, servicePages, servicePath } from '../data/pages';
+import { bySlug, packageDetails, servicePages, servicePath, packagePath, type ServicePageData } from '../data/pages';
 import { enquire, newTab, TEL_MAIN } from '../data/site';
 import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
@@ -10,15 +10,24 @@ import Contact from '../components/home/Contact';
 
 export default function ServicePage() {
   const page = bySlug(useParams().slug);
+  return page ? <DetailView page={page} /> : <Navigate to="/services" replace />;
+}
+
+export function PackageDetail() {
+  const page = packageDetails.find((p) => p.slug === useParams().slug);
+  return page ? <DetailView page={page} pkg /> : <Navigate to="/tour-packages" replace />;
+}
+
+function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
   usePageMeta(
     page ? `${page.title} in Kutch | KD Tours & Travels` : 'KD Tours & Travels',
     page ? `${page.intro} Enquire with KD Tours & Travels, Meghpar – Kutch.` : '',
   );
-  if (!page) return <Navigate to="/services" replace />;
-  const others = servicePages.filter((p) => p.slug !== page.slug).slice(0, 4);
+  const others = pkg ? packageDetails.filter((p) => p.slug !== page.slug) : servicePages.filter((p) => p.slug !== page.slug).slice(0, 4);
+  const pathFor = (o: ServicePageData) => (pkg ? packagePath(o.slug) : servicePath(o.title));
   return (
     <main id="main">
-      <PageHero title={page.title} lead={page.headline} bg={page.bg} trail={[{ label: 'Services', to: '/services' }, { label: page.title }]} />
+      <PageHero title={page.title} lead={page.headline} bg={page.bg} trail={[pkg ? { label: 'Tour Packages', to: '/tour-packages' } : { label: 'Services', to: '/services' }, { label: page.title }]} />
       <section className="section">
         <div className="container detail">
           <div className="detail-copy">
@@ -52,10 +61,10 @@ export default function ServicePage() {
       </section>
       <section className="section">
         <div className="container">
-          <header className="head"><h2>Other services</h2></header>
+          <header className="head"><h2>{pkg ? 'Other packages' : 'Other services'}</h2></header>
           <div className="more">
-            {others.map((o) => <Link className="more-link" key={o.slug} to={servicePath(o.title)}>{o.title}</Link>)}
-            <Link className="more-link" to="/services">All services</Link>
+            {others.map((o) => <Link className="more-link" key={o.slug} to={pathFor(o)}>{o.title}</Link>)}
+            <Link className="more-link" to={pkg ? '/tour-packages' : '/services'}>{pkg ? 'All packages' : 'All services'}</Link>
           </div>
         </div>
       </section>

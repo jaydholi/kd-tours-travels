@@ -71,6 +71,33 @@ export const servicePages: ServicePageData[] = services.map((s) => ({ title: s.t
 export const servicePath = (title: string) => `/services/${extra[title].slug}`;
 export const bySlug = (slug?: string) => servicePages.find((p) => p.slug === slug);
 
+export const packageDetails: ServicePageData[] = [
+  {
+    slug: 'gujarat-tour-package', title: 'Gujarat Tour Package', art: 'group', bg: 'Somnath temple Gujarat India.jpg', headline: 'Gujarat tours planned around your dates',
+    intro: 'Temples, coast and cities across Gujarat, with the travel arranged by KD Tours & Travels for families, couples and groups.',
+    goodFor: ['Families and couples', 'Pilgrimage and heritage trips', 'Group tours', 'Multi-day road journeys'],
+    share: ['Places you want to visit', 'Number of days', 'Group size', 'Starting point and dates'],
+    note: 'Itineraries and rates are shared with you at enquiry, not fixed on this page.',
+  },
+  {
+    slug: 'kutch-tour-package', title: 'Kutch Tour Package', art: 'desert', bg: 'Prag Mahal Palace Bhuj.jpg', headline: 'Kutch tours around Bhuj, Mandvi and the Rann',
+    intro: 'Bhuj palaces, Mandvi, Kala Dungar and the salt desert in a route that suits your time and group.',
+    goodFor: ['First-time visitors', 'Photography trips', 'Families and friends', 'Short and longer stays'],
+    share: ['Preferred dates', 'Number of days', 'Group size', 'Places on your list'],
+    note: 'Itineraries and rates are shared with you at enquiry, not fixed on this page.',
+  },
+  {
+    slug: 'kutch-rann-utsav-package', title: 'Kutch Rann Utsav Package', art: 'tent', bg: 'Rann Utsav Begins (11475093753).jpg', headline: 'Rann Utsav season with the journey arranged',
+    intro: 'Visit the White Rann during the festival season, with travel there and back arranged for you.',
+    goodFor: ['Families and friends', 'Groups', 'Sunset and salt-desert trips', 'Visitors from outside Kutch'],
+    share: ['Dates you prefer', 'Number of guests', 'Where you travel from', 'Vehicle needed or not'],
+    note: 'Festival dates and availability change each season and are confirmed at enquiry.',
+  },
+];
+export const packagePath = (slug: string) => `/tour-packages/${slug}`;
+const pkgSlug: Record<string, string> = { 'Gujarat Tour Package': 'gujarat-tour-package', 'Kutch Tour Package': 'kutch-tour-package', 'Kutch Rann Utsav Package': 'kutch-rann-utsav-package' };
+export const packageSlugFor = (title: string) => pkgSlug[title];
+
 export const packagePages = [
   { title: 'Gujarat Tour Package', file: 'Somnath temple Gujarat India.jpg', alt: 'Somnath Temple in Gujarat', text: 'Temples, coast and cities across Gujarat, planned around the dates and the people travelling.' },
   { title: 'Kutch Tour Package', file: 'Prag Mahal Palace Bhuj.jpg', alt: 'Prag Mahal palace in Bhuj', text: 'Bhuj palaces, Mandvi, Kala Dungar and the salt desert, in a route that suits your time.' },

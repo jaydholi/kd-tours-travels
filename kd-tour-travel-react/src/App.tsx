@@ -1,4 +1,4 @@
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import WhatsAppButton from './components/layout/WhatsAppButton';
@@ -16,6 +16,7 @@ import ContactPage from './pages/ContactPage';
 import DestinationsPage from './pages/DestinationsPage';
 import FleetPage from './pages/FleetPage';
 import RannUtsavPage from './pages/RannUtsavPage';
+import { PackageDetail } from './pages/ServicePage';
 import NotFound from './pages/NotFound';
 
 export default function App() {
@@ -34,6 +35,9 @@ export default function App() {
         <Route path="/services" element={<ServicesIndex />} />
         <Route path="/services/:slug" element={<ServicePage />} />
         <Route path="/tour-packages" element={<TourPackages />} />
+        <Route path="/tour-packages/:slug" element={<PackageDetail />} />
+        <Route path="/tourism" element={<Navigate to="/destinations" replace />} />
+        <Route path="/places-in-kutch" element={<Navigate to="/destinations" replace />} />
         <Route path="/destinations" element={<DestinationsPage />} />
         <Route path="/fleet" element={<FleetPage />} />
         <Route path="/rann-utsav" element={<RannUtsavPage />} />

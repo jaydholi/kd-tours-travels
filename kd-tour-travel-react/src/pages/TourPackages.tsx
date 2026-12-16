@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { packagePages, servicePath } from '../data/pages';
+import { packagePages, packagePath, packageSlugFor, servicePath } from '../data/pages';
 import { enquire, newTab, photo } from '../data/site';
 import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
@@ -25,7 +25,7 @@ export default function TourPackages() {
                 </div>
                 <h2 className="h3">{p.title}</h2>
                 <p className="muted pad">{p.text}</p>
-                <a className="btn" href={enquire(`the ${p.title}`)} {...newTab}>Enquire Now</a>
+                <div className="row pad"><Link className="btn btn-ink" to={packagePath(packageSlugFor(p.title))}>Explore All</Link><a className="btn" href={enquire(`the ${p.title}`)} {...newTab}>Enquire Now</a></div>
               </article>
             );
           })}

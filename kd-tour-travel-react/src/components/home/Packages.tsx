@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { packagePath, packageSlugFor } from '../../data/pages';
 import { enquire, newTab, photo } from '../../data/site';
 import Photo from '../common/Photo';
 
@@ -26,7 +27,7 @@ export default function Packages() {
                 <a className="credit" href={p.credit} {...newTab}>Photo: Wikimedia Commons</a>
               </div>
               <h3>{p.title}</h3>
-              <a className="btn" href={enquire(`the ${p.title}`)} aria-label={`Explore the ${p.title}`} {...newTab}>Explore All</a>
+              <Link className="btn" to={packagePath(packageSlugFor(p.title))} aria-label={`Explore the ${p.title}`}>Explore All</Link>
             </article>
           ))}
         </div>
