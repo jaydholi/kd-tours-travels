@@ -13,7 +13,7 @@ export default function Packages() {
     <section className="section band" id="packages" aria-labelledby="packages-title">
       <Photo src={backdrop.src} alt="" />
       <div className="container">
-        <header className="head" id="rann-utsav">
+        <header className="head">
           <h2 id="packages-title">Tour Package</h2>
           <p>KD Tours &amp; Travels plans tour packages for families, couples and groups.</p>
         </header>

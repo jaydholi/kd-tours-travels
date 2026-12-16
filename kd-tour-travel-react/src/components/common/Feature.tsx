@@ -3,19 +3,19 @@ import { newTab, photo } from '../../data/site';
 import Photo from './Photo';
 
 type Shot = ReturnType<typeof photo> & { alt: string };
-type Props = { id: string; title: string; items: string[]; shots: Shot[]; reverse?: boolean; cta?: boolean };
 
 /** Ticked list beside two staggered photos. */
-export default function Feature({ id, title, items, shots, reverse, cta }: Props) {
+export default function Feature({ id, title, lead, items, shots }: { id: string; title: string; lead: string; items: string[]; shots: Shot[] }) {
   return (
-    <section className={reverse ? 'section feature reverse' : 'section feature'} id={id} aria-labelledby={`${id}-title`}>
+    <section className="section feature" id={id} aria-labelledby={`${id}-title`}>
       <div className="container feature-grid">
         <div>
           <h2 id={`${id}-title`}>{title}</h2>
+          <p className="lead">{lead}</p>
           <ul>
             {items.map((item) => <li key={item}><CheckCheck size={18} aria-hidden="true" />{item}</li>)}
           </ul>
-          {cta && <a className="btn" href="#contact">Contact Us</a>}
+          <a className="btn" href="#contact">Contact Us</a>
         </div>
         <div className="shots">
           {shots.map((s) => (

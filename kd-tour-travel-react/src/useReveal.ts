@@ -1,25 +1,28 @@
 import { useEffect } from 'react';
 
-/** Fades blocks in as they scroll into view. Content stays visible without JS support or with reduced motion. */
+const targets = 'main .head, main .service, main .package, main .vehicle, main .reason, main .tile, main .shots figure, main .cta-copy, main .quick, footer.kd-footer';
+
+/** Reveals blocks once as they scroll into view. Photos unmask, everything else rises. Nothing is hidden if motion is reduced. */
 export function useReveal() {
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const items = document.querySelectorAll<HTMLElement>('main .head, main .service, main .package, main figure:not(.slide-photo)');
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const el = entry.target as HTMLElement;
-          el.classList.add('in');
           io.unobserve(el);
-          el.addEventListener('animationend', () => el.classList.remove('reveal', 'in'), { once: true });
+          el.classList.add('in');
+          el.addEventListener('animationend', (e) => {
+            if (e.target === el) el.classList.remove('reveal', 'reveal-img', 'in');
+          });
         }),
-      { threshold: 0.08 },
+      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
     );
-    items.forEach((el) => {
+    document.querySelectorAll<HTMLElement>(targets).forEach((el) => {
       const index = Array.prototype.indexOf.call(el.parentElement?.children ?? [], el);
       el.style.animationDelay = `${(index % 4) * 90}ms`;
-      el.classList.add('reveal');
+      el.classList.add(el.tagName === 'FIGURE' ? 'reveal-img' : 'reveal');
       io.observe(el);
     });
     return () => io.disconnect();

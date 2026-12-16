@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react';
-import { MessageCircle } from 'lucide-react';
-import { newTab, photo, services, wa } from '../../data/site';
+import { MessageCircle, Phone } from 'lucide-react';
+import { newTab, photo, services, wa, TEL_MAIN, TEL_ALT, PHONE_MAIN, PHONE_ALT } from '../../data/site';
+import Parallax from '../common/Parallax';
 import Photo from '../common/Photo';
 
-const desert = photo('Sunset at Rann of Kutch, Dhordo, Gujarat.jpg', 2000);
+const desert = photo('Camel herd Kutch IMG 1895.jpg', 2000);
 
 export default function Contact() {
   const [form, setForm] = useState({ service: '', date: '', name: '', mobile: '' });
@@ -27,10 +28,19 @@ export default function Contact() {
 
   return (
     <section className="inquiry" id="contact" aria-labelledby="contact-title">
-      <Photo src={desert.src} alt="Sunset over the Rann of Kutch at Dhordo" />
-      <div className="container">
+      <Parallax><Photo src={desert.src} alt="" /></Parallax>
+      <div className="container inquiry-grid">
+        <div className="cta-copy">
+          <h2 id="contact-title">Your Kutch Journey Starts Here.</h2>
+          <p>Planning a trip to Bhuj, Kutch or anywhere in Gujarat? Contact KD Tours &amp; Travels and let us help you plan your journey.</p>
+          <div className="cta-actions">
+            <a className="btn" href={TEL_MAIN}><Phone size={17} aria-hidden="true" /> Call Now</a>
+            <a className="btn btn-green" href={wa('Hello KD Tours & Travels, I have a travel enquiry.')} {...newTab}><MessageCircle size={17} aria-hidden="true" /> WhatsApp Us</a>
+          </div>
+          <address>Chandrakant<br /><a href={TEL_MAIN}>{PHONE_MAIN}</a> · <a href={TEL_ALT}>{PHONE_ALT}</a><br />Meghpar – Kutch, Gujarat, India</address>
+        </div>
         <form className="quick" onSubmit={send}>
-          <h2 id="contact-title">Quick Inquiry</h2>
+          <h3>Quick Inquiry</h3>
           <p>Tell us your requirement and get quick information from KD Tours &amp; Travels.</p>
           <label>
             I need a

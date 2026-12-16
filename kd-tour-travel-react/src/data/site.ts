@@ -13,8 +13,10 @@ export const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
   { label: 'Tour Package', href: '#packages' },
-  { label: 'Tourism', href: '#destinations' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'Destinations', href: '#destinations' },
+  { label: 'Fleet', href: '#fleet' },
+  { label: 'Rann Utsav', href: '#rann-utsav' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export type VehicleKind = 'sedan' | 'suv' | 'traveller' | 'urbania' | 'bus' | 'taxi' | 'tent' | 'desert' | 'group';
@@ -38,3 +40,26 @@ export const photo = (file: string, width?: number) => ({
   credit: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, '_'))}`,
 });
 
+
+export const destinations = [
+  { title: 'Great Rann of Kutch', ...photo('Rann of Kutch - White Desert.jpg'), alt: 'The salt flats of the Great Rann of Kutch', text: 'A vast salt marsh that defines the northern edge of Kutch.' },
+  { title: 'White Desert', ...photo('White Rann Longview.jpg'), alt: 'Long view across the White Rann of Kutch', text: 'Open salt stretching to the horizon, loved for sunsets and moonlit views.' },
+  { title: 'Bhuj', ...photo('Prag Mahal Palace Bhuj.jpg'), alt: 'Prag Mahal palace in Bhuj', text: 'The district headquarters, with palaces, old bazaars and Kutchi craft.' },
+  { title: 'Mandvi', ...photo('Mandvi Beach.jpg'), alt: 'Mandvi beach on the coast of Kutch', text: 'A coastal town known for its beach and wooden shipbuilding.' },
+  { title: 'Kala Dungar', ...photo('Rann of Kutch from Kala Dungar.jpg'), alt: 'View of the Rann of Kutch from Kala Dungar', text: 'The Black Hill, with wide views across the Rann.' },
+  { title: 'Aina Mahal', ...photo('Aina Mahal 01.jpg'), alt: 'Aina Mahal in Bhuj', text: 'The palace of mirrors in Bhuj, known for its ornate interiors.' },
+  { title: 'Vijay Vilas Palace', ...photo('Vijay Vilas Palace.jpg'), alt: 'Vijay Vilas Palace near Mandvi', text: 'A royal summer palace near Mandvi with domes and carved stonework.' },
+];
+
+/**
+ * Representative Wikimedia Commons vehicle photos. To use KD's own, put the file in
+ * public/photos/ and set { src: '/photos/innova.jpg' }.
+ */
+type VehiclePhoto = { src: string; credit?: string };
+export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> } = {
+  fleet: {
+    sedan: photo('Maruti Suzuki Dzire VXi VVT (front).JPG', 800),
+    suv: photo('Toyota Innova Crysta.jpg', 800),
+    traveller: photo('Force Traveller Luxury.jpg', 800),
+  },
+};

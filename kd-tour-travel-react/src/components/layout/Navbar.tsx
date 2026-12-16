@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react';
 import Brand from '../Brand';
+import ThemeToggle from '../../theme';
 import { enquire, navLinks, newTab, services, wa } from '../../data/site';
 import './Navbar.css';
 
@@ -11,8 +12,16 @@ const menus: Record<string, string[]> = {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -26,14 +35,14 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="nav">
+    <header className={scrolled ? 'nav is-scrolled' : 'nav'}>
       <div className="container nav-inner">
         <Brand />
         <nav id="nav-menu" className={open ? 'nav-menu is-open' : 'nav-menu'} aria-label="Main navigation">
           {navLinks.map((link) => (
             <div className="nav-item" key={link.href}>
               <a className={link.href === '#home' ? 'nav-link active' : 'nav-link'} href={link.href} onClick={close}>
-                {link.label}
+                <span>{link.label}</span>
                 {menus[link.label] && <ChevronDown size={14} aria-hidden="true" />}
               </a>
               {menus[link.label] && (
@@ -46,6 +55,7 @@ export default function Navbar() {
             </div>
           ))}
         </nav>
+        <ThemeToggle />
         <a className="nav-wa" href={wa('Hello KD Tours & Travels, I would like to plan a trip.')} aria-label="WhatsApp KD Tours & Travels" {...newTab}>
           <MessageCircle size={22} aria-hidden="true" />
         </a>
