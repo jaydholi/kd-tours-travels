@@ -9,7 +9,6 @@ import CtaBand from '../components/common/CtaBand';
 import Faq from '../components/common/Faq';
 import EnquiryCard from '../components/common/EnquiryCard';
 import PlacesStrip from '../components/common/PlacesStrip';
-import Contact from '../components/home/Contact';
 
 export default function ServicePage() {
   const page = bySlug(useParams().slug);
@@ -75,7 +74,6 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
         </div>
       </section>
       <CtaBand />
-      <Contact />
     </main>
   );
 }

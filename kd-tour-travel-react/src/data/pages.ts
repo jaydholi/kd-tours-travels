@@ -103,3 +103,14 @@ export const packagePages = [
   { title: 'Kutch Tour Package', file: 'Prag Mahal Palace Bhuj.jpg', alt: 'Prag Mahal palace in Bhuj', text: 'Bhuj palaces, Mandvi, Kala Dungar and the salt desert, in a route that suits your time.' },
   { title: 'Kutch Rann Utsav Package', file: 'Rann Utsav Begins (11475093753).jpg', alt: 'Rann Utsav in Kutch', text: 'The White Rann festival season with the journey there and back arranged for you.' },
 ];
+
+/** Plain-language notes on each place. Kept general: no opening hours, fees or distances. */
+export const placeFacts: Record<string, string[]> = {
+  'Great Rann of Kutch': ['A very large seasonal salt marsh in Kutch', 'Looks like white salt flats in the dry season', 'Best seen around sunrise and sunset', 'Rann Utsav is held here in the festival season'],
+  'White Desert': ['Open salt stretching to the horizon', 'Popular for sunset and moonlit viewing', 'Wide open, so carry water and sun protection', 'Conditions change with the season'],
+  Bhuj: ['The main city and district headquarters of Kutch', 'Home to the Aina Mahal and Prag Mahal palaces', 'A good base for planning trips across Kutch', 'Local markets with traditional crafts'],
+  Mandvi: ['A coastal town on the Gulf of Kutch side', 'Known for its beach and Vijay Vilas Palace', 'Wooden shipbuilding is part of its history', 'A relaxed stop between Bhuj and the coast'],
+  'Kala Dungar': ['Known as the Black Hill', 'One of the highest points in Kutch', 'Wide view over the Great Rann', 'Usually visited together with the White Rann'],
+  'Aina Mahal': ['The palace of mirrors in Bhuj', 'Ornate interiors and old Kutch craftsmanship', 'Best visited on a Bhuj city day', 'Photography rules are set at the site'],
+  'Vijay Vilas Palace': ['A royal summer palace near Mandvi', 'Set close to the sea', 'Often combined with a Mandvi beach visit', 'Seen from outside and inside, as the site allows'],
+};

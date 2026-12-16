@@ -6,8 +6,6 @@ import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
 import CtaBand from '../components/common/CtaBand';
 import RannUtsav from '../components/home/RannUtsav';
-import Destinations from '../components/home/Destinations';
-import Contact from '../components/home/Contact';
 
 const help = [
   [CalendarDays, 'Booking assistance', 'Ask us about Rann Utsav booking for the dates you prefer.', 'Rann Utsav Booking'],
@@ -42,9 +40,7 @@ export default function RannUtsavPage() {
         </div>
       </section>
       <RannUtsav />
-      <Destinations />
       <CtaBand title="Planning Rann Utsav?" text="Share your dates and group size and we will help with the travel." subject="Rann Utsav" />
-      <Contact />
     </main>
   );
 }

@@ -9,6 +9,7 @@ import Destinations from '../components/home/Destinations';
 import Fleet from '../components/home/Fleet';
 import RannUtsav from '../components/home/RannUtsav';
 import WhyChooseUs from '../components/home/WhyChooseUs';
+import KutchGuide from '../components/home/KutchGuide';
 import Contact from '../components/home/Contact';
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
       <Services />
       <RoadDivider />
       <Packages />
+      <KutchGuide />
       <Destinations />
       <Fleet />
       <RannUtsav />

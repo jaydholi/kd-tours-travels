@@ -7,8 +7,6 @@ import PageHero from '../components/layout/PageHero';
 import Vehicle from '../components/common/Vehicle';
 import CtaBand from '../components/common/CtaBand';
 import { fleet } from '../components/home/Fleet';
-import WhyChooseUs from '../components/home/WhyChooseUs';
-import Contact from '../components/home/Contact';
 
 export default function FleetPage() {
   usePageMeta('Our Fleet | KD Tours & Travels', 'Cars, SUVs, Tempo Traveller, Force Urbania and mini bus options for travel in Kutch and Gujarat.');
@@ -33,9 +31,7 @@ export default function FleetPage() {
         </div>
         <p className="note">Photos are representative. Vehicle availability and specifications are confirmed at enquiry.</p>
       </section>
-      <WhyChooseUs />
       <CtaBand title="Need help choosing a vehicle?" text="Tell us how many people are travelling and where to." subject="choosing a vehicle" />
-      <Contact />
     </main>
   );
 }
