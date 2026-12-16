@@ -1,6 +1,8 @@
 import { MapPin, Phone, MessageCircle } from 'lucide-react';
 import Brand from '../Brand';
-import { services, navLinks, enquire } from '../../data/site';
+import { Link } from 'react-router-dom';
+import { services, navLinks } from '../../data/site';
+import { servicePath } from '../../data/pages';
 import './Footer.css';
 
 export default function Footer() {
@@ -29,15 +31,13 @@ export default function Footer() {
 
         <nav className="kd-footer-column" aria-label="Footer quick links">
           <h3>Quick links</h3>
-          {navLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+          {navLinks.map((l) => <Link key={l.href} to={l.href}>{l.label}</Link>)}
         </nav>
 
         <div className="kd-footer-column kd-footer-services">
           <h3>Our services</h3>
           {services.map(({ title }) => (
-            <a key={title} href={enquire(title)} target="_blank" rel="noopener noreferrer">
-              {title}
-            </a>
+            <Link key={title} to={servicePath(title)}>{title}</Link>
           ))}
         </div>
 
@@ -55,7 +55,7 @@ export default function Footer() {
       <div className="container kd-footer-bottom">
         <span>© {new Date().getFullYear()} KD Tours & Travels. All rights reserved.</span>
         <span>Meghpar, Kutch, Gujarat</span>
-        <a href="#home">Back to top</a>
+        <a href="#main" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Back to top</a>
       </div>
     </footer>
   );

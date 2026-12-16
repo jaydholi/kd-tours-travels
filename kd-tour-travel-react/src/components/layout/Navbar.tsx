@@ -1,13 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react';
 import Brand from '../Brand';
 import ThemeToggle from '../../theme';
-import { enquire, navLinks, newTab, services, wa } from '../../data/site';
+import { navLinks, newTab, services, wa } from '../../data/site';
+import { servicePath } from '../../data/pages';
 import './Navbar.css';
 
-const menus: Record<string, string[]> = {
-  Services: services.slice(0, 6).map((s) => s.title),
-  'Tour Package': ['Gujarat Tour Package', ...services.slice(6).map((s) => s.title)],
+const menus: Record<string, { label: string; to: string }[]> = {
+  Services: services.map((s) => ({ label: s.title, to: servicePath(s.title) })),
+  'Tour Package': [
+    { label: 'Gujarat Tour Package', to: '/tour-packages' },
+    { label: 'Kutch Tour Package', to: servicePath('Kutch Tour Package') },
+    { label: 'Rann Utsav Package', to: servicePath('Rann Utsav Booking') },
+  ],
 };
 
 export default function Navbar() {
@@ -15,6 +21,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
+  const { pathname, hash } = useLocation();
+  const current = pathname + hash;
+  const isActive = (href: string) => (href === '/' ? current === '/' : href.includes('#') ? current === href : pathname === href || pathname.startsWith(`${href}/`));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -41,14 +50,14 @@ export default function Navbar() {
         <nav id="nav-menu" className={open ? 'nav-menu is-open' : 'nav-menu'} aria-label="Main navigation">
           {navLinks.map((link) => (
             <div className="nav-item" key={link.href}>
-              <a className={link.href === '#home' ? 'nav-link active' : 'nav-link'} href={link.href} onClick={close}>
+              <Link className={isActive(link.href) ? 'nav-link active' : 'nav-link'} to={link.href} onClick={close} aria-current={isActive(link.href) ? 'page' : undefined}>
                 <span>{link.label}</span>
                 {menus[link.label] && <ChevronDown size={14} aria-hidden="true" />}
-              </a>
+              </Link>
               {menus[link.label] && (
                 <div className="nav-drop">
                   {menus[link.label].map((item) => (
-                    <a key={item} href={enquire(item)} onClick={close} {...newTab}>{item}</a>
+                    <Link key={item.label} to={item.to} onClick={close}>{item.label}</Link>
                   ))}
                 </div>
               )}

@@ -1,4 +1,3 @@
-import { useReveal } from '../useReveal';
 import HeroSlider from '../components/HeroSlider';
 import About from '../components/home/About';
 import Services from '../components/home/Services';
@@ -10,7 +9,6 @@ import WhyChooseUs from '../components/home/WhyChooseUs';
 import Contact from '../components/home/Contact';
 
 export default function Home() {
-  useReveal();
   return (
     <main id="main">
       <HeroSlider />

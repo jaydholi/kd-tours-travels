@@ -1,14 +1,34 @@
+import { Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import WhatsAppButton from './components/layout/WhatsAppButton';
+import ScrollManager from './components/layout/ScrollManager';
+import { useReveal } from './useReveal';
 import Home from './pages/Home';
+import AboutPage from './pages/AboutPage';
+import ServicesIndex from './pages/ServicesIndex';
+import ServicePage from './pages/ServicePage';
+import TourPackages from './pages/TourPackages';
+import ContactPage from './pages/ContactPage';
+import NotFound from './pages/NotFound';
 
 export default function App() {
+  const { pathname } = useLocation();
+  useReveal(pathname);
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
+      <ScrollManager />
       <Navbar />
-      <Home />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/services" element={<ServicesIndex />} />
+        <Route path="/services/:slug" element={<ServicePage />} />
+        <Route path="/tour-packages" element={<TourPackages />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
       <Footer />
       <WhatsAppButton />
     </>

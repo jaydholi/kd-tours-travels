@@ -1,0 +1,64 @@
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { Check, MessageCircle, Phone } from 'lucide-react';
+import { bySlug, servicePages, servicePath } from '../data/pages';
+import { enquire, newTab, TEL_MAIN } from '../data/site';
+import usePageMeta from '../hooks/usePageMeta';
+import PageHero from '../components/layout/PageHero';
+import Vehicle from '../components/common/Vehicle';
+import Contact from '../components/home/Contact';
+
+export default function ServicePage() {
+  const page = bySlug(useParams().slug);
+  usePageMeta(
+    page ? `${page.title} in Kutch | KD Tours & Travels` : 'KD Tours & Travels',
+    page ? `${page.intro} Enquire with KD Tours & Travels, Meghpar – Kutch.` : '',
+  );
+  if (!page) return <Navigate to="/services" replace />;
+  const others = servicePages.filter((p) => p.slug !== page.slug).slice(0, 4);
+  return (
+    <main id="main">
+      <PageHero title={page.title} lead={page.headline} bg={page.bg} trail={[{ label: 'Services', to: '/services' }, { label: page.title }]} />
+      <section className="section">
+        <div className="container detail">
+          <div className="detail-copy">
+            <h2>About this service</h2>
+            <p className="lead">{page.intro}</p>
+            <h3>Good for</h3>
+            <ul className="ticks">{page.goodFor.map((g) => <li key={g}><Check size={18} aria-hidden="true" />{g}</li>)}</ul>
+            <h3>Tell us</h3>
+            <ul className="ticks">{page.share.map((g) => <li key={g}><Check size={18} aria-hidden="true" />{g}</li>)}</ul>
+            {page.note && <p className="note-box">{page.note}</p>}
+            <div className="cta-actions">
+              <a className="btn btn-green" href={enquire(page.title)} {...newTab}><MessageCircle size={17} aria-hidden="true" /> Enquire on WhatsApp</a>
+              <a className="btn" href={TEL_MAIN}><Phone size={17} aria-hidden="true" /> Call Now</a>
+            </div>
+          </div>
+          <aside className="detail-side" aria-label="Vehicle">
+            <div className="stage"><Vehicle kind={page.art} label={page.title} /></div>
+            <p className="note">Images are representative. Availability is confirmed at enquiry.</p>
+          </aside>
+        </div>
+      </section>
+      <section className="section tinted">
+        <div className="container">
+          <header className="head"><h2>How booking works</h2></header>
+          <ol className="steps">
+            <li><h3>Contact us</h3><p>Call or message on WhatsApp with your route and dates.</p></li>
+            <li><h3>Share the details</h3><p>Tell us the group size and anything special you need.</p></li>
+            <li><h3>Get a confirmation</h3><p>We confirm the vehicle and the trip details with you directly.</p></li>
+          </ol>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <header className="head"><h2>Other services</h2></header>
+          <div className="more">
+            {others.map((o) => <Link className="more-link" key={o.slug} to={servicePath(o.title)}>{o.title}</Link>)}
+            <Link className="more-link" to="/services">All services</Link>
+          </div>
+        </div>
+      </section>
+      <Contact />
+    </main>
+  );
+}

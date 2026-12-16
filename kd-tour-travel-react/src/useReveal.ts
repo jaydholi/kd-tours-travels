@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 
-const targets = 'main .head, main .service, main .package, main .vehicle, main .reason, main .tile, main .shots figure, main .cta-copy, main .quick, footer.kd-footer';
+const targets = 'main .head, main .step, main .more-link, main .detail-copy, main .detail-side, main .service, main .package, main .vehicle, main .reason, main .tile, main .shots figure, main .cta-copy, main .quick, footer.kd-footer';
 
 /** Reveals blocks once as they scroll into view. Photos unmask, everything else rises. Nothing is hidden if motion is reduced. */
-export function useReveal() {
+export function useReveal(routeKey: string) {
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver(
@@ -26,5 +26,5 @@ export function useReveal() {
       io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [routeKey]);
 }

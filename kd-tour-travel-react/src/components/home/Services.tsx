@@ -1,4 +1,6 @@
 import { Bus, BusFront, CalendarDays, Caravan, CarFront, KeyRound, Map, Route, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { servicePath } from '../../data/pages';
 import { enquire, newTab, services, type VehicleKind } from '../../data/site';
 
 const icons: Record<VehicleKind, typeof CarFront> = {
@@ -19,7 +21,7 @@ export default function Services() {
             return (
               <article className="service" key={s.title}>
                 <span className="service-icon"><Icon size={44} strokeWidth={1.4} aria-hidden="true" /></span>
-                <h3>{s.title}</h3>
+                <h3><Link to={servicePath(s.title)}>{s.title}</Link></h3>
                 <p>{s.text}</p>
                 <a className="btn" href={enquire(s.title)} aria-label={`Book ${s.title} on WhatsApp`} {...newTab}>Book Now</a>
               </article>

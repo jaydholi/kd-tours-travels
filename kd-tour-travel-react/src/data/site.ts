@@ -9,14 +9,14 @@ export const enquire = (subject: string) =>
 export const newTab = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 export const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Tour Package', href: '#packages' },
-  { label: 'Destinations', href: '#destinations' },
-  { label: 'Fleet', href: '#fleet' },
-  { label: 'Rann Utsav', href: '#rann-utsav' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Tour Package', href: '/tour-packages' },
+  { label: 'Destinations', href: '/#destinations' },
+  { label: 'Fleet', href: '/#fleet' },
+  { label: 'Rann Utsav', href: '/services/rann-utsav-booking' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export type VehicleKind = 'sedan' | 'suv' | 'traveller' | 'urbania' | 'bus' | 'taxi' | 'tent' | 'desert' | 'group';

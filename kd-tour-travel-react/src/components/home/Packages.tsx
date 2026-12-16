@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { enquire, newTab, photo } from '../../data/site';
 import Photo from '../common/Photo';
 
@@ -29,6 +30,7 @@ export default function Packages() {
             </article>
           ))}
         </div>
+        <p className="note"><Link to="/tour-packages">See all tour packages</Link></p>
       </div>
     </section>
   );

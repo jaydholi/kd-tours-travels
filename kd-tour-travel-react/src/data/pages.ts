@@ -1,0 +1,78 @@
+import { services, type VehicleKind } from './site';
+
+export type ServicePageData = {
+  slug: string; title: string; art: VehicleKind; bg: string; headline: string; intro: string;
+  goodFor: string[]; share: string[]; note?: string;
+};
+
+type Extra = Omit<ServicePageData, 'title' | 'art'>;
+
+/** Copy stays general on purpose: no prices, capacities, timings or terms that KD has not confirmed. */
+const extra: Record<string, Extra> = {
+  'Car Rental': {
+    slug: 'car-rental', bg: 'Prag Mahal Palace Bhuj.jpg', headline: 'Comfortable car rental in Bhuj and Kutch',
+    intro: 'Hire a car for local sightseeing, airport or station transfers and outstation travel across Kutch and Gujarat.',
+    goodFor: ['Sightseeing around Bhuj', 'Transfers', 'Outstation trips', 'Family travel'],
+    share: ['Pickup point and destination', 'Travel date and time', 'Number of passengers', 'One-way or return'],
+  },
+  'Self Drive Car': {
+    slug: 'self-drive-car', bg: 'Rann of Kutch from Kala Dungar.jpg', headline: 'Self drive car for exploring at your own pace',
+    intro: 'Take the wheel and plan your own stops across Kutch and Gujarat, from viewpoints to villages.',
+    goodFor: ['Independent travellers', 'Flexible itineraries', 'Small groups and families', 'Longer stays'],
+    share: ['Pickup date and return date', 'Number of travellers', 'Preferred car type', 'Where you plan to go'],
+    note: 'Rental terms, required documents and any deposit are confirmed by KD Tours & Travels when you enquire.',
+  },
+  'Tempo Traveller': {
+    slug: 'tempo-traveller', bg: 'Mandvi Beach.jpg', headline: 'Tempo Traveller for families and friends',
+    intro: 'A shared road vehicle for holidays, excursions and group trips where everyone travels together.',
+    goodFor: ['Family holidays', 'Friends and excursions', 'Kutch group tours', 'Pilgrimage and event travel'],
+    share: ['Route and dates', 'Group size', 'Pickup location', 'Any luggage you will carry'],
+  },
+  'Force Urbania': {
+    slug: 'force-urbania', bg: 'Aina Mahal 01.jpg', headline: 'Force Urbania for premium group travel',
+    intro: 'A premium group vehicle for longer road journeys, functions and events when comfort matters.',
+    goodFor: ['Premium group travel', 'Functions and events', 'Gujarat road journeys', 'Corporate groups'],
+    share: ['Route and dates', 'Group size', 'Pickup location', 'Purpose of the trip'],
+  },
+  'Mini Bus': {
+    slug: 'mini-bus', bg: 'Vijay Vilas Palace.jpg', headline: 'Mini bus for larger groups',
+    intro: 'Move bigger groups together for events, weddings, school or office outings and group tours.',
+    goodFor: ['Larger groups', 'Events and functions', 'Group tours', 'Day outings'],
+    share: ['Group size', 'Route and dates', 'Pickup and drop points', 'Single day or multi-day'],
+  },
+  'One Way Taxi': {
+    slug: 'one-way-taxi', bg: 'Rann of Kutch - White Desert.jpg', headline: 'One way taxi between the places you choose',
+    intro: 'A point-to-point ride for the route and destination you pick, without planning a return journey.',
+    goodFor: ['Airport and station drops', 'City to city travel', 'Kutch to elsewhere in Gujarat', 'Single-direction trips'],
+    share: ['Pickup point', 'Drop point', 'Date and time', 'Number of passengers'],
+  },
+  'Kutch Tour Package': {
+    slug: 'kutch-tour-package', bg: 'White Rann of Kutch.jpg', headline: 'Kutch tour packages planned around you',
+    intro: 'Plan a trip around the landscapes, heritage and living culture of Kutch, with travel arranged by KD Tours & Travels.',
+    goodFor: ['Families and couples', 'First-time visitors', 'Photography trips', 'Small and large groups'],
+    share: ['Preferred dates', 'Number of days', 'Places you want to see', 'Group size'],
+  },
+  'Rann Utsav Booking': {
+    slug: 'rann-utsav-booking', bg: 'Sunset at Rann of Kutch, Dhordo, Gujarat.jpg', headline: 'Rann Utsav booking and travel assistance',
+    intro: 'Ask us about travel and booking help for your White Rann experience, including the journey there and back.',
+    goodFor: ['Families and friends', 'Group visits', 'Sunset and salt-desert trips', 'Visitors from outside Kutch'],
+    share: ['Dates you prefer', 'Number of guests', 'Where you are travelling from', 'Whether you need a vehicle'],
+    note: 'Festival dates and availability change each season, so they are confirmed with you at enquiry.',
+  },
+  'Group Booking': {
+    slug: 'group-booking', bg: 'Camel herd Kutch IMG 1895.jpg', headline: 'Group booking for coordinated travel',
+    intro: 'Coordinated travel for families, friends and organised groups, with the right vehicle for your numbers.',
+    goodFor: ['Family gatherings', 'Friends and clubs', 'Organised tours', 'Events'],
+    share: ['Group size', 'Route and dates', 'Pickup locations', 'Vehicle preference, if any'],
+  },
+};
+
+export const servicePages: ServicePageData[] = services.map((s) => ({ title: s.title, art: s.art, ...extra[s.title] }));
+export const servicePath = (title: string) => `/services/${extra[title].slug}`;
+export const bySlug = (slug?: string) => servicePages.find((p) => p.slug === slug);
+
+export const packagePages = [
+  { title: 'Gujarat Tour Package', file: 'Somnath temple Gujarat India.jpg', alt: 'Somnath Temple in Gujarat', text: 'Temples, coast and cities across Gujarat, planned around the dates and the people travelling.' },
+  { title: 'Kutch Tour Package', file: 'Prag Mahal Palace Bhuj.jpg', alt: 'Prag Mahal palace in Bhuj', text: 'Bhuj palaces, Mandvi, Kala Dungar and the salt desert, in a route that suits your time.' },
+  { title: 'Kutch Rann Utsav Package', file: 'Rann Utsav Begins (11475093753).jpg', alt: 'Rann Utsav in Kutch', text: 'The White Rann festival season with the journey there and back arranged for you.' },
+];
