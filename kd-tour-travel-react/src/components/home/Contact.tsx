@@ -32,7 +32,7 @@ export default function Contact() {
       <div className="container inquiry-grid">
         <div className="cta-copy">
           <h2 id="contact-title">Your Kutch Journey Starts Here.</h2>
-          <p>Planning a trip to Bhuj, Kutch or anywhere in Gujarat? Contact KD Tours &amp; Travels and let us help you plan your journey.</p>
+          <p>Planning a trip to Bhuj, Kutch or anywhere in Gujarat? Contact KD Tours &amp; Travels and let us help you plan your journey. We look forward to serving you and providing a fantastic travel experience.</p>
           <div className="cta-actions">
             <a className="btn" href={TEL_MAIN}><Phone size={17} aria-hidden="true" /> Call Now</a>
             <a className="btn btn-green" href={wa('Hello KD Tours & Travels, I have a travel enquiry.')} {...newTab}><MessageCircle size={17} aria-hidden="true" /> WhatsApp Us</a>

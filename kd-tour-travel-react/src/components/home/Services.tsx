@@ -13,7 +13,7 @@ export default function Services() {
       <div className="container">
         <header className="head">
           <h2 id="services-title">Our Services</h2>
-          <p>Choose car rental, self drive, taxi or a group vehicle for a comfortable, safe and reliable trip in Kutch and Gujarat.</p>
+          <p>Greetings from KD Tours &amp; Travels. We are delighted to offer our services to make your trip memorable whenever you plan to travel in Bhuj, Kutch or Gujarat.</p>
         </header>
         <div className="services">
           {services.map((s) => {

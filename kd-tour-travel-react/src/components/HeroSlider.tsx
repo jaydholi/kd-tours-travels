@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type SyntheticEvent, type TouchEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { enquire, newTab, photo, wa } from '../data/site';
 import './HeroSlider.css';
@@ -19,14 +20,14 @@ const slide = (local: string, commonsFile: string, rest: Omit<Slide, 'img' | 'fa
 
 export const SLIDES: Slide[] = [
   slide('/hero/suv.webp', 'Toyota Innova Crysta 2.4 Z front right.jpg', {
-    id: 'suv', pos: '60% 60%', tone: 'ember', title: 'Your Journey, Our Responsibility.',
-    text: 'Travel across Bhuj, Kutch and Gujarat with comfortable and reliable transportation from KD Tours & Travels.',
-    cta: 'Explore Our Services', href: '#services',
+    id: 'suv', pos: '60% 60%', tone: 'ember', title: 'Greetings from KD Tours & Travels.',
+    text: 'We are delighted to make your trip memorable whenever you plan to travel in Bhuj, Kutch or Gujarat.',
+    cta: 'Explore Our Services', href: '/services',
   }),
   slide('/hero/white-rann.webp', 'White Rann of Kutch.jpg', {
     id: 'rann', pos: '50% 55%', tone: 'sunset', title: 'Experience the Magic of Kutch.',
     text: 'Discover the beauty of the White Rann and the unforgettable landscapes of Kutch.',
-    cta: 'Explore Kutch', href: '#destinations',
+    cta: 'Explore Kutch', href: '/destinations',
   }),
   slide('/hero/traveller.webp', 'Force Traveller Luxury.jpg', {
     id: 'group', pos: '55% 50%', tone: 'day', title: 'Every Journey Is Better Together.',
@@ -36,7 +37,12 @@ export const SLIDES: Slide[] = [
   slide('/hero/gujarat-road.webp', 'Vijay Vilas Palace Mandvi 01.jpg', {
     id: 'gujarat', pos: '50% 60%', tone: 'day', title: 'See More. Travel Better.',
     text: 'Explore Bhuj, Mandvi and the remarkable destinations of Gujarat with KD Tours & Travels.',
-    cta: 'Plan Your Journey', href: '#contact',
+    cta: 'Plan Your Journey', href: '/contact',
+  }),
+  slide('/hero/yatra.webp', 'Somnath temple Gujarat India.jpg', {
+    id: 'yatra', pos: '50% 50%', tone: 'ember', title: 'Yatras, Arranged with Care.',
+    text: 'Chhapaiya Yatra, Nepal Yatra and Chardham Yatra travel for families and groups.',
+    cta: 'Plan a Yatra', href: '/services/chardham-yatra',
   }),
   slide('/hero/rann-utsav.webp', 'Sunset at Rann of Kutch, Dhordo, Gujarat.jpg', {
     id: 'utsav', pos: '50% 50%', tone: 'sunset', title: 'Make Your Kutch Journey Memorable.',
@@ -147,12 +153,13 @@ export default function HeroSlider() {
               <motion.h1 initial={{ y: reduce ? 0 : '105%' }} animate={{ y: 0 }} transition={t(0.15)}>{s.title}</motion.h1>
             </div>
             <motion.p initial={{ opacity: 0, y: reduce ? 0 : 18 }} animate={{ opacity: 1, y: 0 }} transition={t(0.5)}>{s.text}</motion.p>
-            <motion.a
-              className="kd-hero__cta" href={s.href} {...(external ? newTab : {})}
-              initial={{ opacity: 0, y: reduce ? 0 : 18 }} animate={{ opacity: 1, y: 0 }} transition={t(0.85)}
-            >
-              {s.cta}
-            </motion.a>
+            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 18 }} animate={{ opacity: 1, y: 0 }} transition={t(0.85)}>
+              {s.href.startsWith('/') ? (
+                <Link className="kd-hero__cta" to={s.href}>{s.cta}</Link>
+              ) : (
+                <a className="kd-hero__cta" href={s.href} {...(external ? newTab : {})}>{s.cta}</a>
+              )}
+            </motion.div>
           </motion.div>
         </AnimatePresence>
       </div>

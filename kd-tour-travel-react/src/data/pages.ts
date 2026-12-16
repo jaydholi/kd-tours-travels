@@ -59,6 +59,27 @@ const extra: Record<string, Extra> = {
     share: ['Dates you prefer', 'Number of guests', 'Where you are travelling from', 'Whether you need a vehicle'],
     note: 'Festival dates and availability change each season, so they are confirmed with you at enquiry.',
   },
+  'Chhapaiya Yatra': {
+    slug: 'chhapaiya-yatra', bg: 'Somnath temple Gujarat India.jpg', headline: 'Chhapaiya Yatra travel for families and groups',
+    intro: 'Pilgrimage travel arranged by KD Tours & Travels, so your group can focus on the yatra and not on the logistics.',
+    goodFor: ['Families and elders', 'Satsang and community groups', 'Group pilgrimages', 'Travellers starting from Kutch or Gujarat'],
+    share: ['Preferred dates', 'Group size', 'Starting point', 'Vehicle preference, if any'],
+    note: 'Route, number of days and rates are confirmed with you when you enquire. The photo is representative.',
+  },
+  'Nepal Yatra': {
+    slug: 'nepal-yatra', bg: 'Somnath temple Gujarat India.jpg', headline: 'Nepal yatra travel arranged for you',
+    intro: 'Yatra and tour travel to Nepal for families and groups, planned together with you before you leave.',
+    goodFor: ['Family yatras', 'Group tours', 'Longer multi-day journeys', 'Travellers from Kutch and Gujarat'],
+    share: ['Preferred dates', 'Number of travellers', 'Starting point', 'Places you wish to include'],
+    note: 'Route, days and rates are confirmed with you when you enquire. The photo is representative.',
+  },
+  'Chardham Yatra': {
+    slug: 'chardham-yatra', bg: 'Somnath temple Gujarat India.jpg', headline: 'Chardham Yatra travel with a team that plans ahead',
+    intro: 'Travel arranged for the Chardham pilgrimage, which covers Yamunotri, Gangotri, Kedarnath and Badrinath.',
+    goodFor: ['Families and senior travellers', 'Group pilgrimages', 'Multi-day yatra journeys', 'Travellers from Kutch and Gujarat'],
+    share: ['Preferred dates', 'Group size', 'Starting point', 'Any needs for elders or children'],
+    note: 'Route, days and rates are confirmed with you when you enquire. The photo is representative.',
+  },
   'Group Booking': {
     slug: 'group-booking', bg: 'Camel herd Kutch IMG 1895.jpg', headline: 'Group booking for coordinated travel',
     intro: 'Coordinated travel for families, friends and organised groups, with the right vehicle for your numbers.',
