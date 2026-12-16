@@ -5,6 +5,7 @@ import { enquire, newTab, TEL_MAIN } from '../data/site';
 import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
 import Vehicle from '../components/common/Vehicle';
+import CtaBand from '../components/common/CtaBand';
 import Contact from '../components/home/Contact';
 
 export default function ServicePage() {
@@ -58,6 +59,7 @@ export default function ServicePage() {
           </div>
         </div>
       </section>
+      <CtaBand />
       <Contact />
     </main>
   );

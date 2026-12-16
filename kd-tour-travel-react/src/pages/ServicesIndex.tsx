@@ -5,6 +5,7 @@ import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
 import Vehicle from '../components/common/Vehicle';
 import WhyChooseUs from '../components/home/WhyChooseUs';
+import CtaBand from '../components/common/CtaBand';
 import Contact from '../components/home/Contact';
 
 export default function ServicesIndex() {
@@ -30,6 +31,7 @@ export default function ServicesIndex() {
         </div>
       </section>
       <WhyChooseUs />
+      <CtaBand />
       <Contact />
     </main>
   );

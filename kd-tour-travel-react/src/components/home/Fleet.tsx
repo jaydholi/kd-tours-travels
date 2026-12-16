@@ -2,12 +2,12 @@ import { Check } from 'lucide-react';
 import { enquire, newTab, type VehicleKind } from '../../data/site';
 import Vehicle from '../common/Vehicle';
 
-const fleet: { title: string; art: VehicleKind; points: string[] }[] = [
-  { title: 'Cars', art: 'sedan', points: ['City rides', 'Transfers', 'Outstation trips'] },
-  { title: 'SUVs', art: 'suv', points: ['Family travel', 'Longer road journeys', 'Kutch sightseeing'] },
-  { title: 'Tempo Traveller', art: 'traveller', points: ['Friends and families', 'Excursions', 'Kutch group tours'] },
-  { title: 'Force Urbania', art: 'urbania', points: ['Premium group travel', 'Functions and events', 'Gujarat road journeys'] },
-  { title: 'Mini Bus', art: 'bus', points: ['Larger groups', 'Events', 'Group tours'] },
+export const fleet: { title: string; art: VehicleKind; service: string; points: string[] }[] = [
+  { title: 'Cars', service: 'Car Rental', art: 'sedan', points: ['City rides', 'Transfers', 'Outstation trips'] },
+  { title: 'SUVs', service: 'Car Rental', art: 'suv', points: ['Family travel', 'Longer road journeys', 'Kutch sightseeing'] },
+  { title: 'Tempo Traveller', service: 'Tempo Traveller', art: 'traveller', points: ['Friends and families', 'Excursions', 'Kutch group tours'] },
+  { title: 'Force Urbania', service: 'Force Urbania', art: 'urbania', points: ['Premium group travel', 'Functions and events', 'Gujarat road journeys'] },
+  { title: 'Mini Bus', service: 'Mini Bus', art: 'bus', points: ['Larger groups', 'Events', 'Group tours'] },
 ];
 
 export default function Fleet() {

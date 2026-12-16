@@ -13,9 +13,9 @@ export const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Tour Package', href: '/tour-packages' },
-  { label: 'Destinations', href: '/#destinations' },
-  { label: 'Fleet', href: '/#fleet' },
-  { label: 'Rann Utsav', href: '/services/rann-utsav-booking' },
+  { label: 'Destinations', href: '/destinations' },
+  { label: 'Fleet', href: '/fleet' },
+  { label: 'Rann Utsav', href: '/rann-utsav' },
   { label: 'Contact', href: '/contact' },
 ];
 

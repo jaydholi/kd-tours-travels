@@ -10,6 +10,9 @@ import ServicesIndex from './pages/ServicesIndex';
 import ServicePage from './pages/ServicePage';
 import TourPackages from './pages/TourPackages';
 import ContactPage from './pages/ContactPage';
+import DestinationsPage from './pages/DestinationsPage';
+import FleetPage from './pages/FleetPage';
+import RannUtsavPage from './pages/RannUtsavPage';
 import NotFound from './pages/NotFound';
 
 export default function App() {
@@ -26,6 +29,9 @@ export default function App() {
         <Route path="/services" element={<ServicesIndex />} />
         <Route path="/services/:slug" element={<ServicePage />} />
         <Route path="/tour-packages" element={<TourPackages />} />
+        <Route path="/destinations" element={<DestinationsPage />} />
+        <Route path="/fleet" element={<FleetPage />} />
+        <Route path="/rann-utsav" element={<RannUtsavPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
