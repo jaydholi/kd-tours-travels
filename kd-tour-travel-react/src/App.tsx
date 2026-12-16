@@ -3,6 +3,9 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import WhatsAppButton from './components/layout/WhatsAppButton';
 import ScrollManager from './components/layout/ScrollManager';
+import ScrollProgress from './components/layout/ScrollProgress';
+import BackToTop from './components/layout/BackToTop';
+import useTilt from './hooks/useTilt';
 import { useReveal } from './useReveal';
 import Home from './pages/Home';
 import AboutPage from './pages/AboutPage';
@@ -18,10 +21,12 @@ import NotFound from './pages/NotFound';
 export default function App() {
   const { pathname } = useLocation();
   useReveal(pathname);
+  useTilt();
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <ScrollManager />
+      <ScrollProgress />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -37,6 +42,7 @@ export default function App() {
       </Routes>
       <Footer />
       <WhatsAppButton />
+      <BackToTop />
     </>
   );
 }

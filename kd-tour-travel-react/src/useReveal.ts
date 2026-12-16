@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const targets = 'main .head, main .place, main .cta-band-inner, main .step, main .more-link, main .detail-copy, main .detail-side, main .service, main .package, main .vehicle, main .reason, main .tile, main .shots figure, main .cta-copy, main .quick, footer.kd-footer';
+const targets = 'main .head, main .place-copy, main .feature-grid > div:first-child, main .place, main .cta-band-inner, main .step, main .more-link, main .detail-copy, main .detail-side, main .service, main .package, main .vehicle, main .reason, main .tile, main .shots figure, main .cta-copy, main .quick, footer.kd-footer';
 
 /** Reveals blocks once as they scroll into view. Photos unmask, everything else rises. Nothing is hidden if motion is reduced. */
 export function useReveal(routeKey: string) {
@@ -14,7 +14,7 @@ export function useReveal(routeKey: string) {
           io.unobserve(el);
           el.classList.add('in');
           el.addEventListener('animationend', (e) => {
-            if (e.target === el) el.classList.remove('reveal', 'reveal-img', 'in');
+            if (e.target === el) el.classList.remove('reveal', 'reveal-img', 'reveal-side', 'in');
           });
         }),
       { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
@@ -22,7 +22,7 @@ export function useReveal(routeKey: string) {
     document.querySelectorAll<HTMLElement>(targets).forEach((el) => {
       const index = Array.prototype.indexOf.call(el.parentElement?.children ?? [], el);
       el.style.animationDelay = `${(index % 4) * 90}ms`;
-      el.classList.add(el.tagName === 'FIGURE' ? 'reveal-img' : 'reveal');
+      el.classList.add(el.tagName === 'FIGURE' ? 'reveal-img' : el.classList.contains('place-copy') || el.matches('.feature-grid > div') ? 'reveal-side' : 'reveal');
       io.observe(el);
     });
     return () => io.disconnect();
