@@ -30,9 +30,9 @@ export const SLIDES: Slide[] = [
     cta: 'Explore Rann Utsav', href: '/rann-utsav',
   }),
   {
-    id: 'chhapaiya', label: 'Chhapaiya Yatra', zoom: 'in', pos: '50% 50%', title: 'Chhapaiya Yatra, arranged with care.',
+    id: 'chhapaiya', label: 'Chhapaiya Dham Yatra', zoom: 'in', pos: '50% 50%', title: 'Chhapaiya Dham Yatra, arranged with care.',
     text: 'Pilgrimage travel to the birthplace of Bhagwan Swaminarayan, planned for families and satsang groups.',
-    cta: 'Plan Chhapaiya Yatra', href: '/services/chhapaiya-yatra',
+    cta: 'Plan Chhapaiya Dham Yatra', href: '/services/chhapaiya-yatra',
   },
   withPhoto('chardham', 'Badrinath temple.jpg', {
     label: 'Chardham Yatra', zoom: 'right', pos: '50% 45%', title: 'Chardham Yatra, planned ahead.',

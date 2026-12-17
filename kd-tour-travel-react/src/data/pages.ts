@@ -84,8 +84,8 @@ const extra: Record<string, Extra> = {
     places: ['great-rann-of-kutch', 'white-desert'],
     note: 'Festival dates and availability change each season, so they are confirmed with you at enquiry.',
   },
-  'Chhapaiya Yatra': {
-    slug: 'chhapaiya-yatra', bg: '', headline: 'Chhapaiya Yatra travel for families and groups',
+  'Chhapaiya Dham Yatra': {
+    slug: 'chhapaiya-yatra', bg: '', headline: 'Chhapaiya Dham Yatra travel for families and groups',
     intro: 'Pilgrimage travel arranged by KD Tours & Travels, so your group can focus on the yatra and not on the logistics.',
     goodFor: ['Families and elders', 'Satsang and community groups', 'Group pilgrimages', 'Travellers starting from Kutch or Gujarat'],
     share: ['Preferred dates', 'Group size', 'Starting point', 'Vehicle preference, if any'],

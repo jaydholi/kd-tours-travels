@@ -7,7 +7,7 @@ import Marquee from '../components/common/Marquee';
 import RoadDivider from '../components/common/RoadDivider';
 import OneWayRoutes from '../components/home/OneWayRoutes';
 import Services from '../components/home/Services';
-import Packages from '../components/home/Packages';
+import Yatras from '../components/home/Yatras';
 import Destinations from '../components/home/Destinations';
 import Fleet from '../components/home/Fleet';
 import RannUtsav from '../components/home/RannUtsav';
@@ -23,9 +23,9 @@ export default function Home() {
       <PromoBanner />
       <Marquee />
       <OneWayRoutes />
+      <Yatras />
       <Services />
       <RoadDivider />
-      <Packages />
       <Journey />
       <BigWords />
       <KutchGuide />

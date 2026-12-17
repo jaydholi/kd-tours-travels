@@ -10,7 +10,7 @@ import PlaceExplorer from '../components/common/PlaceExplorer';
 import CtaBand from '../components/common/CtaBand';
 
 const yatraLink: Record<string, string> = {
-  'pashupatinath-nepal': 'Nepal Yatra', chhapaiya: 'Chhapaiya Yatra', kedarnath: 'Chardham Yatra', badrinath: 'Chardham Yatra', gangotri: 'Chardham Yatra', yamunotri: 'Chardham Yatra',
+  'pashupatinath-nepal': 'Nepal Yatra', chhapaiya: 'Chhapaiya Dham Yatra', kedarnath: 'Chardham Yatra', badrinath: 'Chardham Yatra', gangotri: 'Chardham Yatra', yamunotri: 'Chardham Yatra',
 };
 
 function PlaceBlock({ p, i }: { p: Place; i: number }) {

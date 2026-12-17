@@ -30,7 +30,7 @@ export const services: { title: string; art: VehicleKind; text: string }[] = [
   { title: 'One Way Taxi', art: 'taxi', text: 'A point-to-point ride for the route and destination you choose.' },
   { title: 'Kutch Tour Package', art: 'desert', text: 'Plan a trip around the landscapes, heritage and living culture of Kutch.' },
   { title: 'Rann Utsav Booking', art: 'tent', text: 'Travel and booking assistance for your White Rann experience.' },
-  { title: 'Chhapaiya Yatra', art: 'group', text: 'Pilgrimage travel arranged for families and groups.' },
+  { title: 'Chhapaiya Dham Yatra', art: 'group', text: 'Pilgrimage travel arranged for families and groups.' },
   { title: 'Nepal Yatra', art: 'group', text: 'Yatra and tour travel to Nepal for families and groups.' },
   { title: 'Chardham Yatra', art: 'group', text: 'Travel arranged for the Chardham pilgrimage.' },
   { title: 'Group Booking', art: 'group', text: 'Coordinated travel for families, friends and organised groups.' },

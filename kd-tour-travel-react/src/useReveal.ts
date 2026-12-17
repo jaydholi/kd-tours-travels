@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const targets = 'main .ticks li, main .stats-grid li, main .oneway-card, main .oneway-copy, main .head, main .place-copy, main .feature-grid > div:first-child, main .place, main .cta-band-inner, main .step, main .more-link, main .detail-copy, main .detail-side, main .service, main .package, main .vehicle, main .reason, main .tile, main .shots figure, main .cta-copy, main .quick, footer.kd-footer';
+const targets = 'main .ticks li, main .stats-grid li, main .oneway-card, main .oneway-copy, main .yatra, main .head, main .place-copy, main .feature-grid > div:first-child, main .place, main .cta-band-inner, main .step, main .more-link, main .detail-copy, main .detail-side, main .service, main .package, main .vehicle, main .reason, main .tile, main .shots figure, main .cta-copy, main .quick, footer.kd-footer';
 
 /** Reveals blocks once as they scroll into view. Photos unmask, everything else rises. Nothing is hidden if motion is reduced. */
 export function useReveal(routeKey: string) {
