@@ -10,6 +10,8 @@ import Vehicle from '../components/common/Vehicle';
 import CtaBand from '../components/common/CtaBand';
 import Faq from '../components/common/Faq';
 import EnquiryCard from '../components/common/EnquiryCard';
+import OneWayRoutes from '../components/home/OneWayRoutes';
+import OneWayCars from '../components/common/OneWayCars';
 import PlacesStrip from '../components/common/PlacesStrip';
 
 export default function ServicePage() {
@@ -54,6 +56,7 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
           </aside>
         </div>
       </section>
+      {page.slug === 'one-way-taxi' && (<><OneWayRoutes page /><OneWayCars /></>)}
       {(page.gallery || page.highlights || page.places) && (
         <section className="section tinted" aria-label={`${page.title} highlights`}>
           <div className="container">

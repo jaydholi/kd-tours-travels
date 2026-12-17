@@ -468,3 +468,26 @@ a.reason { display: block; }
 .yatra-body h3 { font-size: 22px; color: var(--heading); }
 .yatra-body .row { margin-top: auto; padding-top: 8px; }
 @media (max-width: 960px) { .yatra-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* One way taxi page */
+.rmap-km { display: inline-block; margin-left: 8px; padding: 3px 12px; border-radius: 999px; background: #ffffff1f; font-size: 12px; font-weight: 800; }
+.oneway-page { background: var(--bg-alt); }
+.km-table { width: 100%; margin: 18px 0 8px; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.km-table th, .km-table td { padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--text); }
+.km-table thead th { font-size: 12px; color: var(--muted); background: var(--peach); }
+.km-table tbody tr:last-child > * { border-bottom: 0; }
+.km-table td { font-weight: 800; color: var(--heading); white-space: nowrap; }
+.km-table button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--heading); cursor: pointer; }
+.km-table tr { transition: background .3s; }
+.km-table tr.is-on { background: color-mix(in srgb, var(--orange) 14%, transparent); }
+.km-table tr.is-on button { color: var(--orange); }
+.car-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.car-card { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; transition: transform .35s, box-shadow .35s; }
+.car-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px #0000002e; }
+.car-card:hover .vehicle-photo { scale: 1.06; }
+.car-body { display: grid; gap: 8px; padding: 20px; }
+.car-body h3 { margin: 0; font-size: 22px; color: var(--heading); }
+.car-seats { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; color: var(--orange); }
+.car-fit { margin: 0; color: var(--muted); }
+.car-points { display: grid; gap: 4px; margin: 6px 0 10px; padding-left: 18px; font-size: 14px; color: var(--text); }
+@media (max-width: 900px) { .car-grid { grid-template-columns: 1fr; } .km-table td { white-space: normal; } }
