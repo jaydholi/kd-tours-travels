@@ -1219,3 +1219,36 @@ a.reason { display: block; }
   .services-directory-card, .services-card-visual::after, .services-card-visual-arrow, .services-details-link svg { transition: none; }
   .services-directory-card:hover { transform: none; }
 }
+
+
+/* Shared, site-wide journey call to action */
+.global-journey-cta { position: relative; isolation: isolate; overflow: hidden; padding: clamp(48px, 7vw, 88px) 0; background: #171d25; color: #fff; }
+.global-journey-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(240px, .7fr); align-items: center; gap: clamp(28px, 6vw, 80px); }
+.global-journey-copy { position: relative; z-index: 1; max-width: 720px; }
+.global-journey-kicker { display: inline-flex; align-items: center; gap: 8px; color: #f0b36e; font-size: 10px; font-weight: 900; letter-spacing: .16em; }
+.global-journey-copy h2 { max-width: 680px; margin: 15px 0 13px; color: #fff; font-size: clamp(32px, 4.8vw, 58px); font-weight: 900; line-height: 1.02; letter-spacing: -.05em; }
+.global-journey-copy p { max-width: 560px; margin: 0; color: #c4cbd3; font-size: 14px; line-height: 1.8; }
+.global-journey-trust { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 22px; }
+.global-journey-trust span { display: inline-flex; align-items: center; gap: 7px; color: #dbe2e8; font-size: 11px; font-weight: 700; }
+.global-journey-trust svg { color: #83d5aa; }
+.global-journey-actions { position: relative; z-index: 1; display: grid; gap: 12px; width: 100%; max-width: 300px; justify-self: end; }
+.global-journey-primary, .global-journey-whatsapp { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 19px; border-radius: 10px; font-size: 13px; font-weight: 900; transition: transform .22s, box-shadow .22s, background .22s; }
+.global-journey-primary { background: #f0a85e; color: #1c2025; box-shadow: 0 10px 28px #f0a85e30; }
+.global-journey-primary:hover { transform: translateY(-3px); background: #ffc17e; box-shadow: 0 15px 32px #f0a85e42; }
+.global-journey-whatsapp { justify-content: center; border: 1px solid #ffffff40; background: #ffffff0b; color: #fff; }
+.global-journey-whatsapp:hover { transform: translateY(-2px); border-color: #55c88a; background: #1c9b6330; }
+.global-journey-call { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 5px 0; color: #d5dce3; font-size: 11px; font-weight: 700; }
+.global-journey-call:hover { color: #f0b36e; }
+.global-journey-orbit { position: absolute; z-index: -1; display: block; width: 360px; height: 360px; border: 1px solid #ffffff12; border-radius: 50%; pointer-events: none; }
+.global-journey-orbit-one { top: -230px; right: -110px; box-shadow: 0 0 0 35px #ffffff05, 0 0 0 75px #ffffff04; }
+.global-journey-orbit-two { right: 18%; bottom: -310px; width: 420px; height: 420px; border-color: #f0a85e20; }
+@media (max-width: 700px) {
+  .global-journey-inner { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .global-journey-actions { max-width: 100%; justify-self: stretch; }
+  .global-journey-copy h2 { max-width: 540px; }
+  .global-journey-trust { gap: 10px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .global-journey-primary, .global-journey-whatsapp { transition: none; }
+  .global-journey-primary:hover, .global-journey-whatsapp:hover { transform: none; }
+}
