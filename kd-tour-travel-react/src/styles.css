@@ -491,3 +491,137 @@ a.reason { display: block; }
 .car-fit { margin: 0; color: var(--muted); }
 .car-points { display: grid; gap: 4px; margin: 6px 0 10px; padding-left: 18px; font-size: 14px; color: var(--text); }
 @media (max-width: 900px) { .car-grid { grid-template-columns: 1fr; } .km-table td { white-space: normal; } }
+
+/* Destination and fleet layout hardening.
+   Explicit grid areas prevent the full-width reach/map panel from displacing
+   alternating photo/copy columns on desktop and keep a predictable mobile order. */
+.place-full {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "photo copy"
+    "extra extra";
+  align-items: stretch;
+  gap: clamp(18px, 3vw, 32px);
+  scroll-margin-top: 150px;
+}
+.place-full.flip {
+  grid-template-areas:
+    "copy photo"
+    "extra extra";
+}
+.place-full > .place-photo {
+  grid-area: photo;
+  order: 0;
+  min-width: 0;
+  height: clamp(280px, 34vw, 430px);
+}
+.place-full > .place-copy {
+  grid-area: copy;
+  min-width: 0;
+  align-self: center;
+}
+.place-full > .place-extra {
+  grid-area: extra;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 12px clamp(18px, 3vw, 32px);
+  padding: clamp(16px, 2.5vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.place-full .place-extra > h4 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  color: var(--heading);
+  font-size: 18px;
+}
+.place-full .place-extra > .reach {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+}
+.place-full .reach > div { min-width: 0; }
+.place-full .reach dt {
+  margin-bottom: 2px;
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.place-full .reach dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.place-full .place-extra > .explorer {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+.place-full .place-photo .photo,
+.place-full .place-photo .photo-missing,
+.place-full .place-photo .place-fallback {
+  width: 100%;
+  height: 100%;
+}
+.place-full .place-photo .credit { z-index: 1; }
+.place-full .place-fallback {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 24px;
+  color: #fff;
+  background: radial-gradient(circle at 75% 20%, #f4772166, transparent 38%), linear-gradient(135deg, #23233f, #68401f);
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 900;
+  text-align: center;
+}
+.place-full .explorer-view { min-height: 260px; height: clamp(260px, 28vw, 340px); }
+.place-full .explorer-view iframe { display: block; width: 100%; height: 100%; min-height: inherit; border: 0; }
+.place-full .explorer-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.place-full .explorer-links .btn { flex: 1 1 180px; }
+
+@media (max-width: 960px) {
+  .place-full,
+  .place-full.flip {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "copy" "extra";
+    gap: 20px;
+  }
+  .place-full > .place-photo { height: clamp(250px, 55vw, 380px); }
+  .place-full > .place-copy { align-self: auto; }
+  .place-full > .place-extra {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+  .place-full .place-extra > h4,
+  .place-full .place-extra > .reach,
+  .place-full .place-extra > .explorer {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .place-full .explorer-view { height: 300px; }
+}
+@media (max-width: 620px) {
+  .place-full > .place-photo { height: 250px; border-radius: 14px; }
+  .place-full > .place-extra { padding: 16px; border-radius: 14px; }
+  .place-full .explorer-view { height: 240px; min-height: 240px; }
+  .place-full .explorer-links .btn { flex-basis: 100%; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .place-full .place-photo .photo { transition: none; }
+}
+
