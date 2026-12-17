@@ -6,12 +6,12 @@ import Photo from '../common/Photo';
 
 /** Photographic page header with breadcrumb and the page's single H1. */
 export default function PageHero({ title, lead, bg, trail }: { title: string; lead: string; bg: string; trail: { label: string; to?: string }[] }) {
-  const p = photo(bg, 1800);
+  const p = bg ? photo(bg, 1800) : null;
   const reduce = !!useReducedMotion();
   const rise = (delay: number) => ({ initial: { opacity: 0, y: reduce ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: reduce ? 0 : 0.8, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const } });
   return (
     <section className="page-hero" aria-labelledby="page-title">
-      <Parallax><Photo src={p.src} alt="" eager /></Parallax>
+      {p && <Parallax><Photo src={p.src} alt="" eager /></Parallax>}
       <div className="container">
         <motion.nav aria-label="Breadcrumb" className="crumbs" {...rise(0)}>
           <Link to="/">Home</Link>
@@ -20,7 +20,7 @@ export default function PageHero({ title, lead, bg, trail }: { title: string; le
         <motion.h1 id="page-title" {...rise(0.12)}>{title}</motion.h1>
         <motion.p {...rise(0.26)}>{lead}</motion.p>
       </div>
-      <a className="credit" href={p.credit} {...newTab}>Photo: Wikimedia Commons</a>
+      {p && <a className="credit" href={p.credit} {...newTab}>Photo: Wikimedia Commons</a>}
     </section>
   );
 }

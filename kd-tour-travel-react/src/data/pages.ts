@@ -3,6 +3,7 @@ import { services, type VehicleKind } from './site';
 export type ServicePageData = {
   slug: string; title: string; art: VehicleKind; bg: string; headline: string; intro: string;
   goodFor: string[]; share: string[]; note?: string;
+  gallery?: { file: string; alt: string }[]; highlights?: { title: string; items: string[] }; places?: string[];
 };
 
 type Extra = Omit<ServicePageData, 'title' | 'art'>;
@@ -14,12 +15,18 @@ const extra: Record<string, Extra> = {
     intro: 'Hire a car for local sightseeing, airport or station transfers and outstation travel across Kutch and Gujarat.',
     goodFor: ['Sightseeing around Bhuj', 'Transfers', 'Outstation trips', 'Family travel'],
     share: ['Pickup point and destination', 'Travel date and time', 'Number of passengers', 'One-way or return'],
+    gallery: [{ file: 'Maruti Suzuki Dzire VXi VVT (front).JPG', alt: 'Sedan car' }, { file: 'Toyota Innova Crysta.jpg', alt: 'SUV for family travel' }, { file: 'Prag Mahal Palace Bhuj.jpg', alt: 'Prag Mahal in Bhuj' }],
+    highlights: { title: 'Common car rental uses', items: ['Bhuj local sightseeing', 'Airport and railway station transfers', 'Bhuj to Mandvi and the coast', 'Bhuj to the White Rann and Kala Dungar', 'Outstation trips within Gujarat'] },
+    places: ['bhuj', 'mandvi'],
   },
   'Self Drive Car': {
     slug: 'self-drive-car', bg: 'Rann of Kutch from Kala Dungar.jpg', headline: 'Self drive car for exploring at your own pace',
     intro: 'Take the wheel and plan your own stops across Kutch and Gujarat, from viewpoints to villages.',
     goodFor: ['Independent travellers', 'Flexible itineraries', 'Small groups and families', 'Longer stays'],
     share: ['Pickup date and return date', 'Number of travellers', 'Preferred car type', 'Where you plan to go'],
+    gallery: [{ file: 'Toyota Innova Crysta.jpg', alt: 'SUV' }, { file: 'Rann of Kutch from Kala Dungar.jpg', alt: 'View from Kala Dungar' }, { file: 'Mandvi Beach.jpg', alt: 'Mandvi beach' }],
+    highlights: { title: 'Drives people plan', items: ['Bhuj to Mandvi along the coast', 'Bhuj towards Dhordo and the White Rann', 'Kala Dungar viewpoint', 'Stops at villages and craft markets'] },
+    places: ['kala-dungar', 'mandvi'],
     note: 'Rental terms, required documents and any deposit are confirmed by KD Tours & Travels when you enquire.',
   },
   'Tempo Traveller': {
@@ -27,57 +34,83 @@ const extra: Record<string, Extra> = {
     intro: 'A shared road vehicle for holidays, excursions and group trips where everyone travels together.',
     goodFor: ['Family holidays', 'Friends and excursions', 'Kutch group tours', 'Pilgrimage and event travel'],
     share: ['Route and dates', 'Group size', 'Pickup location', 'Any luggage you will carry'],
+    gallery: [{ file: 'Force Traveller Luxury.jpg', alt: 'Force Traveller' }, { file: 'White Rann Longview.jpg', alt: 'White Rann' }, { file: 'Mandvi Beach.jpg', alt: 'Mandvi beach' }],
+    highlights: { title: 'Why groups choose it', items: ['Everyone travels in one vehicle', 'Room for luggage on longer trips', 'One driver and one plan for the group', 'Comfortable for family and friends tours'] },
+    places: ['white-desert', 'bhuj'],
   },
   'Force Urbania': {
     slug: 'force-urbania', bg: 'Aina Mahal 01.jpg', headline: 'Force Urbania for premium group travel',
     intro: 'A premium group vehicle for longer road journeys, functions and events when comfort matters.',
     goodFor: ['Premium group travel', 'Functions and events', 'Gujarat road journeys', 'Corporate groups'],
     share: ['Route and dates', 'Group size', 'Pickup location', 'Purpose of the trip'],
+    gallery: [{ file: 'Aina Mahal 01.jpg', alt: 'Aina Mahal' }, { file: 'Vijay Vilas Palace.jpg', alt: 'Vijay Vilas Palace' }],
+    highlights: { title: 'Typical uses', items: ['Premium group road journeys', 'Weddings and functions', 'Corporate and event groups', 'Long routes across Gujarat'] },
+    places: ['bhuj', 'vijay-vilas-palace'],
   },
   'Mini Bus': {
     slug: 'mini-bus', bg: 'Vijay Vilas Palace.jpg', headline: 'Mini bus for larger groups',
     intro: 'Move bigger groups together for events, weddings, school or office outings and group tours.',
     goodFor: ['Larger groups', 'Events and functions', 'Group tours', 'Day outings'],
     share: ['Group size', 'Route and dates', 'Pickup and drop points', 'Single day or multi-day'],
+    gallery: [{ file: 'Vijay Vilas Palace.jpg', alt: 'Vijay Vilas Palace' }, { file: 'Camel herd Kutch IMG 1895.jpg', alt: 'Camels in Kutch' }, { file: 'Mandvi Beach.jpg', alt: 'Mandvi beach' }],
+    highlights: { title: 'Typical uses', items: ['School and college outings', 'Office and community trips', 'Wedding guest transport', 'Group tours of Kutch'] },
+    places: ['mandvi', 'bhuj'],
   },
   'One Way Taxi': {
     slug: 'one-way-taxi', bg: 'Rann of Kutch - White Desert.jpg', headline: 'One way taxi between the places you choose',
     intro: 'A point-to-point ride for the route and destination you pick, without planning a return journey.',
     goodFor: ['Airport and station drops', 'City to city travel', 'Kutch to elsewhere in Gujarat', 'Single-direction trips'],
     share: ['Pickup point', 'Drop point', 'Date and time', 'Number of passengers'],
+    gallery: [{ file: 'Maruti Suzuki Dzire VXi VVT (front).JPG', alt: 'Taxi sedan' }, { file: 'Rann of Kutch - White Desert.jpg', alt: 'White Desert' }, { file: 'Prag Mahal Palace Bhuj.jpg', alt: 'Bhuj' }],
+    highlights: { title: 'Popular one-way routes', items: ['Bhuj airport or station to your hotel', 'Bhuj to Mandvi', 'Bhuj to the White Rann area', 'Kutch to other cities in Gujarat'] },
+    places: ['bhuj', 'great-rann-of-kutch'],
   },
   'Kutch Tour Package': {
     slug: 'kutch-tour-package', bg: 'White Rann of Kutch.jpg', headline: 'Kutch tour packages planned around you',
     intro: 'Plan a trip around the landscapes, heritage and living culture of Kutch, with travel arranged by KD Tours & Travels.',
     goodFor: ['Families and couples', 'First-time visitors', 'Photography trips', 'Small and large groups'],
     share: ['Preferred dates', 'Number of days', 'Places you want to see', 'Group size'],
+    gallery: [{ file: 'White Rann of Kutch.jpg', alt: 'White Rann' }, { file: 'Prag Mahal Palace Bhuj.jpg', alt: 'Prag Mahal' }, { file: 'Mandvi Beach.jpg', alt: 'Mandvi beach' }, { file: 'Aina Mahal 01.jpg', alt: 'Aina Mahal' }],
+    highlights: { title: 'Places a Kutch tour can include', items: ['Bhuj: Aina Mahal and Prag Mahal', 'Mandvi beach and Vijay Vilas Palace', 'Kala Dungar viewpoint', 'The White Rann at sunset', 'Craft villages, as time allows'] },
+    places: ['bhuj', 'mandvi', 'kala-dungar', 'white-desert'],
   },
   'Rann Utsav Booking': {
     slug: 'rann-utsav-booking', bg: 'Sunset at Rann of Kutch, Dhordo, Gujarat.jpg', headline: 'Rann Utsav booking and travel assistance',
     intro: 'Ask us about travel and booking help for your White Rann experience, including the journey there and back.',
     goodFor: ['Families and friends', 'Group visits', 'Sunset and salt-desert trips', 'Visitors from outside Kutch'],
     share: ['Dates you prefer', 'Number of guests', 'Where you are travelling from', 'Whether you need a vehicle'],
+    gallery: [{ file: 'Rann Utsav Begins (11475093753).jpg', alt: 'Rann Utsav' }, { file: 'Sunset at Rann of Kutch, Dhordo, Gujarat.jpg', alt: 'Sunset at the Rann' }, { file: 'White Rann Longview.jpg', alt: 'White Rann' }],
+    highlights: { title: 'What to know before you go', items: ['The festival runs in a season, not all year', 'The Rann is far from Bhuj, so plan the day', 'Sunset is the busiest and most scenic time', 'Carry water, sun protection and light warm wear'] },
+    places: ['great-rann-of-kutch', 'white-desert'],
     note: 'Festival dates and availability change each season, so they are confirmed with you at enquiry.',
   },
   'Chhapaiya Yatra': {
-    slug: 'chhapaiya-yatra', bg: 'Somnath temple Gujarat India.jpg', headline: 'Chhapaiya Yatra travel for families and groups',
+    slug: 'chhapaiya-yatra', bg: '', headline: 'Chhapaiya Yatra travel for families and groups',
     intro: 'Pilgrimage travel arranged by KD Tours & Travels, so your group can focus on the yatra and not on the logistics.',
     goodFor: ['Families and elders', 'Satsang and community groups', 'Group pilgrimages', 'Travellers starting from Kutch or Gujarat'],
     share: ['Preferred dates', 'Group size', 'Starting point', 'Vehicle preference, if any'],
-    note: 'Route, number of days and rates are confirmed with you when you enquire. The photo is representative.',
+    highlights: { title: 'About Chhapaiya', items: ['A village in Gonda district, Uttar Pradesh', 'The birthplace of Bhagwan Swaminarayan', 'Holy sites include Shri Swaminarayan Mandir, Ghanshyam Bhavan and Narayan Sarovar', 'A long journey from Gujarat, so planning matters'] },
+    places: ['chhapaiya'],
+    note: 'Route, number of days and rates are confirmed with you when you enquire.',
   },
   'Nepal Yatra': {
-    slug: 'nepal-yatra', bg: 'Somnath temple Gujarat India.jpg', headline: 'Nepal yatra travel arranged for you',
+    slug: 'nepal-yatra', bg: 'The Pashupatinath Temple 27.jpg', headline: 'Nepal yatra travel arranged for you',
     intro: 'Yatra and tour travel to Nepal for families and groups, planned together with you before you leave.',
     goodFor: ['Family yatras', 'Group tours', 'Longer multi-day journeys', 'Travellers from Kutch and Gujarat'],
     share: ['Preferred dates', 'Number of travellers', 'Starting point', 'Places you wish to include'],
+    gallery: [{ file: 'The Pashupatinath Temple 27.jpg', alt: 'Pashupatinath Temple, Kathmandu' }, { file: 'IMG 0483 Kathmandu Pashupatinath.jpg', alt: 'Pashupatinath, Kathmandu' }],
+    highlights: { title: 'A Nepal yatra can include', items: ['Kathmandu as the base', 'Pashupatinath Temple on the Bagmati river', 'Other temples and sights, as you choose', 'Border and document guidance before you leave'] },
+    places: ['pashupatinath-nepal'],
     note: 'Route, days and rates are confirmed with you when you enquire. The photo is representative.',
   },
   'Chardham Yatra': {
-    slug: 'chardham-yatra', bg: 'Somnath temple Gujarat India.jpg', headline: 'Chardham Yatra travel with a team that plans ahead',
+    slug: 'chardham-yatra', bg: 'Badrinath temple.jpg', headline: 'Chardham Yatra travel with a team that plans ahead',
     intro: 'Travel arranged for the Chardham pilgrimage, which covers Yamunotri, Gangotri, Kedarnath and Badrinath.',
     goodFor: ['Families and senior travellers', 'Group pilgrimages', 'Multi-day yatra journeys', 'Travellers from Kutch and Gujarat'],
     share: ['Preferred dates', 'Group size', 'Starting point', 'Any needs for elders or children'],
+    gallery: [{ file: 'Badrinath temple.jpg', alt: 'Badrinath temple' }, { file: 'Gangotri temple.jpg', alt: 'Gangotri temple' }],
+    highlights: { title: 'The four dhams', items: ['Yamunotri: source region of the Yamuna', 'Gangotri: on the Bhagirathi river', 'Kedarnath: Himalayan Shiva temple', 'Badrinath: temple town on the Alaknanda'] },
+    places: ['yamunotri', 'gangotri', 'kedarnath', 'badrinath'],
     note: 'Route, days and rates are confirmed with you when you enquire. The photo is representative.',
   },
   'Group Booking': {
@@ -85,6 +118,8 @@ const extra: Record<string, Extra> = {
     intro: 'Coordinated travel for families, friends and organised groups, with the right vehicle for your numbers.',
     goodFor: ['Family gatherings', 'Friends and clubs', 'Organised tours', 'Events'],
     share: ['Group size', 'Route and dates', 'Pickup locations', 'Vehicle preference, if any'],
+    gallery: [{ file: 'Camel herd Kutch IMG 1895.jpg', alt: 'Camels in Kutch' }, { file: 'Force Traveller Luxury.jpg', alt: 'Group vehicle' }, { file: 'Mandvi Beach.jpg', alt: 'Mandvi beach' }],
+    highlights: { title: 'We plan around your group', items: ['The right vehicle for your numbers', 'Several pickup points, if needed', 'One plan for the whole trip', 'Family, friends, community and event groups'] },
   },
 };
 

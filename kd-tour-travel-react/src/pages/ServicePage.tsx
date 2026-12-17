@@ -1,7 +1,9 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { Check, MessageCircle, Phone } from 'lucide-react';
+import { Check, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { bySlug, packageDetails, servicePages, servicePath, packagePath, type ServicePageData } from '../data/pages';
-import { enquire, newTab, TEL_MAIN } from '../data/site';
+import { enquire, newTab, photo, TEL_MAIN } from '../data/site';
+import { placeBy } from '../data/places';
+import Photo from '../components/common/Photo';
 import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
 import Vehicle from '../components/common/Vehicle';
@@ -52,7 +54,34 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
           </aside>
         </div>
       </section>
-      <section className="section tinted">
+      {(page.gallery || page.highlights || page.places) && (
+        <section className="section tinted" aria-label={`${page.title} highlights`}>
+          <div className="container">
+            {page.highlights && (
+              <div className="hl">
+                <h2>{page.highlights.title}</h2>
+                <ul className="ticks two">{page.highlights.items.map((i) => <li key={i}><Check size={18} aria-hidden="true" />{i}</li>)}</ul>
+              </div>
+            )}
+            {page.gallery && (
+              <ul className="gal">
+                {page.gallery.map((g) => { const ph = photo(g.file, 900); return (
+                  <li key={g.file}><figure><Photo src={ph.src} alt={g.alt} /><a className="credit" href={ph.credit} {...newTab}>Photo: Wikimedia Commons</a></figure></li>
+                ); })}
+              </ul>
+            )}
+            {page.places && (
+              <div className="hl">
+                <h3>Place guides: how to reach, map and 3D view</h3>
+                <div className="more left">
+                  {page.places.map((id) => { const pl = placeBy(id); return pl ? <Link className="more-link" key={id} to={`/destinations#${id}`}><MapPin size={15} aria-hidden="true" /> {pl.title.split(',')[0]}</Link> : null; })}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+      <section className="section">
         <div className="container">
           <header className="head"><h2>How booking works</h2></header>
           <ol className="steps">
