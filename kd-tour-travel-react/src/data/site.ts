@@ -15,7 +15,7 @@ export const navLinks = [
   { label: 'Tour Package', href: '/tour-packages' },
   { label: 'Destinations', href: '/destinations' },
   { label: 'Fleet', href: '/fleet' },
-  { label: 'Rann Utsav', href: '/rann-utsav' },
+ // { label: 'Rann Utsav', href: '/rann-utsav' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -28,8 +28,8 @@ export const services: { title: string; art: VehicleKind; text: string }[] = [
   { title: 'Force Urbania', art: 'urbania', text: 'A premium group travel option for comfortable road journeys.' },
   { title: 'Mini Bus', art: 'bus', text: 'Transport for larger groups attending events or going on tour.' },
   { title: 'One Way Taxi', art: 'taxi', text: 'A point-to-point ride for the route and destination you choose.' },
-  { title: 'Kutch Tour Package', art: 'desert', text: 'Plan a trip around the landscapes, heritage and living culture of Kutch.' },
-  { title: 'Rann Utsav Booking', art: 'tent', text: 'Travel and booking assistance for your White Rann experience.' },
+ // { title: 'Kutch Tour Package', art: 'desert', text: 'Plan a trip around the landscapes, heritage and living culture of Kutch.' },
+ // { title: 'Rann Utsav Booking', art: 'tent', text: 'Travel and booking assistance for your White Rann experience.' },
   { title: 'Chhapaiya Dham Yatra', art: 'group', text: 'Pilgrimage travel arranged for families and groups.' },
   { title: 'Nepal Yatra', art: 'group', text: 'Yatra and tour travel to Nepal for families and groups.' },
   { title: 'Chardham Yatra', art: 'group', text: 'Travel arranged for the Chardham pilgrimage.' },
