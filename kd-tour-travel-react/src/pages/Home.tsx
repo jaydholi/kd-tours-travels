@@ -5,7 +5,7 @@ import BigWords from '../components/common/BigWords';
 import PromoBanner from '../components/home/PromoBanner';
 import Marquee from '../components/common/Marquee';
 import RoadDivider from '../components/common/RoadDivider';
-import About from '../components/home/About';
+import OneWayRoutes from '../components/home/OneWayRoutes';
 import Services from '../components/home/Services';
 import Packages from '../components/home/Packages';
 import Destinations from '../components/home/Destinations';
@@ -22,7 +22,7 @@ export default function Home() {
       <QuickBook />
       <PromoBanner />
       <Marquee />
-      <About />
+      <OneWayRoutes />
       <Services />
       <RoadDivider />
       <Packages />

@@ -407,3 +407,29 @@ a.reason { display: block; }
 .more.left { justify-content: flex-start; }
 .more-link svg { color: var(--orange); vertical-align: -2px; }
 @media (max-width: 960px) { .place-full { grid-template-columns: minmax(0, 1fr); } .place-full .place-extra { grid-template-columns: minmax(0, 1fr); } .place-extra .explorer { grid-column: 1; grid-row: auto; } .ticks.two { grid-template-columns: minmax(0, 1fr); } .chips { top: 68px; } }
+
+/* One way cab routes */
+.oneway { background: var(--bg-alt); }
+.oneway-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.oneway h2 { margin-bottom: 12px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; color: var(--heading); }
+.oneway .row { margin-top: 22px; }
+.oneway-routes h3 { margin-bottom: 14px; font-size: 20px; color: var(--heading); }
+.oneway-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.oneway-card a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-weight: 700; color: var(--heading); transition: translate .3s, border-color .3s, box-shadow .3s; }
+.oneway-card a:hover { translate: 0 -4px; border-color: var(--orange); box-shadow: 0 14px 28px #00000026; }
+.oneway-from { font-size: 14px; color: var(--muted); }
+.oneway-to { flex: 1; text-align: right; font-size: 15px; }
+.oneway-line { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #000; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.oneway-card a:hover .oneway-line { transform: translateX(6px); }
+.note.left { text-align: left; }
+@media (max-width: 960px) { .oneway-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .oneway-list { grid-template-columns: minmax(0, 1fr); } }
+
+.oneway-card.is-special a { position: relative; border-color: color-mix(in srgb, var(--orange) 45%, var(--line)); }
+.oneway-card.is-special a::before { content: 'Special'; position: absolute; top: -9px; left: 14px; padding: 1px 8px; border-radius: 999px; background: var(--orange); color: #000; font-size: 10px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+.oneway-card.is-other a { border-style: dashed; background: transparent; }
+.oneway-sub { margin: 22px 0 10px; font-size: 16px; }
+.oneway-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.oneway-chips a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 700; transition: border-color .25s, background-color .25s; }
+.oneway-chips a:hover { border-color: var(--orange); background: var(--peach); }
+.oneway-chips svg { color: var(--orange); }

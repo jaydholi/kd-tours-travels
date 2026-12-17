@@ -62,7 +62,7 @@ const extra: Record<string, Extra> = {
     goodFor: ['Airport and station drops', 'City to city travel', 'Kutch to elsewhere in Gujarat', 'Single-direction trips'],
     share: ['Pickup point', 'Drop point', 'Date and time', 'Number of passengers'],
     gallery: [{ file: 'Maruti Suzuki Dzire VXi VVT (front).JPG', alt: 'Taxi sedan' }, { file: 'Rann of Kutch - White Desert.jpg', alt: 'White Desert' }, { file: 'Prag Mahal Palace Bhuj.jpg', alt: 'Bhuj' }],
-    highlights: { title: 'Popular one-way routes', items: ['Bhuj airport or station to your hotel', 'Bhuj to Mandvi', 'Bhuj to the White Rann area', 'Kutch to other cities in Gujarat'] },
+    highlights: { title: 'Special one-way routes', items: ['Bhuj to Ahmedabad', 'Bhuj to Surat', 'Bhuj to Vadodara', 'Bhuj to Rajkot', 'Bhuj to Mumbai', 'Airport or station transfers in Bhuj'] },
     places: ['bhuj', 'great-rann-of-kutch'],
   },
   'Kutch Tour Package': {
