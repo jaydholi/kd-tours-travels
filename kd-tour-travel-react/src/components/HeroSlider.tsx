@@ -46,7 +46,7 @@ export const SLIDES: Slide[] = [
   }),
 ];
 
-const DURATION = 6500;
+const DURATION = 2000;
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** Each slide drifts a different way so the set never feels repeated. */
@@ -139,7 +139,7 @@ export default function HeroSlider() {
 
   const s = SLIDES[i];
   const m = motions[s.zoom];
-  const t = (delay: number) => (reduce ? { duration: 0 } : { duration: 0.9, ease, delay });
+  const t = (delay: number) => (reduce ? { duration: 0 } : { duration: 0.55, ease, delay: delay * 0.5 });
 
   return (
     <section
@@ -154,12 +154,12 @@ export default function HeroSlider() {
         <motion.div
           key={s.id} className="kd-hero__bg"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          transition={{ duration: reduce ? 0 : 1.3, ease: 'easeInOut' }}
+          transition={{ duration: reduce ? 0 : 0.7, ease: 'easeInOut' }}
         >
           <motion.div
             className="kd-hero__zoom"
             initial={reduce ? m.to : m.from} animate={m.to}
-            transition={{ duration: reduce ? 0 : DURATION / 1000 + 2.5, ease: 'linear' }}
+            transition={{ duration: reduce ? 0 : DURATION / 1000 + 0.7, ease: 'linear' }}
           >
             {s.img ? (
               <img src={s.img} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: s.pos }} onError={useFallback(s.id, s.fallback!)} />
@@ -176,7 +176,7 @@ export default function HeroSlider() {
         <AnimatePresence mode="wait">
           <motion.div
             key={s.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${s.label}`}
-            exit={{ opacity: 0, y: reduce ? 0 : -14, transition: { duration: 0.35 } }}
+            exit={{ opacity: 0, y: reduce ? 0 : -14, transition: { duration: 0.2 } }}
           >
             <motion.p className="kd-hero__kicker" initial={{ opacity: 0, x: reduce ? 0 : -16 }} animate={{ opacity: 1, x: 0 }} transition={t(0)}>
               <span>{String(i + 1).padStart(2, '0')}</span>{s.label}
