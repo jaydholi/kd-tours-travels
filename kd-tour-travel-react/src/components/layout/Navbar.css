@@ -1,5 +1,5 @@
-.nav { position: sticky; top: 0; z-index: 50; background: transparent; border-bottom: 1px solid transparent; animation: nav-in .8s cubic-bezier(.22, 1, .36, 1) both; transition: background-color .35s, box-shadow .35s, border-color .35s; }
-.nav.is-scrolled { background: var(--nav-bg); backdrop-filter: blur(14px); border-color: var(--line); box-shadow: 0 6px 24px #0000001f; }
+.nav { position: sticky; top: 0; z-index: 50; width: 100%; margin-bottom: -84px; background: transparent !important; border-bottom: 1px solid transparent; animation: nav-in .8s cubic-bezier(.22, 1, .36, 1) both; transition: background-color .35s, box-shadow .35s, border-color .35s; }
+.nav.is-scrolled { background: rgb(from var(--nav-bg) r g b / 78%) !important; backdrop-filter: blur(14px); border-color: var(--line); box-shadow: 0 6px 24px #0000001f; }
 @keyframes nav-in { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
 .nav-inner { height: 84px; display: flex; align-items: center; gap: 12px; }
 /* The logo has white lettering, so it sits on a black plate */
@@ -24,6 +24,7 @@
 .theme-toggle[aria-checked='true'] svg:last-of-type, .theme-toggle[aria-checked='false'] svg:first-of-type { color: #000; }
 
 @media (max-width: 1180px) {
+  .nav { margin-bottom: 0; background: transparent !important; }
   /* Transparent header at the top on phones and tablets as well as desktop. */
   .nav { background: transparent; }
   .nav.is-scrolled {
