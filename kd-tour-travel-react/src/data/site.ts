@@ -1,3 +1,6 @@
+const forceUrbania = '/force-urbania.png';
+const miniBus = '/mini-bus.png';
+
 export const PHONE_MAIN = '+91 76218 13464';
 export const PHONE_ALT = '+91 99245 09219';
 export const TEL_MAIN = 'tel:+917621813464';
@@ -64,5 +67,7 @@ export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> 
     sedan: photo('Maruti Suzuki Dzire VXi VVT (front).JPG', 800),
     suv: photo('Toyota Innova Crysta.jpg', 800),
     traveller: photo('Force Traveller Luxury.jpg', 800),
+    urbania: { src: forceUrbania },
+    bus: { src: miniBus },
   },
 };

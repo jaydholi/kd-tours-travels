@@ -9,18 +9,17 @@ import Vehicle from '../components/common/Vehicle';
 import CtaBand from '../components/common/CtaBand';
 import { fleet } from '../components/home/Fleet';
 
-const categories = ['All vehicles', 'Cars & SUVs', 'Group travel'] as const;
+const categories = ['All vehicles', 'Sedans & SUVs', 'Group travel'] as const;
 type Category = typeof categories[number];
 
 function categoryFor(title: string): Exclude<Category, 'All vehicles'> {
-  return title === 'Cars' || title === 'SUVs' ? 'Cars & SUVs' : 'Group travel';
+  return title === 'Sedans' || title === 'SUVs' ? 'Sedans & SUVs' : 'Group travel';
 }
 
 export default function FleetPage() {
   const [category, setCategory] = useState<Category>('All vehicles');
   const [query, setQuery] = useState('');
-  usePageMeta('Our Fleet | KD Tours & Travels, Kutch', 'Explore cars, SUVs, Tempo Traveller, Force Urbania and mini bus options for comfortable travel in Kutch and Gujarat. Enquire about the right vehicle for your group.');
-
+    usePageMeta('Our Fleet | KD Tours & Travels, Kutch', 'Explore sedans, SUVs, Tempo Traveller, Force Urbania and mini bus options for comfortable travel in Kutch and Gujarat. Enquire about the right vehicle for your group.');
   const visibleFleet = useMemo(() => {
     const term = query.trim().toLowerCase();
     return fleet.filter((vehicle) => {
