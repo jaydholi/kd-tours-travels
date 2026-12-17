@@ -3,7 +3,7 @@ import { MessageCircle, Phone } from 'lucide-react';
 import { newTab, services, wa, TEL_MAIN, TEL_ALT, PHONE_MAIN, PHONE_ALT } from '../../data/site';
 import Parallax from '../common/Parallax';
 import Photo from '../common/Photo';
-import inquiryBg from 'kd-tour-travel-react/public/Kutch-contact-card.jpeg';
+const inquiryBg = '/Kutch-contact-card.jpeg';
 
 export default function Contact() {
   const [form, setForm] = useState({ service: '', date: '', name: '', mobile: '' });
