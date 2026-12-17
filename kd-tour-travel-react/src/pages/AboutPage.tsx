@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Compass, HeartHandshake, MapPinned, MessageCircle, ShieldCheck, Sparkles, Users, WalletCards } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Compass, HeartHandshake, MapPinned, MessageCircle, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
 import Stats from '../components/common/Stats';
