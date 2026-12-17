@@ -1,4 +1,7 @@
 import HeroSlider from '../components/HeroSlider';
+import QuickBook from '../components/home/QuickBook';
+import Journey from '../components/home/Journey';
+import BigWords from '../components/common/BigWords';
 import PromoBanner from '../components/home/PromoBanner';
 import Marquee from '../components/common/Marquee';
 import RoadDivider from '../components/common/RoadDivider';
@@ -16,12 +19,15 @@ export default function Home() {
   return (
     <main id="main">
       <HeroSlider />
+      <QuickBook />
       <PromoBanner />
       <Marquee />
       <About />
       <Services />
       <RoadDivider />
       <Packages />
+      <Journey />
+      <BigWords />
       <KutchGuide />
       <Destinations />
       <Fleet />

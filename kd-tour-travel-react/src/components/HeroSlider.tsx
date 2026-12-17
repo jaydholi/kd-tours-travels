@@ -100,6 +100,12 @@ export default function HeroSlider() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running, i, go]);
 
+  const glow = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'ArrowRight') go(i + 1);
     if (e.key === 'ArrowLeft') go(i - 1);
@@ -126,7 +132,7 @@ export default function HeroSlider() {
     <section
       ref={root} id="home" className="kd-hero" tabIndex={0}
       aria-roledescription="carousel" aria-label="KD Tours & Travels highlights"
-      onKeyDown={onKey}
+      onKeyDown={onKey} onPointerMove={glow}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
       onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
@@ -142,6 +148,8 @@ export default function HeroSlider() {
         </motion.div>
       </AnimatePresence>
       <div className="kd-hero__scrim" />
+      <div className="kd-hero__glow" aria-hidden="true" />
+      <div className="kd-hero__dust" aria-hidden="true">{Array.from({ length: 14 }, (_, k) => <i key={k} style={{ left: `${(k * 37) % 100}%`, animationDelay: `${(k * 0.9) % 9}s`, animationDuration: `${9 + (k % 5) * 2}s` }} />)}</div>
 
       <div className="kd-hero__content" aria-live={running ? 'off' : 'polite'}>
         <AnimatePresence mode="wait">
@@ -164,6 +172,7 @@ export default function HeroSlider() {
         </AnimatePresence>
       </div>
 
+      <div className="kd-hero__cue" aria-hidden="true"><span /></div>
       <div className="kd-hero__controls">
         <button type="button" className="kd-hero__arrow" aria-label="Previous slide" onClick={() => go(i - 1)}>‹</button>
         <div className="kd-hero__dots" role="group" aria-label="Choose slide">
