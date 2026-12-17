@@ -4,7 +4,7 @@ import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
 import Stats from '../components/common/Stats';
 import Photo from '../components/common/Photo';
-import { newTab, photo } from '../data/site';
+import { newTab, photo, wa } from '../data/site';
 
 const values = [
   { Icon: Compass, title: 'Local knowledge', text: 'Based in Meghpar, we help travellers discover Bhuj, Kutch and the wider Gujarat region.' },
