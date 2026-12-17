@@ -5,6 +5,7 @@ import WhatsAppButton from './components/layout/WhatsAppButton';
 import ScrollManager from './components/layout/ScrollManager';
 import ScrollProgress from './components/layout/ScrollProgress';
 import BackToTop from './components/layout/BackToTop';
+import GlobalJourneyCTA from './components/layout/GlobalJourneyCTA';
 import useTilt from './hooks/useTilt';
 import { useReveal } from './useReveal';
 import Home from './pages/Home';
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <GlobalJourneyCTA />
       <Footer />
       <WhatsAppButton />
       <BackToTop />
