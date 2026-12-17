@@ -1,4 +1,4 @@
-import { Check, MapPin, MessageCircle } from 'lucide-react';
+import { Backpack, CalendarDays, Camera, Check, Compass, Lightbulb, MapPin, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { enquire, newTab } from '../data/site';
 import { places, type Place } from '../data/places';
@@ -6,15 +6,28 @@ import { servicePath } from '../data/pages';
 import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
 import Photo from '../components/common/Photo';
-import PlaceExplorer from '../components/common/PlaceExplorer';
 import CtaBand from '../components/common/CtaBand';
 
-const yatraLink: Record<string, string> = {
-  'pashupatinath-nepal': 'Nepal Yatra', chhapaiya: 'Chhapaiya Dham Yatra', kedarnath: 'Chardham Yatra', badrinath: 'Chardham Yatra', gangotri: 'Chardham Yatra', yamunotri: 'Chardham Yatra',
+type Guide = { duration: string; timing: string; experience: string; tip: string };
+const guides: Record<string, Guide> = {
+  'great-rann-of-kutch': { duration: 'Half day to 1 day', timing: 'Dry-season days; check festival dates and access before travel.', experience: 'Plan a relaxed drive to Dhordo, time at the salt flats and a sunset stop.', tip: 'Carry water, sun protection and a light layer for the evening. Confirm permits and entry arrangements before departure.' },
+  'white-desert': { duration: 'Half day', timing: 'The dry season; sunset and moon-viewing depend on conditions and access.', experience: 'Arrive with enough daylight to enjoy the changing colours, then allow time for the return drive.', tip: 'The open salt landscape has little shade. Carry water, sun protection and check current entry rules.' },
+  bhuj: { duration: '1 full day', timing: 'Throughout the year; plan outdoor sightseeing around the local weather.', experience: 'Combine the old-city heritage sights with local craft markets and an unhurried meal stop.', tip: 'Keep time for traffic and site opening hours. Ask before photographing people or inside heritage spaces.' },
+  mandvi: { duration: 'Half day to 1 day', timing: 'Choose a day with comfortable coastal weather; check beach and palace access.', experience: 'Pair beach time with the town’s shipbuilding heritage or a visit to Vijay Vilas Palace.', tip: 'Carry sun protection and water. Follow local beach safety guidance and check palace timings before setting out.' },
+  'kala-dungar': { duration: 'Half day', timing: 'Clear-weather hours give the best chance of wide views.', experience: 'Make this a scenic drive and combine it with the White Rann if time and road conditions allow.', tip: 'Carry water, wear comfortable shoes and allow extra time for the hill road. Avoid rushing after dark.' },
+  'aina-mahal': { duration: '1–2 hours', timing: 'During the palace’s published visitor hours; verify before arrival.', experience: 'Explore the palace at an easy pace and pair it with nearby Bhuj heritage sights.', tip: 'Check opening days and ticket arrangements. Respect photography restrictions and heritage interiors.' },
+  'vijay-vilas-palace': { duration: '2–3 hours', timing: 'Choose comfortable daylight hours and confirm visitor access.', experience: 'Combine the palace visit with Mandvi for a relaxed coastal day.', tip: 'Check current entry timings and photography rules. Carry water and sun protection for the outdoor areas.' },
+  'pashupatinath-nepal': { duration: '1 day in Kathmandu', timing: 'Check temple schedules, local festivals and current travel conditions.', experience: 'Keep a dedicated visit window for the temple complex and plan other Kathmandu stops separately.', tip: 'Carry valid travel documents for the Nepal journey, dress respectfully and follow temple access rules.' },
+  chhapaiya: { duration: '2–3 days including onward travel planning', timing: 'Coordinate with temple events, group dates and the wider journey.', experience: 'Allow time for darshan and the associated pilgrimage places without compressing the travel days.', tip: 'Confirm group size, accommodation, temple timings and the route before departure; keep essential medicines and documents handy.' },
+  kedarnath: { duration: 'Multi-day yatra', timing: 'Only during the officially announced pilgrimage season; check weather and route advisories.', experience: 'Build in acclimatisation, registration and buffer time for the mountain journey and final trek/local transfer.', tip: 'Check official registration, health guidance, weather and route status. Pack warm layers, rain protection and sturdy walking footwear.' },
+  badrinath: { duration: 'Multi-day yatra', timing: 'During the officially announced temple season; verify road and weather advisories.', experience: 'Plan the mountain drive with overnight breaks and enough time for darshan.', tip: 'Mountain roads can change quickly. Carry warm layers, personal medicines and keep buffer time in the itinerary.' },
+  gangotri: { duration: 'Multi-day yatra', timing: 'During the officially announced temple season; confirm local conditions.', experience: 'Allow time for the mountain drive, temple visit and a comfortable return or onward journey.', tip: 'Carry warm clothing, water and personal medicines. Check road conditions and local advisories before travel.' },
+  yamunotri: { duration: 'Multi-day yatra', timing: 'During the officially announced temple season; confirm trek and weather conditions.', experience: 'Plan the approach with a realistic walking pace and rest breaks for the final stretch.', tip: 'Check official registration and local arrangements. Wear sturdy footwear, carry rain protection and avoid rushing the trek.' },
 };
 
 function PlaceBlock({ p, i }: { p: Place; i: number }) {
-  const svc = yatraLink[p.id] ?? 'Kutch Tour Package';
+  const svc = ({ 'pashupatinath-nepal': 'Nepal Yatra', chhapaiya: 'Chhapaiya Dham Yatra', kedarnath: 'Chardham Yatra', badrinath: 'Chardham Yatra', gangotri: 'Chardham Yatra', yamunotri: 'Chardham Yatra' } as Record<string, string>)[p.id] ?? 'Kutch Tour Package';
+  const guide = guides[p.id];
   return (
     <article className={i % 2 ? 'place place-full flip' : 'place place-full'} id={p.id}>
       <figure className="place-photo">
@@ -37,22 +50,35 @@ function PlaceBlock({ p, i }: { p: Place; i: number }) {
           <Link className="btn btn-ink" to={servicePath(svc)}>{svc}</Link>
         </div>
       </div>
-      <div className="place-extra">
-        <h4>How to reach</h4>
-        <dl className="reach">{p.reach.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <PlaceExplorer title={p.title} query={p.query} />
-      </div>
+      <section className="place-extra trip-guide" aria-label={`Trip guide for ${p.title}`}>
+        <div className="trip-guide-head">
+          <span className="trip-kicker"><Compass size={14} /> THE KD TRIP GUIDE</span>
+          <h4>Make the most of your visit</h4>
+          <p>A few thoughtful details to help you plan a smoother, more memorable journey.</p>
+        </div>
+        <div className="trip-facts">
+          <div className="trip-fact"><span><CalendarDays size={17} /> Suggested time</span><strong>{guide.duration}</strong></div>
+          <div className="trip-fact"><span><Camera size={17} /> When to plan</span><strong>{guide.timing}</strong></div>
+          <div className="trip-fact"><span><Compass size={17} /> Make it memorable</span><strong>{guide.experience}</strong></div>
+          <div className="trip-fact trip-tip"><span><Lightbulb size={17} /> Local travel tips</span><strong>{guide.tip}</strong></div>
+        </div>
+        <div className="trip-highlights">
+          <h5><Backpack size={17} /> Your visit checklist</h5>
+          <ul>{p.points.slice(0, 4).map((point) => <li key={point}><Check size={15} />{point}</li>)}</ul>
+          <p className="trip-note">Suggested timings are planning guidance, not fixed schedules. Site access, permits, weather and transport conditions can change; our team confirms the latest details when you enquire.</p>
+        </div>
+      </section>
     </article>
   );
 }
 
 export default function DestinationsPage() {
-  usePageMeta('Destinations in Kutch and Yatra Places | KD Tours & Travels', 'Kutch destinations and yatra places with how to reach, satellite map and 3D view. Plan your trip with KD Tours & Travels.');
+  usePageMeta('Destinations in Kutch and Yatra Places | KD Tours & Travels', 'Explore Kutch destinations and yatra places with curated trip guides, travel tips and itinerary planning by KD Tours & Travels.');
   const kutch = places.filter((p) => p.group === 'kutch');
   const yatra = places.filter((p) => p.group === 'yatra');
   return (
     <main id="main">
-      <PageHero title="Destinations" lead="Places in Kutch and on yatra routes, with how to reach each one, a satellite map and a 3D view." bg="Rann of Kutch - White Desert.jpg" trail={[{ label: 'Destinations' }]} />
+      <PageHero title="Destinations" lead="Discover Kutch and sacred yatra destinations with thoughtful travel guides, practical tips and journeys planned around you." bg="Rann of Kutch - White Desert.jpg" trail={[{ label: 'Destinations' }]} />
       <nav className="chips" aria-label="Jump to a place">
         <div className="container">
           {places.map((p) => <a key={p.id} href={`#${p.id}`}>{p.title.split(',')[0]}</a>)}
@@ -60,17 +86,17 @@ export default function DestinationsPage() {
       </nav>
       <section className="section">
         <div className="container places">
-          <header className="head"><h2>Explore Kutch</h2><p>Salt desert, coast, hill views and palaces. Distances are approximate road distances from Bhuj.</p></header>
+          <header className="head"><h2>Explore Kutch</h2><p>White salt deserts, coastal escapes, hilltop views and royal heritage. Find the right pace for your Kutch journey.</p></header>
           {kutch.map((p, i) => <PlaceBlock key={p.id} p={p} i={i} />)}
         </div>
       </section>
       <section className="section tinted">
         <div className="container places">
-          <header className="head"><h2>Yatra Destinations</h2><p>Places on our Nepal, Chhapaiya and Chardham yatra routes. Routes and days are confirmed with you at enquiry.</p></header>
+          <header className="head"><h2>Yatra Destinations</h2><p>Meaningful pilgrimage journeys across Nepal and India, with time to travel comfortably and plan each stage.</p></header>
           {yatra.map((p, i) => <PlaceBlock key={p.id} p={p} i={i} />)}
         </div>
       </section>
-      <CtaBand title="Not sure where to start?" text="Share your dates and the places on your list and we will suggest a route." subject="a trip" />
+      <CtaBand title="Let’s plan a journey worth remembering" text="Share your dates, group size and places on your list. Our team will help shape a comfortable itinerary." subject="a trip" />
     </main>
   );
 }

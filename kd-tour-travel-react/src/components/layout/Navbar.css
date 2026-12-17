@@ -24,10 +24,21 @@
 .theme-toggle[aria-checked='true'] svg:last-of-type, .theme-toggle[aria-checked='false'] svg:first-of-type { color: #000; }
 
 @media (max-width: 1180px) {
-  .nav { background: var(--nav-bg); }
+  /* Transparent header at the top on phones and tablets as well as desktop. */
+  .nav { background: transparent; }
+  .nav.is-scrolled {
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    border-color: var(--line);
+    box-shadow: 0 6px 24px #0000001f;
+  }
   .nav-toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; }
   .nav-menu { position: absolute; top: 84px; left: 0; right: 0; max-height: calc(100dvh - 84px); overflow-y: auto; flex-direction: column; gap: 0; padding: 10px 20px 20px; background: var(--surface); box-shadow: 0 16px 30px #0004; visibility: hidden; opacity: 0; translate: 0 -10px; transition: opacity .3s, translate .3s, visibility .3s; }
   .nav-menu.is-open { visibility: visible; opacity: 1; translate: 0 0; }
+  .nav-toggle {
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    backdrop-filter: blur(10px);
+  }
   .nav-link { padding: 12px 0; font-size: 15px; }
   .nav-link::after { left: 0; right: auto; width: 36px; }
   .nav-drop { visibility: visible; opacity: 1; translate: none; position: static; border: 0; box-shadow: none; background: none; padding: 0 0 4px 14px; }
