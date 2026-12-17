@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Compass, HeartHandshake, MapPinned, MessageCircle, ShieldCheck, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Compass, HeartHandshake, MapPinned, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
 import Stats from '../components/common/Stats';
 import Photo from '../components/common/Photo';
-import { newTab, photo, wa } from '../data/site';
+import { newTab, photo } from '../data/site';
 
 const values = [
   { Icon: Compass, title: 'Local knowledge', text: 'Based in Meghpar, we help travellers discover Bhuj, Kutch and the wider Gujarat region.' },
@@ -78,7 +78,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-final-cta" aria-labelledby="about-cta-title"><div className="container about-final-inner"><div><span className="about-kicker">YOUR NEXT JOURNEY STARTS HERE</span><h2 id="about-cta-title">Let’s make the road part of the experience.</h2><p>Tell us where you’d like to go. We’ll help you take the next step.</p></div><div className="about-final-actions"><Link className="btn" to="/contact">Plan your journey <ArrowRight size={17} /></Link><a className="btn btn-green" href={wa('Hello KD Tours & Travels, I would like help planning a journey.')} {...newTab}><MessageCircle size={17} /> WhatsApp us</a></div></div></section>
     </main>
   );
 }
