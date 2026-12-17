@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, CheckCircle2, Compass, MessageCircle, Search, Sparkles, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Compass, MapPinned, MessageCircle, Search, ShieldCheck, Sparkles, UsersRound, X } from 'lucide-react';
 import { servicePages, servicePath } from '../data/pages';
 import { enquire, newTab } from '../data/site';
 import usePageMeta from '../hooks/usePageMeta';
@@ -34,20 +34,29 @@ export default function ServicesIndex() {
 
   return (
     <main id="main" className="services-directory">
-      <PageHero title="The right service for every journey." lead="From a comfortable local ride to a multi-day tour or group yatra, find the travel service that fits your plans." bg="White Rann Longview.jpg" trail={[{ label: 'Services' }]} />
+      <PageHero title="A better way to get there." lead="From a local ride around Bhuj to a thoughtfully planned Kutch escape or group yatra, find the service that fits your journey." bg="White Rann Longview.jpg" trail={[{ label: 'Services' }]} />
+
+      <section className="services-trustbar" aria-label="KD Tours and Travels service highlights">
+        <div className="container services-trustbar-inner">
+          <div><span><MapPinned size={18} /></span><p><strong>Rooted in Kutch</strong><small>Local knowledge, thoughtful routes</small></p></div>
+          <div><span><UsersRound size={18} /></span><p><strong>For every kind of group</strong><small>Solo travellers, families and groups</small></p></div>
+          <div><span><ShieldCheck size={18} /></span><p><strong>Personal assistance</strong><small>Talk through your plans with our team</small></p></div>
+        </div>
+      </section>
 
       <section className="section services-directory-intro" aria-labelledby="services-directory-title">
         <div className="container">
           <div className="services-directory-heading">
             <div>
               <span className="services-directory-kicker"><Sparkles size={14} aria-hidden="true" /> THE KD TRAVEL COLLECTION</span>
-              <h2 id="services-directory-title">Every journey has its way.</h2>
-              <p>Choose a vehicle, plan a Kutch experience or organise a pilgrimage. Explore the services below and open any card for details tailored to that journey.</p>
+              <h2 id="services-directory-title">One team. Twelve ways to travel.</h2>
+              <p>Choose a vehicle, discover Kutch or organise a pilgrimage. Every service starts with your plans — tell us where you want to go, who is travelling and what matters most.</p>
             </div>
             <div className="services-promise">
               <span><Compass size={18} aria-hidden="true" /></span>
-              <strong>Local help. Clear planning.</strong>
-              <small>Tell us where you want to go and who is travelling. We’ll help you work out the next step.</small>
+              <strong>Your journey, thoughtfully planned.</strong>
+              <small>Not sure which option is right? Share a few details and we’ll help you find a practical next step.</small>
+              <Link to="/contact">Talk to our team <ArrowRight size={15} /></Link>
             </div>
           </div>
 
@@ -63,14 +72,14 @@ export default function ServicesIndex() {
             <label className="services-search">
               <Search size={18} aria-hidden="true" />
               <span className="sr-only">Search services</span>
-              <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by service or trip type" />
+              <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search vehicles, tours or destinations" />
               {query && <button type="button" aria-label="Clear search" onClick={() => setQuery('')}><X size={16} /></button>}
             </label>
           </div>
 
           <div className="services-results-line" aria-live="polite">
-            <span><strong>{visibleServices.length}</strong> {visibleServices.length === 1 ? 'service' : 'services'} to explore</span>
-            {(activeFilter !== 'All services' || query) && <button type="button" onClick={() => { setActiveFilter('All services'); setQuery(''); }}>Clear filters <X size={14} /></button>}
+            <span><strong>{visibleServices.length.toString().padStart(2, '0')}</strong> services <i>—</i> find the right fit for your plans</span>
+            {(activeFilter !== 'All services' || query) && <button type="button" onClick={() => { setActiveFilter('All services'); setQuery(''); }}>Reset view <X size={14} /></button>}
           </div>
 
           {visibleServices.length > 0 ? (
@@ -80,16 +89,19 @@ export default function ServicesIndex() {
                 return (
                   <article className="services-directory-card" key={service.slug}>
                     <Link className="services-card-visual" to={servicePath(service.title)} aria-label={`View ${service.title} details`}>
-                      <span className="services-card-index">SERVICE / {String(index + 1).padStart(2, '0')}</span>
+                      <span className="services-card-index">KD JOURNEYS <b>{String(index + 1).padStart(2, '0')}</b></span>
                       <Vehicle kind={service.art} label={service.title} />
+                      <span className="services-card-visual-caption">{categoryFor(service.title)}</span>
                       <span className="services-card-visual-arrow"><ArrowUpRight size={19} /></span>
                     </Link>
                     <div className="services-card-content">
-                      <span className="services-card-category">{categoryFor(service.title)}</span>
                       <h3><Link to={servicePath(service.title)}>{service.title}</Link></h3>
                       <p>{service.intro}</p>
+                      <div className="services-card-tags">
+                        {service.goodFor.slice(0, 2).map((item) => <span key={item}>{item}</span>)}
+                      </div>
                       <div className="services-card-actions">
-                        <Link className="services-details-link" to={servicePath(service.title)}>Explore service <ArrowRight size={16} /></Link>
+                        <Link className="services-details-link" to={servicePath(service.title)}>Discover service <ArrowRight size={16} /></Link>
                         <a className="services-enquire-link" href={enquire(service.title)} {...newTab} aria-label={`Enquire about ${service.title} on WhatsApp`}><MessageCircle size={16} /> Enquire</a>
                       </div>
                     </div>
@@ -107,7 +119,7 @@ export default function ServicesIndex() {
           )}
 
           <div className="services-directory-foot">
-            <span><CheckCircle2 size={17} /> All 12 travel services, in one place</span>
+            <span><CheckCircle2 size={17} /> Explore all {servicePages.length} travel services</span>
             <Link to="/contact">Need help choosing? Talk to us <ArrowRight size={16} /></Link>
           </div>
         </div>
