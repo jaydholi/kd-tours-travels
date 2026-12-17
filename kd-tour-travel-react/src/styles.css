@@ -1479,3 +1479,23 @@ a.reason { display: block; }
   .fleet-filter, .fleet-premium-card, .fleet-premium-visual > .vehicle-art, .fleet-visual-arrow, .fleet-service-link svg { transition: none; }
   .fleet-premium-card:hover { transform: none; }
 }
+
+
+/* Seamless continuous motion for the oversized destination ribbons */
+.bigwords-continuous { display: grid; gap: 5px; overflow: hidden; }
+.bigwords-track { display: flex; width: max-content; will-change: transform; }
+.bigwords-track p { flex: 0 0 auto; padding-right: .18em; }
+.bigwords-track-one { animation: bigwords-left 34s linear infinite; }
+.bigwords-track-two { animation: bigwords-right 40s linear infinite; }
+.bigwords-continuous:hover .bigwords-track { animation-play-state: paused; }
+.bigwords-static { overflow: hidden; }
+@keyframes bigwords-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes bigwords-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (max-width: 600px) {
+  .bigwords-continuous { gap: 8px; }
+  .bigwords-continuous p { font-size: clamp(42px, 12vw, 72px); -webkit-text-stroke-width: 1.2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bigwords-track { animation: none !important; transform: none !important; }
+  .bigwords-track p { white-space: normal; }
+}
