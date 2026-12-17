@@ -1,58 +1,83 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type SyntheticEvent, type TouchEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type SyntheticEvent, type TouchEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { enquire, newTab, photo, wa } from '../data/site';
+import { AnimatePresence, motion, useReducedMotion, type TargetAndTransition } from 'framer-motion';
+import { photo } from '../data/site';
 import './HeroSlider.css';
 
+type Zoom = 'in' | 'out' | 'right' | 'rise' | 'left';
+
 type Slide = {
-  id: string; img: string; fallback: string; credit: string; pos: string; tone: 'ember' | 'sunset' | 'day';
+  id: string; label: string; zoom: Zoom; pos: string;
+  img?: string; fallback?: string; credit?: string;
   title: string; text: string; cta: string; href: string;
 };
 
-/**
- * Each slide looks for its own optimized image in /public/hero first. Until that file is added,
- * a representative Wikimedia Commons photo is used instead (credit shown bottom right).
- */
-const slide = (local: string, commonsFile: string, rest: Omit<Slide, 'img' | 'fallback' | 'credit'>): Slide => {
-  const p = photo(commonsFile, 2000);
-  return { img: local, fallback: p.src, credit: p.credit, ...rest };
+/** Local optimized files in /public/hero are tried first; Wikimedia Commons photos are the fallback. */
+const withPhoto = (id: string, file: string, rest: Omit<Slide, 'id' | 'img' | 'fallback' | 'credit'>): Slide => {
+  const p = photo(file, 2000);
+  return { id, img: `/hero/${id}.webp`, fallback: p.src, credit: p.credit, ...rest };
 };
 
 export const SLIDES: Slide[] = [
-  slide('/hero/suv.webp', 'Toyota Innova Crysta 2.4 Z front right.jpg', {
-    id: 'suv', pos: '60% 60%', tone: 'ember', title: 'Greetings from KD Tours & Travels.',
+  withPhoto('kutch', 'White Rann of Kutch.jpg', {
+    label: 'Welcome', zoom: 'in', pos: '50% 55%', title: 'Greetings from KD Tours & Travels.',
     text: 'We are delighted to make your trip memorable whenever you plan to travel in Bhuj, Kutch or Gujarat.',
     cta: 'Explore Our Services', href: '/services',
   }),
-  slide('/hero/white-rann.webp', 'White Rann of Kutch.jpg', {
-    id: 'rann', pos: '50% 55%', tone: 'sunset', title: 'Experience the Magic of Kutch.',
-    text: 'Discover the beauty of the White Rann and the unforgettable landscapes of Kutch.',
-    cta: 'Explore Kutch', href: '/destinations',
+  withPhoto('rann-utsav', 'Sunset at Rann of Kutch, Dhordo, Gujarat.jpg', {
+    label: 'Rann Utsav', zoom: 'out', pos: '50% 60%', title: 'Rann Utsav, planned around you.',
+    text: 'Travel and booking assistance for your White Rann experience, with the journey there and back arranged.',
+    cta: 'Explore Rann Utsav', href: '/rann-utsav',
   }),
-  slide('/hero/traveller.webp', 'Force Traveller Luxury.jpg', {
-    id: 'group', pos: '55% 50%', tone: 'day', title: 'Every Journey Is Better Together.',
-    text: 'Comfortable transportation solutions for families, groups and memorable journeys.',
-    cta: 'Enquire for Group Travel', href: wa("Hello KD Tours & Travels, I'd like to enquire about group travel. Please share details."),
+  {
+    id: 'chhapaiya', label: 'Chhapaiya Yatra', zoom: 'in', pos: '50% 50%', title: 'Chhapaiya Yatra, arranged with care.',
+    text: 'Pilgrimage travel to the birthplace of Bhagwan Swaminarayan, planned for families and satsang groups.',
+    cta: 'Plan Chhapaiya Yatra', href: '/services/chhapaiya-yatra',
+  },
+  withPhoto('chardham', 'Badrinath temple.jpg', {
+    label: 'Chardham Yatra', zoom: 'right', pos: '50% 45%', title: 'Chardham Yatra, planned ahead.',
+    text: 'Yamunotri, Gangotri, Kedarnath and Badrinath, with the travel arranged by KD Tours & Travels.',
+    cta: 'Plan Chardham Yatra', href: '/services/chardham-yatra',
   }),
-  slide('/hero/gujarat-road.webp', 'Vijay Vilas Palace Mandvi 01.jpg', {
-    id: 'gujarat', pos: '50% 60%', tone: 'day', title: 'See More. Travel Better.',
-    text: 'Explore Bhuj, Mandvi and the remarkable destinations of Gujarat with KD Tours & Travels.',
-    cta: 'Plan Your Journey', href: '/contact',
-  }),
-  slide('/hero/yatra.webp', 'Somnath temple Gujarat India.jpg', {
-    id: 'yatra', pos: '50% 50%', tone: 'ember', title: 'Yatras, Arranged with Care.',
-    text: 'Chhapaiya Yatra, Nepal Yatra and Chardham Yatra travel for families and groups.',
-    cta: 'Plan a Yatra', href: '/services/chardham-yatra',
-  }),
-  slide('/hero/rann-utsav.webp', 'Sunset at Rann of Kutch, Dhordo, Gujarat.jpg', {
-    id: 'utsav', pos: '50% 50%', tone: 'sunset', title: 'Make Your Kutch Journey Memorable.',
-    text: 'Planning your Rann Utsav experience? Let us help with your transportation and travel requirements.',
-    cta: 'Enquire on WhatsApp', href: enquire('Rann Utsav'),
+  withPhoto('nepal', 'The Pashupatinath Temple 27.jpg', {
+    label: 'Nepal Yatra', zoom: 'rise', pos: '50% 50%', title: 'Nepal Yatra, made simple.',
+    text: 'Yatra and tour travel to Nepal, such as Kathmandu and Pashupatinath, planned together with you.',
+    cta: 'Plan Nepal Yatra', href: '/services/nepal-yatra',
   }),
 ];
 
-const DURATION = 6000;
+const DURATION = 6500;
 const ease = [0.22, 1, 0.36, 1] as const;
+
+/** Each slide drifts a different way so the set never feels repeated. */
+const motions: Record<Zoom, { from: TargetAndTransition; to: TargetAndTransition }> = {
+  in: { from: { scale: 1 }, to: { scale: 1.16 } },
+  out: { from: { scale: 1.2 }, to: { scale: 1.02 } },
+  right: { from: { scale: 1.14, x: '-3.5%' }, to: { scale: 1.14, x: '3.5%' } },
+  left: { from: { scale: 1.14, x: '3.5%' }, to: { scale: 1.14, x: '-3.5%' } },
+  rise: { from: { scale: 1.1, y: '3%' }, to: { scale: 1.2, y: '-2%' } },
+};
+
+/** Original artwork for slides without a verified photograph: warm light, rays and a temple skyline. */
+function Scene() {
+  return (
+    <div className="kd-scene" aria-hidden="true">
+      <div className="kd-scene__rays" />
+      <div className="kd-scene__sun" />
+      <svg viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice">
+        <g fill="#2a1408">
+          <path d="M800 40c-10 40-34 70-58 110-26 40-36 90-40 150h196c-4-60-14-110-40-150-24-40-48-70-58-110z" />
+          <path d="M800 10v40" stroke="#2a1408" strokeWidth="6" />
+          <path d="M800 14l34 10-34 10z" />
+          <path d="M520 500V330c0-50 24-84 60-130 36 46 60 80 60 130v170zM960 500V330c0-50 24-84 60-130 36 46 60 80 60 130v170z" />
+          <path d="M250 500V400c0-34 18-58 44-90 26 32 44 56 44 90v100zM1262 500V400c0-34 18-58 44-90 26 32 44 56 44 90v100z" />
+          <path d="M690 500V300h220v200z" />
+        </g>
+        <g fill="#150a04"><path d="M0 500V450h360l20-18h60l20 18h680l20-18h60l20 18h360v50z" /></g>
+      </svg>
+    </div>
+  );
+}
 
 export default function HeroSlider() {
   const reduce = !!useReducedMotion();
@@ -66,12 +91,8 @@ export default function HeroSlider() {
   const touch = useRef<number | null>(null);
   const n = SLIDES.length;
 
-  const go = useCallback((next: number) => {
-    setI(((next % n) + n) % n);
-    setProgress(0);
-  }, [n]);
+  const go = useCallback((next: number) => { setI(((next % n) + n) % n); setProgress(0); }, [n]);
 
-  // Pause when the tab is hidden or the hero is off-screen.
   useEffect(() => {
     const onVis = () => setHidden(document.hidden);
     document.addEventListener('visibilitychange', onVis);
@@ -82,15 +103,11 @@ export default function HeroSlider() {
 
   const running = !paused && !hidden && !offscreen && !reduce;
 
-  // One animation-frame loop drives both autoplay and the progress bar.
   useEffect(() => {
     if (!running) return;
-    let raf = 0;
-    let last = performance.now();
-    let acc = progress * DURATION;
+    let raf = 0; let last = performance.now(); let acc = progress * DURATION;
     const tick = (now: number) => {
-      acc += now - last;
-      last = now;
+      acc += now - last; last = now;
       if (acc >= DURATION) { go(i + 1); return; }
       setProgress(acc / DURATION);
       raf = requestAnimationFrame(tick);
@@ -100,16 +117,13 @@ export default function HeroSlider() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running, i, go]);
 
-  const glow = (e: React.PointerEvent<HTMLElement>) => {
+  const glow = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType !== 'mouse') return;
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
     e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
   };
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowRight') go(i + 1);
-    if (e.key === 'ArrowLeft') go(i - 1);
-  };
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1); };
   const onTouchStart = (e: TouchEvent) => { touch.current = e.touches[0].clientX; setPaused(true); };
   const onTouchEnd = (e: TouchEvent) => {
     const dx = e.changedTouches[0].clientX - (touch.current ?? 0);
@@ -119,14 +133,13 @@ export default function HeroSlider() {
   const useFallback = (id: string, fallback: string) => (e: SyntheticEvent<HTMLImageElement>) => {
     const img = e.currentTarget;
     if (img.dataset.fallback === '1') return;
-    img.dataset.fallback = '1';
-    img.src = fallback;
+    img.dataset.fallback = '1'; img.src = fallback;
     setUsingFallback((f) => ({ ...f, [id]: true }));
   };
 
   const s = SLIDES[i];
+  const m = motions[s.zoom];
   const t = (delay: number) => (reduce ? { duration: 0 } : { duration: 0.9, ease, delay });
-  const external = s.href.startsWith('http');
 
   return (
     <section
@@ -139,52 +152,61 @@ export default function HeroSlider() {
     >
       <AnimatePresence initial={false} mode="sync">
         <motion.div
-          key={s.id} className={`kd-hero__bg tone-${s.tone}`}
-          initial={{ opacity: 0, scale: reduce ? 1 : 1.12 }}
-          animate={{ opacity: 1, scale: 1, transition: { opacity: { duration: 1.2 }, scale: { duration: DURATION / 1000 + 2, ease: 'linear' } } }}
-          exit={{ opacity: 0, transition: { duration: 1.2 } }}
+          key={s.id} className="kd-hero__bg"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          transition={{ duration: reduce ? 0 : 1.3, ease: 'easeInOut' }}
         >
-          <img src={s.img} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: s.pos }} onError={useFallback(s.id, s.fallback)} />
+          <motion.div
+            className="kd-hero__zoom"
+            initial={reduce ? m.to : m.from} animate={m.to}
+            transition={{ duration: reduce ? 0 : DURATION / 1000 + 2.5, ease: 'linear' }}
+          >
+            {s.img ? (
+              <img src={s.img} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: s.pos }} onError={useFallback(s.id, s.fallback!)} />
+            ) : (
+              <Scene />
+            )}
+          </motion.div>
         </motion.div>
       </AnimatePresence>
       <div className="kd-hero__scrim" />
       <div className="kd-hero__glow" aria-hidden="true" />
-      <div className="kd-hero__dust" aria-hidden="true">{Array.from({ length: 14 }, (_, k) => <i key={k} style={{ left: `${(k * 37) % 100}%`, animationDelay: `${(k * 0.9) % 9}s`, animationDuration: `${9 + (k % 5) * 2}s` }} />)}</div>
 
       <div className="kd-hero__content" aria-live={running ? 'off' : 'polite'}>
         <AnimatePresence mode="wait">
           <motion.div
-            key={s.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`}
-            exit={{ opacity: 0, y: reduce ? 0 : -16, transition: { duration: 0.35 } }}
+            key={s.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${s.label}`}
+            exit={{ opacity: 0, y: reduce ? 0 : -14, transition: { duration: 0.35 } }}
           >
+            <motion.p className="kd-hero__kicker" initial={{ opacity: 0, x: reduce ? 0 : -16 }} animate={{ opacity: 1, x: 0 }} transition={t(0)}>
+              <span>{String(i + 1).padStart(2, '0')}</span>{s.label}
+            </motion.p>
             <div className="kd-hero__mask">
-              <motion.h1 initial={{ y: reduce ? 0 : '105%' }} animate={{ y: 0 }} transition={t(0.15)}>{s.title}</motion.h1>
+              <motion.h1 initial={{ y: reduce ? 0 : '105%' }} animate={{ y: 0 }} transition={t(0.12)}>{s.title}</motion.h1>
             </div>
-            <motion.p initial={{ opacity: 0, y: reduce ? 0 : 18 }} animate={{ opacity: 1, y: 0 }} transition={t(0.5)}>{s.text}</motion.p>
-            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 18 }} animate={{ opacity: 1, y: 0 }} transition={t(0.85)}>
-              {s.href.startsWith('/') ? (
-                <Link className="kd-hero__cta" to={s.href}>{s.cta}</Link>
-              ) : (
-                <a className="kd-hero__cta" href={s.href} {...(external ? newTab : {})}>{s.cta}</a>
-              )}
+            <motion.p className="kd-hero__text" initial={{ opacity: 0, y: reduce ? 0 : 18 }} animate={{ opacity: 1, y: 0 }} transition={t(0.5)}>{s.text}</motion.p>
+            <motion.div initial={{ opacity: 0, y: reduce ? 0 : 18 }} animate={{ opacity: 1, y: 0 }} transition={t(0.8)}>
+              <Link className="kd-hero__cta" to={s.href}>{s.cta}</Link>
             </motion.div>
           </motion.div>
         </AnimatePresence>
       </div>
 
-      <div className="kd-hero__cue" aria-hidden="true"><span /></div>
       <div className="kd-hero__controls">
-        <button type="button" className="kd-hero__arrow" aria-label="Previous slide" onClick={() => go(i - 1)}>‹</button>
-        <div className="kd-hero__dots" role="group" aria-label="Choose slide">
+        <div className="kd-hero__tabs" role="group" aria-label="Choose slide">
           {SLIDES.map((d, k) => (
-            <button type="button" key={d.id} aria-current={k === i} aria-label={`Slide ${k + 1}: ${d.title}`} className={k === i ? 'is-active' : ''} onClick={() => go(k)}>
-              <span style={{ transform: `scaleX(${k === i ? progress : k < i ? 1 : 0})` }} />
+            <button type="button" key={d.id} aria-current={k === i} aria-label={`Slide ${k + 1}: ${d.label}`} className={k === i ? 'is-active' : ''} onClick={() => go(k)}>
+              <span className="kd-hero__tab-label">{d.label}</span>
+              <span className="kd-hero__bar"><span style={{ transform: `scaleX(${k === i ? progress : k < i ? 1 : 0})` }} /></span>
             </button>
           ))}
         </div>
-        <button type="button" className="kd-hero__arrow" aria-label="Next slide" onClick={() => go(i + 1)}>›</button>
-        {usingFallback[s.id] && <a className="kd-hero__credit" href={s.credit} {...newTab}>Photo: Wikimedia Commons</a>}
+        <div className="kd-hero__arrows">
+          <button type="button" className="kd-hero__arrow" aria-label="Previous slide" onClick={() => go(i - 1)}>‹</button>
+          <button type="button" className="kd-hero__arrow" aria-label="Next slide" onClick={() => go(i + 1)}>›</button>
+        </div>
       </div>
+      {s.credit && usingFallback[s.id] && <a className="kd-hero__credit" href={s.credit} target="_blank" rel="noopener noreferrer">Photo: Wikimedia Commons</a>}
     </section>
   );
 }
