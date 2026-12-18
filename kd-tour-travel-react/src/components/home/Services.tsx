@@ -4,7 +4,7 @@ import { servicePath } from '../../data/pages';
 import { enquire, newTab, services, type VehicleKind } from '../../data/site';
 
 const icons: Record<VehicleKind, typeof CarFront> = {
-  sedan: CarFront, suv: KeyRound, traveller: Caravan, urbania: BusFront, bus: Bus, taxi: Route, desert: Map, tent: CalendarDays, group: Users,
+  sedan: CarFront, suv: KeyRound, ertiga: CarFront, innova: CarFront, traveller: Caravan, urbania: BusFront, bus: Bus, taxi: Route, desert: Map, tent: CalendarDays, group: Users,
 };
 
 const benefits = ['Thoughtful trip planning', 'Options for every group size', 'Quick WhatsApp assistance'];
