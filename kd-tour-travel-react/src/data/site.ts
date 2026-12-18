@@ -66,7 +66,7 @@ export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> 
   fleet: {
     sedan: { src: '/swift-kd.jpg' },
     suv: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Toyota_Innova_Crysta.jpg/1280px-Toyota_Innova_Crysta.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta.jpg' },
-    ertiga: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Suzuki_Ertiga.jpg/1280px-Suzuki_Ertiga.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Suzuki_Ertiga.jpg' },
+    ertiga: { src: '/fleet/ertiga.webp' },
     innova: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Toyota_Innova_Crysta.jpg/1280px-Toyota_Innova_Crysta.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta.jpg' },
     traveller: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Force_Traveller_Luxury.jpg/1280px-Force_Traveller_Luxury.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Force_Traveller_Luxury.jpg' },
     urbania: { src: forceUrbania },
