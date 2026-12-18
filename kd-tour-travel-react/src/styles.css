@@ -1532,14 +1532,13 @@ a.reason { display: block; }
 }
 
 
-/* Continuous destination ribbons; motion is driven by Framer Motion. */
+/* Seamless twin-line destination ticker. Both tracks move left continuously. */
 .bigwords-continuous { display: grid; gap: 5px; overflow: hidden; }
-.bigwords-track { display: flex; width: max-content; will-change: transform; }
-.bigwords-track p { flex: 0 0 auto; padding-right: .18em; }
-.bigwords-static { overflow: hidden; }
-.bigwords-static .bigwords-track { width: 100%; }
-.bigwords-static .bigwords-track p { white-space: normal; }
+.bigwords-track { display: flex; width: max-content; flex-wrap: nowrap; will-change: transform; }
+.bigwords-track p { flex: 0 0 auto; white-space: nowrap; padding-right: .18em; }
+.bigwords-static { display: grid; gap: 5px; overflow: hidden; }
+.bigwords-static .bigwords-track { width: max-content; }
 @media (max-width: 600px) {
-  .bigwords-continuous { gap: 8px; }
-  .bigwords-continuous p { font-size: clamp(42px, 12vw, 72px); -webkit-text-stroke-width: 1.2px; }
+  .bigwords-continuous, .bigwords-static { gap: 8px; }
+  .bigwords-continuous p, .bigwords-static p { font-size: clamp(42px, 12vw, 72px); -webkit-text-stroke-width: 1.2px; }
 }
