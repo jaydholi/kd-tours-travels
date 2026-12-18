@@ -22,7 +22,7 @@ export const navLinks = [
   { label: 'Contact', href: '/contact' },
 ];
 
-export type VehicleKind = 'sedan' | 'suv' | 'traveller' | 'urbania' | 'bus' | 'taxi' | 'tent' | 'desert' | 'group';
+export type VehicleKind = 'sedan' | 'suv' | 'ertiga' | 'traveller' | 'urbania' | 'bus' | 'taxi' | 'tent' | 'desert' | 'group';
 
 export const services: { title: string; art: VehicleKind; text: string }[] = [
   { title: 'Car Rental', art: 'sedan', text: 'Comfortable rides for local sightseeing, transfers and outstation travel.' },
