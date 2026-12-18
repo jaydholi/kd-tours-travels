@@ -32,14 +32,18 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
   const others = pkg ? packageDetails.filter((p) => p.slug !== page.slug) : servicePages.filter((p) => p.slug !== page.slug).slice(0, 4);
   const pathFor = (o: ServicePageData) => (pkg ? packagePath(o.slug) : servicePath(o.title));
   return (
-    <main id="main">
+    <main id="main" className="service-detail-page">
       <PageHero title={page.title} lead={page.headline} bg={page.bg} trail={[pkg ? { label: 'Tour Packages', to: '/tour-packages' } : { label: 'Services', to: '/services' }, { label: page.title }]} />
       <section className="section">
         <div className="container detail">
-          <div className="detail-copy">
-            <h2>About this service</h2>
-            <p className="lead">{page.intro}</p>
-            <h3>Good for</h3>
+          <div className="detail-copy service-detail-copy">
+            <span className="service-detail-eyebrow">KD TOURS &amp; TRAVELS <i /> YOUR JOURNEY, WELL PLANNED</span>
+            <h2>Travel that fits <em>your plans.</em></h2>
+            <p className="lead service-detail-lead">{page.intro}</p>
+            <div className="service-detail-promises" aria-label="Our service approach">
+              <span>Personal assistance</span><span>Thoughtful planning</span><span>Direct confirmation</span>
+            </div>
+            <h3>Who this is ideal for</h3>
             <ul className="ticks">{page.goodFor.map((g) => <li key={g}><Check size={18} aria-hidden="true" />{g}</li>)}</ul>
             <h3>Tell us</h3>
             <ul className="ticks">{page.share.map((g) => <li key={g}><Check size={18} aria-hidden="true" />{g}</li>)}</ul>
@@ -49,7 +53,8 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
               <a className="btn" href={TEL_MAIN}><Phone size={17} aria-hidden="true" /> Call Now</a>
             </div>
           </div>
-          <aside className="detail-side" aria-label="Vehicle">
+          <aside className="detail-side service-detail-side" aria-label="Service enquiry">
+            <div className="service-detail-side-heading"><span>YOUR NEXT JOURNEY</span><h3>Let’s plan it together.</h3><p>Share a few details and our team can help with the next step.</p></div>
             <div className="stage"><Vehicle kind={page.art} label={page.title} /></div>
             <p className="note">Images are representative. Availability is confirmed at enquiry.</p>
             <EnquiryCard subject={page.title} />
