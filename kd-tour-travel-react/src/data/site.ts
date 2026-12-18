@@ -58,18 +58,20 @@ export const destinations = [
 ];
 
 /**
- * Representative Wikimedia Commons vehicle photos. To use KD's own, put the file in
- * public/photos/ and set { src: '/photos/innova.jpg' }.
+ * Central fleet photo map. Local KD fleet assets are served from public/ so the
+ * Home and Fleet sections always use the same images and do not depend on Commons.
  */
 type VehiclePhoto = { src: string; credit?: string };
 export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> } = {
   fleet: {
     sedan: { src: '/swift-kd.jpg' },
-    suv: photo('Toyota Innova Crysta.jpg', 1600),
     ertiga: { src: '/fleet/ertiga.webp' },
-    innova: photo('Toyota Innova Crysta.jpg', 1600),
-    traveller: photo('Force Traveller Luxury.jpg', 1600),
     urbania: { src: forceUrbania },
     bus: { src: miniBus },
+    // Keep external representative photos only for vehicle types without a local
+    // KD-branded image in public/ yet.
+    suv: photo('Toyota Innova Crysta.jpg', 1600),
+    innova: photo('Toyota Innova Crysta.jpg', 1600),
+    traveller: photo('Force Traveller Luxury.jpg', 1600),
   },
 };
