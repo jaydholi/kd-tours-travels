@@ -10,7 +10,7 @@ export default function Vehicle({ kind, label }: { kind: VehicleKind; label: str
   return (
     <>
       <img className="vehicle-photo" src={item.src} alt={`${label}, representative photo`} loading="lazy" onError={() => setFailed(true)} />
-      {item.credit && <a className="credit stage-credit" href={item.credit} {...newTab}>Photo: Wikimedia Commons</a>}
+      {/* {item.credit && <a className="credit stage-credit" href={item.credit} {...newTab}>Photo: Wikimedia Commons</a>} */}
     </>
   );
 }
