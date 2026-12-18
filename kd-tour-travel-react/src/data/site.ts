@@ -22,7 +22,7 @@ export const navLinks = [
   { label: 'Contact', href: '/contact' },
 ];
 
-export type VehicleKind = 'sedan' | 'suv' | 'ertiga' | 'traveller' | 'urbania' | 'bus' | 'taxi' | 'tent' | 'desert' | 'group';
+export type VehicleKind = 'sedan' | 'suv' | 'ertiga' | 'innova' | 'traveller' | 'urbania' | 'bus' | 'taxi' | 'tent' | 'desert' | 'group';
 
 export const services: { title: string; art: VehicleKind; text: string }[] = [
   { title: 'Car Rental', art: 'sedan', text: 'Comfortable rides for local sightseeing, transfers and outstation travel.' },
@@ -65,7 +65,7 @@ type VehiclePhoto = { src: string; credit?: string };
 export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> } = {
   fleet: {
     sedan: photo('Maruti Suzuki Dzire VXi VVT (front).JPG', 800),
-    suv: photo('Toyota Innova Crysta.jpg', 800),
+    suv: photo('Toyota Innova Crysta.jpg', 800),\n    innova: photo('Toyota Innova Crysta.jpg', 800),
     traveller: photo('Force Traveller Luxury.jpg', 800),
     urbania: { src: forceUrbania },
     bus: { src: miniBus },
