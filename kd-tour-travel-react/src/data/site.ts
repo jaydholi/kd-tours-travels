@@ -1,5 +1,3 @@
-const forceUrbania = '/force-urbania.png';
-const miniBus = '/mini-bus.png';
 
 export const PHONE_MAIN = '+91 76218 13464';
 export const PHONE_ALT = '+91 99245 09219';
@@ -64,14 +62,13 @@ export const destinations = [
 type VehiclePhoto = { src: string; credit?: string };
 export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> } = {
   fleet: {
-    sedan: { src: '/swift-kd.jpg' },
-    ertiga: { src: '/fleet/ertiga.webp' },
-    urbania: { src: forceUrbania },
-    bus: { src: miniBus },
-    // Keep external representative photos only for vehicle types without a local
-    // KD-branded image in public/ yet.
-    suv: photo('Toyota Innova Crysta.jpg', 1600),
-    innova: photo('Toyota Innova Crysta.jpg', 1600),
-    traveller: photo('Force Traveller Luxury.jpg', 1600),
+    sedan: { src: '/swift-kd.png' },
+    ertiga: { src: '/ertiga-kd.png' },
+    innova: { src: '/innova-kd.png' },
+    // The SUV category uses the available KD Innova fleet photo.
+    suv: { src: '/innova-kd.png' },
+    urbania: { src: '/urbania-kd.png' },
+    bus: { src: '/minibus-kd.png' },
+    traveller: { src: '/tempo-traveller-kd.png' },
   },
 };
