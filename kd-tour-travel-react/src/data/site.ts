@@ -64,7 +64,7 @@ export const destinations = [
 type VehiclePhoto = { src: string; credit?: string };
 export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> } = {
   fleet: {
-    sedan: photo('Maruti Suzuki Dzire VXi VVT (front).JPG', 800),
+    sedan: { src: '/swift-kd.jpg' },
     suv: photo('Toyota Innova Crysta.jpg', 800),
     innova: photo('Toyota Innova Crysta.jpg', 800),
     traveller: photo('Force Traveller Luxury.jpg', 800),
