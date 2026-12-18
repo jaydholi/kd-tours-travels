@@ -13,7 +13,7 @@ const categories = ['All vehicles', 'Sedans & SUVs', 'Group travel'] as const;
 type Category = typeof categories[number];
 
 function categoryFor(title: string): Exclude<Category, 'All vehicles'> {
-  return title === 'Sedans' || title === 'SUVs' ? 'Sedans & SUVs' : 'Group travel';
+  return title === 'Swift' || title === 'Sedans' || title === 'Ertiga' || title === 'SUVs' ? 'Sedans & SUVs' : 'Group travel';
 }
 
 export default function FleetPage() {
@@ -82,7 +82,7 @@ export default function FleetPage() {
                 </Link>
                 <div className="fleet-premium-body">
                   <div className="fleet-card-title"><span>{categoryFor(vehicle.title)}</span><h3>{vehicle.title}</h3></div>
-                  <p className="fleet-card-description">{vehicle.title === 'Cars' ? 'A practical choice for local rides, point-to-point transfers and outstation travel.' : vehicle.title === 'SUVs' ? 'A versatile option for family journeys, sightseeing and longer road routes.' : vehicle.title === 'Tempo Traveller' ? 'Bring friends and family together for excursions and group tours.' : vehicle.title === 'Force Urbania' ? 'A refined group-travel option for functions, events and longer journeys.' : 'A useful option for larger groups, events and organised tours.'}</p>
+                  <p className="fleet-card-description">{vehicle.title === 'Swift' || vehicle.title === 'Sedans' ? 'A practical choice for local rides, point-to-point transfers and outstation travel.' : vehicle.title === 'Ertiga' ? 'A spacious family-friendly option for comfortable city rides, sightseeing and outstation journeys.' : vehicle.title === 'SUVs' ? 'A versatile option for family journeys, sightseeing and longer road routes.' : vehicle.title === 'Tempo Traveller' ? 'Bring friends and family together for excursions and group tours.' : vehicle.title === 'Force Urbania' ? 'A refined group-travel option for functions, events and longer journeys.' : 'A useful option for larger groups, events and organised tours.'}</p>
                   <ul className="fleet-card-points">{vehicle.points.map((point) => <li key={point}><Check size={15} />{point}</li>)}</ul>
                   <div className="fleet-card-actions">
                     <Link to={servicePath(vehicle.service)} className="fleet-service-link">Explore details <ArrowRight size={15} /></Link>
