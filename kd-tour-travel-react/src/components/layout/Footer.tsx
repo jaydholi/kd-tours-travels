@@ -55,6 +55,10 @@ export default function Footer() {
       <div className="container kd-footer-bottom">
         <span>© {new Date().getFullYear()} KD Tours & Travels. All rights reserved.</span>
         <span>Meghpar, Kutch, Gujarat</span>
+        <span className="kd-footer-credit">
+          Design &amp; Developed By{' '}
+          <a href="https://programmingjay.netlify.app/" target="_blank" rel="noopener noreferrer">EVOLVE SOLUTION</a>
+        </span>
         <a href="#main" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Back to top</a>
       </div>
     </footer>
