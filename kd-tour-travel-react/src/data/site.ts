@@ -65,10 +65,10 @@ type VehiclePhoto = { src: string; credit?: string };
 export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> } = {
   fleet: {
     sedan: { src: '/swift-kd.jpg' },
-    suv: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Toyota_Innova_Crysta.jpg/1280px-Toyota_Innova_Crysta.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta.jpg' },
+    suv: photo('Toyota Innova Crysta.jpg', 1600),
     ertiga: { src: '/fleet/ertiga.webp' },
-    innova: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Toyota_Innova_Crysta.jpg/1280px-Toyota_Innova_Crysta.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta.jpg' },
-    traveller: { src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Force_Traveller_Luxury.jpg/1280px-Force_Traveller_Luxury.jpg', credit: 'https://commons.wikimedia.org/wiki/File:Force_Traveller_Luxury.jpg' },
+    innova: photo('Toyota Innova Crysta.jpg', 1600),
+    traveller: photo('Force Traveller Luxury.jpg', 1600),
     urbania: { src: forceUrbania },
     bus: { src: miniBus },
   },
