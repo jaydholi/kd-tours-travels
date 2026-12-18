@@ -1,3 +1,6 @@
+const forceUrbania = '/force-urbania.png';
+const miniBus = '/mini-bus.png';
+
 export const PHONE_MAIN = '+91 76218 13464';
 export const PHONE_ALT = '+91 99245 09219';
 export const TEL_MAIN = 'tel:+917621813464';
@@ -28,8 +31,8 @@ export const services: { title: string; art: VehicleKind; text: string }[] = [
   { title: 'Force Urbania', art: 'urbania', text: 'A premium group travel option for comfortable road journeys.' },
   { title: 'Mini Bus', art: 'bus', text: 'Transport for larger groups attending events or going on tour.' },
   { title: 'One Way Taxi', art: 'taxi', text: 'A point-to-point ride for the route and destination you choose.' },
- // { title: 'Kutch Tour Package', art: 'desert', text: 'Plan a trip around the landscapes, heritage and living culture of Kutch.' },
- // { title: 'Rann Utsav Booking', art: 'tent', text: 'Travel and booking assistance for your White Rann experience.' },
+  { title: 'Kutch Tour Package', art: 'desert', text: 'Explore the White Rann, Bhuj heritage, Mandvi coast and the living culture of Kutch.' },
+  { title: 'Rann Utsav Booking', art: 'tent', text: 'Get help planning your White Rann festival visit, including travel to Dhordo.' },
   { title: 'Chhapaiya Dham Yatra', art: 'group', text: 'Pilgrimage travel arranged for families and groups.' },
   { title: 'Nepal Yatra', art: 'group', text: 'Yatra and tour travel to Nepal for families and groups.' },
   { title: 'Chardham Yatra', art: 'group', text: 'Travel arranged for the Chardham pilgrimage.' },
@@ -64,5 +67,7 @@ export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> 
     sedan: photo('Maruti Suzuki Dzire VXi VVT (front).JPG', 800),
     suv: photo('Toyota Innova Crysta.jpg', 800),
     traveller: photo('Force Traveller Luxury.jpg', 800),
+    urbania: { src: forceUrbania },
+    bus: { src: miniBus },
   },
 };

@@ -1,10 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
-import { newTab, photo, services, wa, TEL_MAIN, TEL_ALT, PHONE_MAIN, PHONE_ALT } from '../../data/site';
+import { newTab, services, wa, TEL_MAIN, TEL_ALT, PHONE_MAIN, PHONE_ALT } from '../../data/site';
 import Parallax from '../common/Parallax';
 import Photo from '../common/Photo';
-
-const desert = photo('Camel herd Kutch IMG 1895.jpg', 2000);
+const inquiryBg = '/Kutch-contact-card.jpeg';
 
 export default function Contact() {
   const [form, setForm] = useState({ service: '', date: '', name: '', mobile: '' });
@@ -28,7 +27,7 @@ export default function Contact() {
 
   return (
     <section className="inquiry" id="contact" aria-labelledby="contact-title">
-      <Parallax><Photo src={desert.src} alt="" /></Parallax>
+      <Parallax><Photo src={inquiryBg} alt="" /></Parallax>
       <div className="container inquiry-grid">
         <div className="cta-copy">
           <h2 id="contact-title">Your Kutch Journey Starts Here.</h2>
@@ -55,7 +54,6 @@ export default function Contact() {
           <button className="btn btn-ink" type="submit"><MessageCircle size={17} aria-hidden="true" /> Get Instant Quote</button>
         </form>
       </div>
-      <a className="credit inquiry-credit" href={desert.credit} {...newTab}>Photo: Wikimedia Commons</a>
     </section>
   );
 }
