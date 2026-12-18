@@ -1554,7 +1554,7 @@ a.reason { display: block; }
   transform: translate3d(0, 0, 0);
   will-change: transform;
 }
-.bigwords-continuous .bigwords-track:nth-child(2) { animation-duration: 24s; }
+.bigwords-continuous .bigwords-track:nth-child(2) { animation-duration: 24s; animation-direction: reverse; }
 .bigwords-continuous .bigwords-track p {
   flex: 0 0 auto;
   white-space: nowrap;
