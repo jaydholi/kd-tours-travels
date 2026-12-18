@@ -66,6 +66,7 @@ export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> 
   fleet: {
     sedan: { src: '/swift-kd.jpg' },
     suv: photo('Toyota Innova Crysta.jpg', 800),
+    ertiga: photo('Suzuki Ertiga.jpg', 800),
     innova: photo('Toyota Innova Crysta.jpg', 800),
     traveller: photo('Force Traveller Luxury.jpg', 800),
     urbania: { src: forceUrbania },
