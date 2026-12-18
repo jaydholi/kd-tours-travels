@@ -5,6 +5,7 @@ import WhatsAppButton from './components/layout/WhatsAppButton';
 import ScrollManager from './components/layout/ScrollManager';
 import ScrollProgress from './components/layout/ScrollProgress';
 import BackToTop from './components/layout/BackToTop';
+import GlobalJourneyCTA from './components/layout/GlobalJourneyCTA';
 import useTilt from './hooks/useTilt';
 import { useReveal } from './useReveal';
 import Home from './pages/Home';
@@ -15,7 +16,7 @@ import TourPackages from './pages/TourPackages';
 import ContactPage from './pages/ContactPage';
 import DestinationsPage from './pages/DestinationsPage';
 import FleetPage from './pages/FleetPage';
-import RannUtsavPage from './pages/RannUtsavPage';
+// import RannUtsavPage from './pages/RannUtsavPage';
 import { PackageDetail } from './pages/ServicePage';
 import NotFound from './pages/NotFound';
 
@@ -40,10 +41,11 @@ export default function App() {
         <Route path="/places-in-kutch" element={<Navigate to="/destinations" replace />} />
         <Route path="/destinations" element={<DestinationsPage />} />
         <Route path="/fleet" element={<FleetPage />} />
-        <Route path="/rann-utsav" element={<RannUtsavPage />} />
+        {/* <Route path="/rann-utsav" element={<RannUtsavPage />} /> */}
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <GlobalJourneyCTA />
       <Footer />
       <WhatsAppButton />
       <BackToTop />

@@ -20,7 +20,7 @@ export default function PageHero({ title, lead, bg, trail }: { title: string; le
         <motion.h1 id="page-title" {...rise(0.12)}>{title}</motion.h1>
         <motion.p {...rise(0.26)}>{lead}</motion.p>
       </div>
-      {p && <a className="credit" href={p.credit} {...newTab}>Photo: Wikimedia Commons</a>}
+      {/* {p && <a className="credit" href={p.credit} {...newTab}>Photo: Wikimedia Commons</a>} */}
     </section>
   );
 }
