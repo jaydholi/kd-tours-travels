@@ -65,10 +65,10 @@ type VehiclePhoto = { src: string; credit?: string };
 export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> } = {
   fleet: {
     sedan: { src: '/swift-kd.jpg' },
-    suv: photo('Toyota Innova Crysta.jpg', 800),
-    ertiga: photo('Suzuki Ertiga.jpg', 800),
-    innova: photo('Toyota Innova Crysta.jpg', 800),
-    traveller: photo('Force Traveller Luxury.jpg', 800),
+    suv: photo('Toyota Innova Crysta.jpg', 1800),
+    ertiga: photo('Suzuki Ertiga.jpg', 1800),
+    innova: photo('Toyota Innova Crysta.jpg', 1800),
+    traveller: photo('Force Traveller Luxury.jpg', 1800),
     urbania: { src: forceUrbania },
     bus: { src: miniBus },
   },
