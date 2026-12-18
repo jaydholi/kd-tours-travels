@@ -1542,3 +1542,29 @@ a.reason { display: block; }
   .bigwords-continuous, .bigwords-static { gap: 8px; }
   .bigwords-continuous p, .bigwords-static p { font-size: clamp(42px, 12vw, 72px); -webkit-text-stroke-width: 1.2px; }
 }
+
+
+/* Reliable CSS-driven infinite word ticker (independent of motion preferences). */
+.bigwords-continuous { display: grid; gap: 5px; overflow: hidden; }
+.bigwords-continuous .bigwords-track {
+  display: flex;
+  width: max-content;
+  flex-wrap: nowrap;
+  animation: bigwords-marquee 30s linear infinite;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+.bigwords-continuous .bigwords-track:nth-child(2) { animation-duration: 24s; }
+.bigwords-continuous .bigwords-track p {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding-right: .18em;
+}
+@keyframes bigwords-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (max-width: 600px) {
+  .bigwords-continuous { gap: 8px; }
+  .bigwords-continuous p { font-size: clamp(42px, 12vw, 72px); -webkit-text-stroke-width: 1.2px; }
+}
