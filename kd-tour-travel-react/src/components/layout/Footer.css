@@ -94,6 +94,14 @@
   letter-spacing: .01em;
 }
 .kd-footer-bottom a { color: #f47721; font-weight: 800; }
+.kd-footer-credit { color: #999; }
+.kd-footer-credit a {
+  color: #f47721;
+  font-weight: 900;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.kd-footer-credit a:hover { text-decoration: underline; }
 
 @media (max-width: 1050px) {
   .kd-footer-main { grid-template-columns: 1.2fr 1fr; gap: 38px; }

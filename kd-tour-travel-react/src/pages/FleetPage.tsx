@@ -9,18 +9,17 @@ import Vehicle from '../components/common/Vehicle';
 import CtaBand from '../components/common/CtaBand';
 import { fleet } from '../components/home/Fleet';
 
-const categories = ['All vehicles', 'Cars & SUVs', 'Group travel'] as const;
+const categories = ['All vehicles', 'Sedans & SUVs', 'Group travel'] as const;
 type Category = typeof categories[number];
 
 function categoryFor(title: string): Exclude<Category, 'All vehicles'> {
-  return title === 'Cars' || title === 'SUVs' ? 'Cars & SUVs' : 'Group travel';
+  return title === 'Swift' || title === 'Sedans' || title === 'Ertiga' || title === 'Innova' || title === 'SUVs' ? 'Sedans & SUVs' : 'Group travel';
 }
 
 export default function FleetPage() {
   const [category, setCategory] = useState<Category>('All vehicles');
   const [query, setQuery] = useState('');
-  usePageMeta('Our Fleet | KD Tours & Travels, Kutch', 'Explore cars, SUVs, Tempo Traveller, Force Urbania and mini bus options for comfortable travel in Kutch and Gujarat. Enquire about the right vehicle for your group.');
-
+    usePageMeta('Our Fleet | KD Tours & Travels, Kutch', 'Explore sedans, SUVs, Tempo Traveller, Force Urbania and mini bus options for comfortable travel in Kutch and Gujarat. Enquire about the right vehicle for your group.');
   const visibleFleet = useMemo(() => {
     const term = query.trim().toLowerCase();
     return fleet.filter((vehicle) => {
@@ -83,7 +82,7 @@ export default function FleetPage() {
                 </Link>
                 <div className="fleet-premium-body">
                   <div className="fleet-card-title"><span>{categoryFor(vehicle.title)}</span><h3>{vehicle.title}</h3></div>
-                  <p className="fleet-card-description">{vehicle.title === 'Cars' ? 'A practical choice for local rides, point-to-point transfers and outstation travel.' : vehicle.title === 'SUVs' ? 'A versatile option for family journeys, sightseeing and longer road routes.' : vehicle.title === 'Tempo Traveller' ? 'Bring friends and family together for excursions and group tours.' : vehicle.title === 'Force Urbania' ? 'A refined group-travel option for functions, events and longer journeys.' : 'A useful option for larger groups, events and organised tours.'}</p>
+                  <p className="fleet-card-description">{vehicle.title === 'Swift' || vehicle.title === 'Sedans' ? 'A practical choice for local rides, point-to-point transfers and outstation travel.' : vehicle.title === 'Ertiga' ? 'A spacious family-friendly option for comfortable city rides, sightseeing and outstation journeys.' : vehicle.title === 'Innova' ? 'A roomy MPV option for family holidays, airport transfers and longer road journeys.' : vehicle.title === 'SUVs' ? 'A versatile option for family journeys, sightseeing and longer road routes.' : vehicle.title === 'Tempo Traveller' ? 'Bring friends and family together for excursions and group tours.' : vehicle.title === 'Force Urbania' ? 'A refined group-travel option for functions, events and longer journeys.' : 'A useful option for larger groups, events and organised tours.'}</p>
                   <ul className="fleet-card-points">{vehicle.points.map((point) => <li key={point}><Check size={15} />{point}</li>)}</ul>
                   <div className="fleet-card-actions">
                     <Link to={servicePath(vehicle.service)} className="fleet-service-link">Explore details <ArrowRight size={15} /></Link>

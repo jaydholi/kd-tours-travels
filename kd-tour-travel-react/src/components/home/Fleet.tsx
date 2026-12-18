@@ -3,7 +3,9 @@ import { enquire, newTab, type VehicleKind } from '../../data/site';
 import Vehicle from '../common/Vehicle';
 
 export const fleet: { title: string; art: VehicleKind; service: string; points: string[] }[] = [
-  { title: 'Cars', service: 'Car Rental', art: 'sedan', points: ['City rides', 'Transfers', 'Outstation trips'] },
+  { title: 'Swift', service: 'Car Rental', art: 'sedan', points: ['City rides', 'Airport and station transfers', 'Outstation trips'] },
+  { title: 'Ertiga', service: 'Car Rental', art: 'ertiga', points: ['Family travel', 'Comfortable group rides', 'Outstation and Kutch trips'] },
+  { title: 'Innova', service: 'Car Rental', art: 'innova', points: ['Spacious family journeys', 'Airport and station transfers', 'Long-distance travel'] },
   { title: 'SUVs', service: 'Car Rental', art: 'suv', points: ['Family travel', 'Longer road journeys', 'Kutch sightseeing'] },
   { title: 'Tempo Traveller', service: 'Tempo Traveller', art: 'traveller', points: ['Friends and families', 'Excursions', 'Kutch group tours'] },
   { title: 'Force Urbania', service: 'Force Urbania', art: 'urbania', points: ['Premium group travel', 'Functions and events', 'Gujarat road journeys'] },

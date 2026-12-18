@@ -41,5 +41,5 @@
   }
   .nav-link { padding: 12px 0; font-size: 15px; }
   .nav-link::after { left: 0; right: auto; width: 36px; }
-  .nav-drop { visibility: visible; opacity: 1; translate: none; position: static; border: 0; box-shadow: none; background: none; padding: 0 0 4px 14px; }
+  .nav-drop { visibility: inherit; opacity: 1; translate: none; position: static; border: 0; box-shadow: none; background: none; padding: 0 0 4px 14px; }
 }

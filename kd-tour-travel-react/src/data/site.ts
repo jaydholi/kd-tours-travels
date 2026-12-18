@@ -1,3 +1,6 @@
+const forceUrbania = '/force-urbania.png';
+const miniBus = '/mini-bus.png';
+
 export const PHONE_MAIN = '+91 76218 13464';
 export const PHONE_ALT = '+91 99245 09219';
 export const TEL_MAIN = 'tel:+917621813464';
@@ -19,7 +22,7 @@ export const navLinks = [
   { label: 'Contact', href: '/contact' },
 ];
 
-export type VehicleKind = 'sedan' | 'suv' | 'traveller' | 'urbania' | 'bus' | 'taxi' | 'tent' | 'desert' | 'group';
+export type VehicleKind = 'sedan' | 'suv' | 'ertiga' | 'innova' | 'traveller' | 'urbania' | 'bus' | 'taxi' | 'tent' | 'desert' | 'group';
 
 export const services: { title: string; art: VehicleKind; text: string }[] = [
   { title: 'Car Rental', art: 'sedan', text: 'Comfortable rides for local sightseeing, transfers and outstation travel.' },
@@ -55,14 +58,20 @@ export const destinations = [
 ];
 
 /**
- * Representative Wikimedia Commons vehicle photos. To use KD's own, put the file in
- * public/photos/ and set { src: '/photos/innova.jpg' }.
+ * Central fleet photo map. Local KD fleet assets are served from public/ so the
+ * Home and Fleet sections always use the same images and do not depend on Commons.
  */
 type VehiclePhoto = { src: string; credit?: string };
 export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> } = {
   fleet: {
-    sedan: photo('Maruti Suzuki Dzire VXi VVT (front).JPG', 800),
-    suv: photo('Toyota Innova Crysta.jpg', 800),
-    traveller: photo('Force Traveller Luxury.jpg', 800),
+    sedan: { src: '/swift-kd.jpg' },
+    ertiga: { src: '/fleet/ertiga.webp' },
+    urbania: { src: forceUrbania },
+    bus: { src: miniBus },
+    // Keep external representative photos only for vehicle types without a local
+    // KD-branded image in public/ yet.
+    suv: photo('Toyota Innova Crysta.jpg', 1600),
+    innova: photo('Toyota Innova Crysta.jpg', 1600),
+    traveller: photo('Force Traveller Luxury.jpg', 1600),
   },
 };
