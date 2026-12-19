@@ -11,6 +11,7 @@ import CtaBand from '../components/common/CtaBand';
 import Faq from '../components/common/Faq';
 import PlacesStrip from '../components/common/PlacesStrip';
 import RannUtsavPackage from './RannUtsavPackage';
+import KutchTourPackage from './KutchTourPackage';
 
 export default function ServicePage() {
   const page = bySlug(useParams().slug);
@@ -33,7 +34,7 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
   return (
     <main id="main" className="service-detail-page">
       <PageHero title={page.title} lead={page.headline} bg={page.bg} trail={[pkg ? { label: 'Tour Packages', to: '/tour-packages' } : { label: 'Services', to: '/services' }, { label: page.title }]} />
-      {pkg && page.slug === 'kutch-rann-utsav-package' ? <RannUtsavPackage /> : <>
+      {pkg && page.slug === 'kutch-rann-utsav-package' ? <RannUtsavPackage /> : pkg && page.slug === 'kutch-tour-package' ? <KutchTourPackage /> : <>
       <section className="section">
         <div className="container detail">
           <div className="detail-copy service-detail-copy">
