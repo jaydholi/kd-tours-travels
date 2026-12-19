@@ -7,7 +7,7 @@ import Photo from '../common/Photo';
 const yatras = [
   { title: 'Nepal Yatra', file: 'The Pashupatinath Temple 27.jpg', alt: 'Pashupatinath Temple in Kathmandu, Nepal', place: 'Kathmandu, Nepal' },
   { title: 'Chhapaiya Dham Yatra', file: '', alt: '', place: 'Gonda, Uttar Pradesh' },
-  { title: 'Chardham Yatra', file: 'Badrinath temple.jpg', alt: 'Badrinath temple in Uttarakhand', place: 'Uttarakhand' },
+  { title: 'Chardham Yatra', file: '/BADRINATH.png', alt: 'Badrinath temple in Uttarakhand', place: 'Uttarakhand' },
 ];
 
 /** Yatra cards for the home page. Content comes from the service pages so the two never disagree. */
@@ -22,14 +22,14 @@ export default function Yatras() {
         <div className="yatra-grid">
           {yatras.map((y) => {
             const page = servicePages.find((p) => p.title === y.title)!;
-            const ph = y.file ? photo(y.file, 900) : null;
+            const ph = y.file ? (y.file.startsWith('/') ? { src: y.file, credit: '' } : photo(y.file, 900)) : null;
             return (
               <article className="yatra" key={y.title}>
                 <figure className="yatra-photo">
                   {ph ? (
                     <>
                       <Photo src={ph.src} alt={y.alt} />
-                      <a className="credit" href={ph.credit} {...newTab}>Photo: Wikimedia Commons</a>
+                      {ph.credit && <a className="credit" href={ph.credit} {...newTab}>Photo: Wikimedia Commons</a>}
                     </>
                   ) : (
                     <div className="place-fallback" role="img" aria-label={y.title}><MapPin size={40} aria-hidden="true" /><span>Chhapaiya Dham</span></div>
