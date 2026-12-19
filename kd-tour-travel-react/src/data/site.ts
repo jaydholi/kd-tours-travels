@@ -1,4 +1,3 @@
-
 export const PHONE_MAIN = '+91 76218 13464';
 export const PHONE_ALT = '+91 99245 09219';
 export const TEL_MAIN = 'tel:+917621813464';
@@ -46,8 +45,8 @@ export const photo = (file: string, width?: number) => ({
 
 
 export const destinations = [
-  { title: 'Great Rann of Kutch', ...photo('Rann of Kutch - White Desert.jpg'), alt: 'The salt flats of the Great Rann of Kutch', text: 'A vast salt marsh that defines the northern edge of Kutch.' },
-  { title: 'White Desert', ...photo('White Rann Longview.jpg'), alt: 'Long view across the White Rann of Kutch', text: 'Open salt stretching to the horizon, loved for sunsets and moonlit views.' },
+  { title: 'Great Rann of Kutch', src: '/rann-kd.png', credit: '', alt: 'Aerial view of the Great Rann of Kutch', text: 'A vast salt marsh that defines the northern edge of Kutch.' },
+  { title: 'White Desert', src: '/WHITE-RANN.png', credit: '', alt: 'White Desert salt flats of Kutch', text: 'Open salt stretching to the horizon, loved for sunsets and moonlit views.' },
   { title: 'Bhuj', ...photo('Prag Mahal Palace Bhuj.jpg'), alt: 'Prag Mahal palace in Bhuj', text: 'The district headquarters, with palaces, old bazaars and Kutchi craft.' },
   { title: 'Mandvi', ...photo('Mandvi Beach.jpg'), alt: 'Mandvi beach on the coast of Kutch', text: 'A coastal town known for its beach and wooden shipbuilding.' },
   { title: 'Kala Dungar', ...photo('Rann of Kutch from Kala Dungar.jpg'), alt: 'View of the Rann of Kutch from Kala Dungar', text: 'The Black Hill, with wide views across the Rann.' },
