@@ -66,7 +66,7 @@ const extra: Record<string, Extra> = {
     places: ['bhuj', 'great-rann-of-kutch'],
   },
   'Kutch Tour Package': {
-    slug: 'kutch-tour-package', bg: 'White Rann of Kutch.jpg', headline: 'Kutch tour packages planned around you',
+    slug: 'kutch-tour-package', bg: '/WHITE-RANN.png', headline: 'Kutch tour packages planned around you',
     intro: 'Plan a trip around the landscapes, heritage and living culture of Kutch, with travel arranged by KD Tours & Travels.',
     goodFor: ['Families and couples', 'First-time visitors', 'Photography trips', 'Small and large groups'],
     share: ['Preferred dates', 'Number of days', 'Places you want to see', 'Group size'],
@@ -75,20 +75,21 @@ const extra: Record<string, Extra> = {
     places: ['bhuj', 'mandvi', 'kala-dungar', 'white-desert'],
   },
   'Rann Utsav Booking': {
-    slug: 'rann-utsav-booking', bg: 'Sunset at Rann of Kutch, Dhordo, Gujarat.jpg', headline: 'Rann Utsav booking and travel assistance',
+    slug: 'rann-utsav-booking', bg: '/WHITE-RANN.png', headline: 'Rann Utsav booking and travel assistance',
     intro: 'Ask us about travel and booking help for your White Rann experience, including the journey there and back.',
     goodFor: ['Families and friends', 'Group visits', 'Sunset and salt-desert trips', 'Visitors from outside Kutch'],
     share: ['Dates you prefer', 'Number of guests', 'Where you are travelling from', 'Whether you need a vehicle'],
-    gallery: [{ file: 'Rann Utsav Begins (11475093753).jpg', alt: 'Rann Utsav' }, { file: 'Sunset at Rann of Kutch, Dhordo, Gujarat.jpg', alt: 'Sunset at the Rann' }, { file: 'White Rann Longview.jpg', alt: 'White Rann' }],
+    gallery: [{ file: '/rann-kd.png', alt: 'Aerial view of the Great Rann of Kutch' }, { file: '/WHITE-RANN.png', alt: 'White Desert salt flats' }],
     highlights: { title: 'What to know before you go', items: ['The festival runs in a season, not all year', 'The Rann is far from Bhuj, so plan the day', 'Sunset is the busiest and most scenic time', 'Carry water, sun protection and light warm wear'] },
     places: ['great-rann-of-kutch', 'white-desert'],
     note: 'Festival dates and availability change each season, so they are confirmed with you at enquiry.',
   },
   'Chhapaiya Dham Yatra': {
-    slug: 'chhapaiya-yatra', bg: '', headline: 'Chhapaiya Dham Yatra travel for families and groups',
+    slug: 'chhapaiya-yatra', bg: '/CHAPPIYA.png', headline: 'Chhapaiya Dham Yatra travel for families and groups',
     intro: 'Pilgrimage travel arranged by KD Tours & Travels, so your group can focus on the yatra and not on the logistics.',
     goodFor: ['Families and elders', 'Satsang and community groups', 'Group pilgrimages', 'Travellers starting from Kutch or Gujarat'],
     share: ['Preferred dates', 'Group size', 'Starting point', 'Vehicle preference, if any'],
+    gallery: [{ file: '/CHAPPIYA.png', alt: 'Chhapaiya Dham temple in Uttar Pradesh' }],
     highlights: { title: 'About Chhapaiya', items: ['A village in Gonda district, Uttar Pradesh', 'The birthplace of Bhagwan Swaminarayan', 'Holy sites include Shri Swaminarayan Mandir, Ghanshyam Bhavan and Narayan Sarovar', 'A long journey from Gujarat, so planning matters'] },
     places: ['chhapaiya'],
     note: 'Route, number of days and rates are confirmed with you when you enquire.',
@@ -143,7 +144,7 @@ export const packageDetails: ServicePageData[] = [
     note: 'Itineraries and rates are shared with you at enquiry, not fixed on this page.',
   },
   {
-    slug: 'kutch-rann-utsav-package', title: 'Kutch Rann Utsav Package', art: 'tent', bg: 'Rann Utsav Begins (11475093753).jpg', headline: 'Rann Utsav season with the journey arranged',
+    slug: 'kutch-rann-utsav-package', title: 'Kutch Rann Utsav Package', art: 'tent', bg: '/rann-kd.png', headline: 'Rann Utsav season with the journey arranged',
     intro: 'Visit the White Rann during the festival season, with travel there and back arranged for you.',
     goodFor: ['Families and friends', 'Groups', 'Sunset and salt-desert trips', 'Visitors from outside Kutch'],
     share: ['Dates you prefer', 'Number of guests', 'Where you travel from', 'Vehicle needed or not'],
@@ -157,7 +158,7 @@ export const packageSlugFor = (title: string) => pkgSlug[title];
 export const packagePages = [
   { title: 'Gujarat Tour Package', file: 'Somnath temple Gujarat India.jpg', alt: 'Somnath Temple in Gujarat', text: 'Temples, coast and cities across Gujarat, planned around the dates and the people travelling.' },
   { title: 'Kutch Tour Package', file: 'Prag Mahal Palace Bhuj.jpg', alt: 'Prag Mahal palace in Bhuj', text: 'Bhuj palaces, Mandvi, Kala Dungar and the salt desert, in a route that suits your time.' },
-  { title: 'Kutch Rann Utsav Package', file: 'Rann Utsav Begins (11475093753).jpg', alt: 'Rann Utsav in Kutch', text: 'The White Rann festival season with the journey there and back arranged for you.' },
+  { title: 'Kutch Rann Utsav Package', file: '/rann-kd.png', alt: 'Aerial view of the Great Rann of Kutch', text: 'The White Rann festival season with the journey there and back arranged for you.' },
 ];
 
 /** Plain-language notes on each place. Kept general: no opening hours, fees or distances. */

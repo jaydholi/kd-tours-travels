@@ -75,6 +75,7 @@ export const places: Place[] = [
     text: 'A village in Gonda district, Uttar Pradesh, known as the birthplace of Bhagwan Swaminarayan and a pilgrimage place for his followers.',
     points: ['Birthplace of Bhagwan Swaminarayan', 'Shri Swaminarayan Mandir and Ghanshyam Bhavan', 'Narayan Sarovar', 'Popular with satsang groups from Gujarat'],
     reach: [['From Gujarat', 'A long journey by road, rail or air plus road. We plan the best mix for your group.'], ['Gateways', 'Ayodhya and Lucknow are common gateways. We confirm the route with you.'], ['With us', 'Group vehicle and route planning for the Chhapaiya Dham Yatra.']],
+    img: img('/CHAPPIYA.png', 'Chhapaiya Dham temple in Uttar Pradesh'),
   },
   {
     id: 'kedarnath', title: 'Kedarnath', group: 'yatra', region: 'Uttarakhand', query: 'Kedarnath Temple, Uttarakhand',
