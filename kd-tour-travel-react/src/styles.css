@@ -1736,3 +1736,100 @@ a.reason { display: block; }
   .service-detail-page .ticks li::after, .service-detail-page .more-link::after { transition: none; }
   .service-detail-page .steps li:nth-child(2) { transform: none; }
 }
+
+
+
+/* Signature premium motion layer for every service detail route */
+.service-detail-page { isolation: isolate; }
+.service-detail-page .page-hero { overflow: hidden; }
+.service-detail-page .page-hero::before {
+  background-size: 160% 160%;
+  animation: service-hero-drift 18s ease-in-out infinite alternate;
+}
+.service-detail-page .page-hero::after {
+  z-index: 0;
+  animation: service-orbit 32s linear infinite;
+}
+.service-detail-page .page-hero .container { animation: service-copy-in .8s cubic-bezier(.2,.75,.25,1) both; }
+.service-detail-page .page-hero h1 { position: relative; }
+.service-detail-page .page-hero h1::after {
+  content: ''; display: block; width: clamp(54px, 8vw, 92px); height: 3px; margin-top: 22px;
+  border-radius: 5px; background: linear-gradient(90deg, var(--orange), #ffc17e);
+  box-shadow: 0 0 22px #f4772166; transform-origin: left;
+  animation: service-rule-in .9s .35s cubic-bezier(.2,.75,.25,1) both;
+}
+.service-detail-page .detail-copy { animation: service-copy-in .8s .08s both; }
+.service-detail-page .detail-side { animation: service-card-in .85s .18s both; }
+.service-detail-page .service-detail-side {
+  border: 1px solid color-mix(in srgb, var(--line) 75%, var(--orange));
+  background: var(--surface);
+  box-shadow: 0 28px 80px #11182718, 0 3px 12px #11182708;
+}
+.service-detail-page .service-detail-side::before {
+  content: ''; position: absolute; z-index: 2; inset: 0 18% auto; height: 1px;
+  background: linear-gradient(90deg, transparent, #f47721a8, transparent);
+}
+.service-detail-page .service-detail-side .stage { overflow: hidden; }
+.service-detail-page .service-detail-side .vehicle-photo {
+  filter: drop-shadow(0 18px 18px #11182720);
+  transform-origin: center bottom;
+}
+.service-detail-page .service-detail-side:hover .vehicle-photo { transform: scale(1.055) translateY(-4px); }
+.service-detail-page .service-detail-promises span {
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+.service-detail-page .service-detail-promises span:hover {
+  transform: translateY(-3px); border-color: #f4772170; background: var(--surface);
+}
+.service-detail-page .steps li {
+  position: relative; overflow: hidden;
+  box-shadow: 0 8px 24px #11182708;
+}
+.service-detail-page .steps li::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 25%, #ffffff70 48%, transparent 68%);
+  transform: translateX(-130%); transition: transform .75s cubic-bezier(.2,.7,.2,1);
+  pointer-events: none;
+}
+.service-detail-page .steps li:hover::after { transform: translateX(130%); }
+.service-detail-page .hl { position: relative; overflow: hidden; }
+.service-detail-page .hl::after {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 3px;
+  background: linear-gradient(180deg, var(--orange), #ffc17e); opacity: .8;
+}
+.service-detail-page .faq details { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.service-detail-page .faq details:hover { transform: translateY(-2px); border-color: #f4772160; }
+.service-detail-page .faq summary { cursor: pointer; }
+.service-detail-page .faq summary::marker { color: var(--orange); }
+.service-detail-page .cta-band { isolation: isolate; }
+.service-detail-page .cta-band::before {
+  content: ''; position: absolute; z-index: -1; inset: -50%;
+  background: radial-gradient(ellipse at 20% 50%, #ffffff18, transparent 35%), radial-gradient(ellipse at 85% 20%, #f4772125, transparent 32%);
+  animation: service-cta-glow 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.service-detail-page .cta-band .btn { box-shadow: 0 10px 26px #11182720; transition: transform .25s, box-shadow .25s; }
+.service-detail-page .cta-band .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 34px #11182730; }
+.service-detail-page .more-link { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.service-detail-page .more-link:hover { border-color: #f4772170; background: var(--bg-alt); }
+@keyframes service-hero-drift { from { background-position: 0% 40%; } to { background-position: 100% 60%; } }
+@keyframes service-orbit { to { transform: rotate(360deg); } }
+@keyframes service-copy-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes service-card-in { from { opacity: 0; transform: translateY(24px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes service-rule-in { from { transform: scaleX(0); opacity: .3; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes service-cta-glow { from { transform: translate3d(-2%, 0, 0) scale(.98); } to { transform: translate3d(2%, 1%, 0) scale(1.04); } }
+@media (max-width: 700px) {
+  .service-detail-page .detail-copy, .service-detail-page .detail-side,
+  .service-detail-page .page-hero .container { animation-duration: .55s; }
+  .service-detail-page .service-detail-side:hover .vehicle-photo { transform: none; }
+  .service-detail-page .steps li:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-detail-page .page-hero::before, .service-detail-page .page-hero::after,
+  .service-detail-page .page-hero .container, .service-detail-page .detail-copy,
+  .service-detail-page .detail-side, .service-detail-page .page-hero h1::after,
+  .service-detail-page .cta-band::before { animation: none !important; }
+  .service-detail-page .steps li::after { display: none; }
+  .service-detail-page .steps li, .service-detail-page .faq details,
+  .service-detail-page .service-detail-promises span, .service-detail-page .cta-band .btn { transition: none; }
+}
