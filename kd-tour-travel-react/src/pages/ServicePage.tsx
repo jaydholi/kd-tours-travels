@@ -9,6 +9,7 @@ import PageHero from '../components/layout/PageHero';
 import Vehicle from '../components/common/Vehicle';
 import CtaBand from '../components/common/CtaBand';
 import Faq from '../components/common/Faq';
+import { fleet } from '../components/home/Fleet';
 import PlacesStrip from '../components/common/PlacesStrip';
 import RannUtsavPackage from './RannUtsavPackage';
 import KutchTourPackage from './KutchTourPackage';
@@ -35,6 +36,34 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
   return (
     <main id="main" className="service-detail-page">
       <PageHero title={page.title} lead={page.headline} bg={page.bg} trail={[pkg ? { label: 'Tour Packages', to: '/tour-packages' } : { label: 'Services', to: '/services' }, { label: page.title }]} />
+      {!pkg && (page.slug === 'car-rental' || page.slug === 'one-way-taxi') && (
+        <section className="section service-fleet-section" aria-labelledby="service-fleet-title">
+          <div className="container">
+            <header className="head">
+              <span className="service-detail-eyebrow">{page.slug === 'one-way-taxi' ? 'ONE-WAY TRAVEL OPTIONS' : 'AVAILABLE CAR OPTIONS'}</span>
+              <h2 id="service-fleet-title">{page.slug === 'one-way-taxi' ? 'Choose a car for your one-way journey.' : 'Explore our car rental fleet.'}</h2>
+              <p>{page.slug === 'one-way-taxi' ? 'Select a suitable car category for your pickup and drop route. Final vehicle availability is confirmed when you enquire.' : 'Browse the car options for local sightseeing, transfers and outstation journeys. Ask us to confirm the vehicle for your dates.'}</p>
+            </header>
+            <div className="fleet-premium-grid service-fleet-grid">
+              {fleet.filter((vehicle) => ['Swift', 'Ertiga', 'Innova', 'SUVs'].includes(vehicle.title)).map((vehicle, index) => (
+                <article className="fleet-premium-card" key={vehicle.title}>
+                  <div className="fleet-premium-visual service-fleet-visual">
+                    <span className="fleet-vehicle-number">KD CARS <b>{String(index + 1).padStart(2, '0')}</b></span>
+                    <Vehicle kind={vehicle.art} label={vehicle.title} />
+                    <span className="fleet-visual-category">{vehicle.title === 'Swift' ? 'Sedan' : vehicle.title === 'SUVs' ? 'SUV' : 'Family car'}</span>
+                  </div>
+                  <div className="fleet-premium-body">
+                    <div className="fleet-card-title"><span>{page.slug === 'one-way-taxi' ? 'ONE-WAY TAXI' : 'CAR RENTAL'}</span><h3>{vehicle.title}</h3></div>
+                    <p className="fleet-card-description">{vehicle.points.join(' · ')}</p>
+                    <div className="fleet-card-actions"><a className="fleet-enquire-link" href={enquire(page.title + ': ' + vehicle.title)} {...newTab}><MessageCircle size={15} /> Enquire about this car</a></div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="fleet-disclaimer">Vehicle images are representative. Model, seating, luggage space, availability and final fare are confirmed directly with our team.</p>
+          </div>
+        </section>
+      )}
       {pkg && page.slug === 'kutch-rann-utsav-package' ? <RannUtsavPackage /> : pkg && page.slug === 'kutch-tour-package' ? <KutchTourPackage /> : <>
       <section className="section">
         <div className="container detail">
