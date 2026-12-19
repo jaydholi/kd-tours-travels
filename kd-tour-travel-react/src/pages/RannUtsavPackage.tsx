@@ -1,4 +1,5 @@
-import { CalendarDays, Check, Clock3, MapPin, Moon, Utensils, Waves } from 'lucide-react';
+import { useState } from 'react';
+import { CalendarDays, Check, Clock3, Moon, Utensils, Waves } from 'lucide-react';
 import { enquire, newTab } from '../data/site';
 
 const images = [
@@ -28,6 +29,8 @@ function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string
 }
 
 export default function RannUtsavPackage() {
+  const [stay, setStay] = useState<'1' | '2' | '3'>('1');
+  const extraDays = stay === '2' ? 1 : stay === '3' ? 2 : 0;
   return <div className="rann-package">
     <section className="ru-intro section">
       <div className="container ru-intro-grid">
@@ -62,7 +65,14 @@ export default function RannUtsavPackage() {
 
     <section className="section ru-itinerary">
       <div className="container">
-        <SectionTitle eyebrow="A GLIMPSE OF THE EXPERIENCE" title="A day-by-day Rann Utsav itinerary" text="The supplied schedule below describes the 1-night experience; longer stays and final operating schedules should be confirmed for your booking."/>
+        <div className="ru-stay-picker">
+          <span className="ru-eyebrow">BUILD YOUR TENT CITY STAY</span>
+          <h2>Choose your stay duration</h2>
+          <p>Switch between the available package lengths to view the suggested day-by-day plan.</p>
+          <div className="ru-stay-options" role="group" aria-label="Choose Rann Utsav stay duration">
+            {([{value:'1',label:'1 Night / 2 Days'},{value:'2',label:'2 Nights / 3 Days'},{value:'3',label:'3 Nights / 4 Days'}] as const).map(option=><button type="button" key={option.value} className={stay===option.value?'active':''} aria-pressed={stay===option.value} onClick={()=>setStay(option.value)}>{option.label}</button>)}
+          </div>
+        </div>
         <div className="ru-transfer"><div><span className="ru-eyebrow">DAY 1 · ARRIVAL</span><h3>Bhuj to the Tent City, Dhordo</h3><p>Check-in begins from 12:30 PM. The Tent City is approximately 85 km from Bhuj, around 1 hour 45 minutes by road.</p></div><div className="ru-departures"><h4>Fixed transfer departures from Bhuj Airport / Railway Station</h4>{[['08:15 AM','Bhuj Airport and Railway Station'],['10:00 AM','Bhuj Airport and Railway Station'],['01:30 PM','Bhuj Airport and Railway Station'],['03:30 PM','Bhuj Airport and Railway Station']].map(([time,place])=><p key={time}><b>{time}</b><span>{place}</span></p>)}</div></div>
         <div className="ru-timeline">
           {[
@@ -76,7 +86,22 @@ export default function RannUtsavPackage() {
             ['09:00 PM – 10:30 PM','Kutchi cultural performances and entertainment'],
           ].map(([time,desc],i)=><article className="ru-time-item" key={time}><span className="ru-time-dot">{String(i+1).padStart(2,'0')}</span><div><b>{time}</b><p>{desc}</p></div></article>)}
         </div>
-        <div className="ru-transfer ru-day-two"><div><span className="ru-eyebrow">DAY 2 · DEPARTURE</span><h3>A peaceful morning and return</h3><p>Enjoy a final morning at the Tent City before checkout and the return journey.</p></div><div className="ru-departures"><h4>Morning schedule</h4><p><b>06:00 – 06:30</b><span>Morning tea</span></p><p><b>06:30 – 07:30</b><span>Yoga session</span></p><p><b>07:30 – 09:30</b><span>Breakfast</span></p><p><b>09:30 onwards</b><span>Checkout</span></p><p><b>11:30 AM – 02:00 PM</b><span>Complimentary Smritivan Earthquake Museum sightseeing in Bhuj (approx. 2 hours); closed Mondays.</span></p></div></div>
+        {Array.from({length:extraDays},(_,index)=>(
+          <div className="ru-extra-day" key={index}>
+            <div className="ru-extra-day-head"><span className="ru-eyebrow">DAY {index+2} · FULL DAY AT TENT CITY</span><h3>A relaxed day of desert culture and experiences</h3><p>Keep the day flexible for the Tent City's scheduled activities, dining and an evening visit to the White Rann. Confirm activity access and transfer timings for your selected date.</p></div>
+            <div className="ru-departures">
+              <h4>Suggested day plan</h4>
+              <p><b>07:30 – 09:30</b><span>Breakfast</span></p>
+              <p><b>Morning</b><span>Leisure time and available Tent City activities, craft market and cultural experiences</span></p>
+              <p><b>12:30 – 02:30</b><span>Lunch</span></p>
+              <p><b>Afternoon</b><span>Free time to enjoy the facilities or optional experiences available on the day</span></p>
+              <p><b>04:00 – 05:00</b><span>High tea</span></p>
+              <p><b>Evening</b><span>Sunset Point / White Rann visit, subject to the operating schedule</span></p>
+              <p><b>Night</b><span>Dinner and Kutchi cultural performances</span></p>
+            </div>
+          </div>
+        ))}
+        <div className="ru-transfer ru-day-two"><div><span className="ru-eyebrow">DAY 2 · DEPARTURE</span><h3>A peaceful morning and return</h3><p>Enjoy a final morning at the Tent City before checkout and the return journey.</p></div><div className="ru-departures"><h4>Morning schedule</h4><p><b>06:00 – 06:30</b><span>Morning tea</span></p><p><b>06:30 – 07:30</b><span>Yoga session</span></p><p><b>07:30 – 09:30</b><span>Breakfast</span></p><p><b>09:30 onwards</b><span>Checkout</span></p>{stay !== '1' && <p><b>11:30 AM – 02:00 PM</b><span>Complimentary Smritivan Earthquake Museum sightseeing in Bhuj (approx. 2 hours); listed for the 2-night itinerary and closed Mondays. Confirm applicability for 3-night stays.</span></p>}</div></div>
         <div className="ru-important"><Clock3 size={19}/><div><b>Transfer and check-in notes</b><p>Fixed transfer timings are subject to change. Complimentary transfers are not available after the listed departures; individual transfers can be requested at an additional charge. Early tent allotment is subject to availability.</p></div></div>
       </div>
     </section>
@@ -84,6 +109,5 @@ export default function RannUtsavPackage() {
     <section className="section ru-faq">
       <div className="container"><SectionTitle eyebrow="GOOD TO KNOW" title="Rann Utsav package FAQs"/><div className="ru-faq-grid">{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div>
     </section>
-    <section className="ru-final"><div className="container"><span className="ru-eyebrow">YOUR WHITE DESERT STORY STARTS HERE</span><h2>Make your Rann Utsav dates unforgettable.</h2><p>Share your preferred dates, number of guests and accommodation choice. Ask us to confirm the latest availability and final tariff.</p><a className="btn btn-green" href={enquire('Rann Utsav 2026–27 booking enquiry')} {...newTab}>Enquire about Rann Utsav</a></div></section>
   </div>;
 }
