@@ -60,39 +60,6 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
         </div>
       </section>
       {page.slug === 'one-way-taxi' && (<><OneWayRoutes page /><OneWayCars /></>)}
-      {page.slug === 'self-drive-car' && (
-        <section className="section trip-stops" aria-labelledby="trip-stops-title">
-          <div className="container">
-            <header className="trip-stops-heading">
-              <span>MAKE THE JOURNEY YOURS</span>
-              <h2 id="trip-stops-title">Places to combine with <em>your trip</em></h2>
-              <p>Add a stop on the way. Tell us which places you would like to see.</p>
-            </header>
-            <div className="trip-stops-track">
-              {[
-                { title: 'Great Rann of Kutch', alt: 'The salt flats of the Great Rann of Kutch', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rann%20of%20Kutch%20-%20White%20Desert.jpg?width=1200', number: '01' },
-                { title: 'White Desert', alt: 'Long view across the White Rann of Kutch', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/White%20Rann%20Longview.jpg?width=1200', number: '02' },
-                { title: 'Bhuj', alt: 'Prag Mahal palace in Bhuj', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Prag%20Mahal%20Palace%20Bhuj.jpg?width=1200', number: '03' },
-                { title: 'Mandvi', alt: 'Mandvi beach on the coast of Kutch', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mandvi%20Beach.jpg?width=1200', number: '04' },
-                { title: 'Kala Dungar', alt: 'View of the Rann of Kutch from Kala Dungar', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rann%20of%20Kutch%20from%20Kala%20Dungar.jpg?width=1200', number: '05' },
-              ].map((stop) => (
-                <article className="trip-stop-card" key={stop.number}>
-                  <Link className="trip-stop-image" to="/destinations" aria-label={stop.alt}>
-                    <Photo src={stop.image} alt={stop.alt} />
-                    <span className="trip-stop-number">{stop.number}</span>
-                  </Link>
-                  <div className="trip-stop-copy">
-                    <span>DISCOVER KUTCH</span>
-                    <h3>{stop.title}</h3>
-                    <p>{stop.alt}</p>
-                    <Link className="trip-stop-link" to="/destinations">Explore destination <span aria-hidden="true">↗</span></Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
       {page.slug !== 'self-drive-car' && (page.gallery || page.highlights || page.places) && (
         <section className="section tinted" aria-label={`${page.title} highlights`}>
           <div className="container">
