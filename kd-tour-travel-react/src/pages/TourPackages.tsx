@@ -13,12 +13,12 @@ export default function TourPackages() {
       <section className="section">
         <div className="container packages">
           {packagePages.map((p) => {
-            const ph = photo(p.file, 800);
+            const ph = p.file.startsWith('/') ? { src: p.file, credit: '' } : photo(p.file, 800);
             return (
               <article className="package" key={p.title}>
                 <div className="package-photo">
                   <Photo src={ph.src} alt={p.alt} />
-                  <a className="credit" href={ph.credit} {...newTab}>Photo: Wikimedia Commons</a>
+                  {ph.credit && <a className="credit" href={ph.credit} {...newTab}>Photo: Wikimedia Commons</a>}
                 </div>
                 <h2 className="h3">{p.title}</h2>
                 <p className="muted pad">{p.text}</p>
