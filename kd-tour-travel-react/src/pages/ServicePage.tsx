@@ -10,6 +10,7 @@ import Vehicle from '../components/common/Vehicle';
 import CtaBand from '../components/common/CtaBand';
 import Faq from '../components/common/Faq';
 import PlacesStrip from '../components/common/PlacesStrip';
+import RannUtsavPackage from './RannUtsavPackage';
 
 export default function ServicePage() {
   const page = bySlug(useParams().slug);
@@ -21,17 +22,6 @@ export function PackageDetail() {
   return page ? <DetailView page={page} pkg /> : <Navigate to="/tour-packages" replace />;
 }
 
-
-/** Free Pexels stock footage grouped by service type; images remain the fallback. */
-function serviceHeroVideo(page: ServicePageData): string {
-  if (['force-urbania', 'tempo-traveller', 'mini-bus', 'group-booking'].includes(page.slug)) {
-    return 'https://videos.pexels.com/video-files/8230490/8230490-hd_1920_1080_30fps.mp4';
-  }
-  if (['self-drive-car', 'car-rental', 'one-way-taxi'].includes(page.slug)) {
-    return 'https://videos.pexels.com/video-files/25208600/25208600-hd_1920_1080_30fps.mp4';
-  }
-  return 'https://videos.pexels.com/video-files/8230676/8230676-hd_1920_1080_30fps.mp4';
-}
 
 function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
   usePageMeta(
