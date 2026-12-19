@@ -6,7 +6,7 @@ import Photo from '../common/Photo';
 
 const yatras = [
   { title: 'Nepal Yatra', file: 'The Pashupatinath Temple 27.jpg', alt: 'Pashupatinath Temple in Kathmandu, Nepal', place: 'Kathmandu, Nepal' },
-  { title: 'Chhapaiya Dham Yatra', file: '', alt: '', place: 'Gonda, Uttar Pradesh' },
+  { title: 'Chhapaiya Dham Yatra', file: '/CHAPPIYA.png', alt: 'Chhapaiya Dham temple in Uttar Pradesh', place: 'Gonda, Uttar Pradesh' },
   { title: 'Chardham Yatra', file: '/BADRINATH.png', alt: 'Badrinath temple in Uttarakhand', place: 'Uttarakhand' },
 ];
 
