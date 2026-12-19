@@ -9,7 +9,6 @@ import PageHero from '../components/layout/PageHero';
 import Vehicle from '../components/common/Vehicle';
 import CtaBand from '../components/common/CtaBand';
 import Faq from '../components/common/Faq';
-import EnquiryCard from '../components/common/EnquiryCard';
 import OneWayRoutes from '../components/home/OneWayRoutes';
 import OneWayCars from '../components/common/OneWayCars';
 import PlacesStrip from '../components/common/PlacesStrip';
@@ -57,7 +56,6 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
             <div className="service-detail-side-heading"><span>YOUR NEXT JOURNEY</span><h3>Let’s plan it together.</h3><p>Share a few details and our team can help with the next step.</p></div>
             <div className="stage"><Vehicle kind={page.art} label={page.title} /></div>
             <p className="note">Images are representative. Availability is confirmed at enquiry.</p>
-            <EnquiryCard subject={page.title} />
           </aside>
         </div>
       </section>
