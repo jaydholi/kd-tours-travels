@@ -25,8 +25,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .skip-link:focus { top: 8px; }
 .kd-footer { font-family: 'DM Sans', system-ui, sans-serif; }
 .photo { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .6s; }
-.photo-missing { background: linear-gradient(#ffd2a8, #f08b3c 58%, #fff 58.3%, #d8dbe2); }
-.credit { font-size: 10px; text-decoration: underline; color: #fff; background: #000a; padding: 0 6px; border-radius: 4px; position: absolute; right: 8px; bottom: 6px; }
+.photo-missing { background: linear-gradient(160deg, #26323b, #687780 55%, #d7d9d4); }
+.credit { display: none !important; font-size: 10px; text-decoration: underline; color: #fff; background: #000a; padding: 0 6px; border-radius: 4px; position: absolute; right: 8px; bottom: 6px; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 4px; background: var(--orange); color: #000; font-size: 14px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: filter .2s; }
 .btn:hover { filter: brightness(1.1); }
@@ -185,8 +185,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (max-width: 620px) { .fleet, .reasons { grid-template-columns: minmax(0, 1fr); } .gallery { grid-template-columns: minmax(0, 1fr); } .tile:first-child { grid-column: auto; grid-row: auto; min-height: 280px; } .quick { max-width: none; } }
 
 /* Inner pages */
-.page-hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(64px, 9vw, 120px) 0 clamp(48px, 7vw, 88px); color: #fff; background: #3a2a1d; }
-.page-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #000c, #0005); }
+.page-hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(64px, 9vw, 120px) 0 clamp(48px, 7vw, 88px); color: #fff; background: #080a0c; }
+.page-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.56), rgba(0,0,0,.28)); }
 .page-hero h1 { max-width: 18ch; margin-bottom: 12px; font-size: clamp(34px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
 .page-hero p { max-width: 56ch; font-size: clamp(16px, 1.6vw, 19px); }
 .crumbs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; font-size: 13px; }
@@ -289,7 +289,7 @@ a.reason { display: block; }
 .flip .reveal-side.in { animation-name: slide-in-r; }
 @keyframes slide-in-r { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
 
-.page-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, transparent, var(--orange), transparent); transform-origin: left; animation: sweep 1.4s .4s cubic-bezier(.22, 1, .36, 1) both; }
+
 @keyframes sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .cta-band { background-size: 200% 100%; animation: band-shift 9s ease-in-out infinite alternate; }
 @keyframes band-shift { from { background-position: 0 0; } to { background-position: 100% 0; } }
@@ -1917,16 +1917,296 @@ a.reason { display: block; }
 
 
 
-/* Cinematic video treatment for individual service and package heroes. */
+/* Static destination-photo treatment for all inner-page heroes. */
 .page-hero { position: relative; isolation: isolate; overflow: hidden; background: #08090d; color: #fff; }
 .page-hero > .container { position: relative; z-index: 2; }
 .page-hero .parallax { z-index: -2; }
 .page-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.58) 52%, rgba(0,0,0,.38) 100%), linear-gradient(0deg, rgba(0,0,0,.42), transparent 65%); }
-.page-hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
 .page-hero .crumbs, .page-hero h1, .page-hero p { color: #fff; }
 .page-hero h1 { text-shadow: 0 3px 24px rgba(0,0,0,.35); }
 @media (max-width: 640px) {
-  .page-hero-video { opacity: .58; }
   .page-hero::before { background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.52)), linear-gradient(0deg, rgba(0,0,0,.38), transparent); }
 }
-@media (prefers-reduced-motion: reduce) { .page-hero-video { display: none; } }
+
+
+/* Unified photo-led inner heroes: no orange decoration or video layer. */
+.page-hero { background: #080a0c !important; }
+.page-hero::before, .service-detail-page .page-hero::before { background: linear-gradient(90deg, rgba(0,0,0,.54), rgba(0,0,0,.25)) !important; }
+.page-hero::after, .page-hero .container::before, .page-hero .container::after, .service-detail-page .page-hero::after, .service-detail-page .page-hero h1::after { display: none !important; }
+
+/* Hide every photo-source label consistently, including legacy variants. */
+.credit, .stage-credit, .kd-hero__credit { display: none !important; }
+
+
+/* Rann Utsav package editorial layout */
+.rann-package { --ru-ink:#10151b; --ru-muted:#66717c; --ru-line:rgba(16,21,27,.12); }
+.ru-intro-grid,.ru-night-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,72px); align-items:center; }
+.ru-eyebrow,.ru-heading>span { display:inline-block; color:#9a7545; font-size:10px; font-weight:900; letter-spacing:.19em; text-transform:uppercase; }
+.ru-intro-copy h2,.ru-night h2,.ru-heading h2 { margin:12px 0 16px; color:var(--heading); font-size:clamp(32px,4.4vw,56px); line-height:1.04; letter-spacing:-.045em; }
+.ru-intro-copy h2 em { color:#9a7545; font-style:normal; }
+.ru-intro-copy p,.ru-night p,.ru-heading p { max-width:65ch; color:var(--muted); line-height:1.9; margin:0 0 14px; }
+.ru-intro-copy .btn { margin-top:12px; }
+.ru-feature-image,.ru-night-grid figure { position:relative; margin:0; overflow:hidden; border-radius:20px; background:#10151b; box-shadow:0 24px 65px #10151b20; }
+.ru-feature-image { height:clamp(300px,40vw,520px); }
+.ru-feature-image img,.ru-night-grid figure img { width:100%; height:100%; display:block; object-fit:cover; }
+.ru-feature-image figcaption { position:absolute; left:18px; bottom:18px; padding:9px 13px; border-radius:99px; background:#090d12b8; color:white; font-size:11px; backdrop-filter:blur(10px); }
+.ru-night { background:#10151b; color:white; }
+.ru-night-grid figure { height:clamp(260px,34vw,420px); }
+.ru-night h2 { color:#fff; }
+.ru-night p { color:#c2c9d0; }
+.ru-pills { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
+.ru-pills span { display:inline-flex; align-items:center; gap:7px; padding:10px 13px; border:1px solid #ffffff28; border-radius:99px; color:#e9edf0; font-size:12px; }
+.ru-heading { max-width:760px; margin:0 auto 30px; text-align:center; }
+.ru-heading p { margin-inline:auto; }
+.ru-season { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0 0 16px; padding:15px 18px; border:1px solid var(--ru-line); border-radius:13px; color:var(--heading); font-weight:800; }
+.ru-season span { margin-left:auto; color:var(--muted); font-size:12px; font-weight:500; }
+.ru-table-wrap { overflow-x:auto; border:1px solid var(--ru-line); border-radius:15px; background:var(--surface); }
+.ru-table { width:100%; min-width:720px; border-collapse:collapse; text-align:left; }
+.ru-table th,.ru-table td { padding:16px 18px; border-bottom:1px solid var(--ru-line); font-size:13px; }
+.ru-table thead th { background:#111820; color:white; font-size:11px; letter-spacing:.04em; }
+.ru-table tbody th { color:var(--heading); font-weight:800; }
+.ru-table td { color:var(--muted); font-variant-numeric:tabular-nums; }
+.ru-table tbody tr:last-child th,.ru-table tbody tr:last-child td { border-bottom:0; }
+.ru-tariff-notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 22px; margin:20px 0; }
+.ru-tariff-notes p { display:flex; gap:9px; margin:0; color:var(--muted); font-size:13px; line-height:1.65; }
+.ru-tariff-notes svg { flex:none; color:#9a7545; margin-top:2px; }
+.ru-surcharge { padding:22px 24px; border:1px solid var(--ru-line); border-radius:15px; background:var(--bg-alt); }
+.ru-surcharge h3 { margin:0 0 7px; font-size:18px; }
+.ru-surcharge p,.ru-fineprint { color:var(--muted); font-size:13px; line-height:1.75; }
+.ru-surcharge a { display:inline-block; margin-top:8px; color:var(--heading); font-weight:800; text-decoration:underline; text-underline-offset:4px; }
+.ru-fineprint { margin-top:14px; }
+.ru-transfer { display:grid; grid-template-columns:.85fr 1.15fr; gap:24px; padding:25px; border:1px solid var(--ru-line); border-radius:18px; background:var(--surface); }
+.ru-transfer h3 { margin:8px 0; font-size:25px; letter-spacing:-.03em; }
+.ru-transfer p { color:var(--muted); line-height:1.75; }
+.ru-departures { padding:18px 20px; border-radius:13px; background:var(--bg-alt); }
+.ru-departures h4 { margin:0 0 12px; font-size:13px; }
+.ru-departures p { display:flex; gap:18px; justify-content:space-between; margin:0; padding:9px 0; border-bottom:1px solid var(--ru-line); font-size:12px; }
+.ru-departures p:last-child { border:0; }
+.ru-departures b { flex:none; color:var(--heading); font-variant-numeric:tabular-nums; }
+.ru-timeline { max-width:900px; margin:30px auto; }
+.ru-time-item { display:grid; grid-template-columns:48px 1fr; gap:16px; padding:16px 0; border-bottom:1px solid var(--ru-line); }
+.ru-time-dot { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--ru-line); border-radius:50%; color:#9a7545; font-size:11px; font-weight:900; }
+.ru-time-item b { color:var(--heading); font-size:13px; }
+.ru-time-item p { margin:5px 0 0; color:var(--muted); font-size:13px; line-height:1.75; }
+.ru-day-two { margin-top:26px; }
+.ru-important { display:flex; gap:13px; margin-top:18px; padding:18px 20px; border-left:3px solid #9a7545; border-radius:8px; background:var(--bg-alt); }
+.ru-important svg { flex:none; color:#9a7545; }
+.ru-important b { color:var(--heading); }
+.ru-important p { margin:5px 0 0; color:var(--muted); font-size:13px; line-height:1.75; }
+.ru-faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.ru-faq-grid details { padding:18px 20px; border:1px solid var(--ru-line); border-radius:13px; background:var(--surface); }
+.ru-faq-grid summary { color:var(--heading); font-weight:800; cursor:pointer; }
+.ru-faq-grid details p { margin:12px 0 0; color:var(--muted); font-size:13px; line-height:1.8; }
+.ru-final { padding:clamp(54px,8vw,90px) 0; background:#10151b; color:white; text-align:center; }
+.ru-final h2 { max-width:760px; margin:12px auto; color:white; font-size:clamp(32px,4.5vw,54px); line-height:1.05; letter-spacing:-.04em; }
+.ru-final p { max-width:620px; margin:0 auto 24px; color:#c2c9d0; line-height:1.8; }
+@media(max-width:760px) {
+ .ru-intro-grid,.ru-night-grid,.ru-transfer { grid-template-columns:1fr; }
+ .ru-night-grid figure { order:2; }
+ .ru-tariff-notes,.ru-faq-grid { grid-template-columns:1fr; }
+ .ru-season span { width:100%; margin-left:28px; }
+ .ru-transfer { padding:17px; }
+ .ru-departures p { gap:10px; }
+ .ru-feature-image { height:290px; }
+}
+
+
+/* Premium Kutch tour package presentation */
+.kutch-tour{--kt-ink:#17212b;--kt-muted:#66727d;--kt-line:rgba(23,33,43,.13)}
+.kt-lead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.kt-label{display:inline-block;color:#987348;font-size:10px;font-weight:900;letter-spacing:.19em;text-transform:uppercase}
+.kt-lead h2,.kt-title h2,.kt-includes h2,.kt-book h2{margin:13px 0 16px;font-size:clamp(32px,4.5vw,56px);line-height:1.05;letter-spacing:-.045em;color:var(--heading)}
+.kt-lead h2 em{color:#987348;font-style:normal}
+.kt-lead p,.kt-title p{max-width:65ch;color:var(--muted);line-height:1.85}
+.kt-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.kt-facts span{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--border);border-radius:99px;font-size:12px;color:var(--heading)}
+.kt-facts svg{width:16px;color:#987348}
+.kt-lead>img{width:100%;height:clamp(300px,40vw,490px);object-fit:cover;border-radius:20px;box-shadow:0 24px 65px #10182024}
+.kt-title{max-width:760px;margin:0 auto 30px;text-align:center}
+.kt-title p{margin-inline:auto}
+.kt-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.kt-cards>a{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface);text-decoration:none;transition:transform .25s,box-shadow .25s}
+.kt-cards>a:hover{transform:translateY(-5px);box-shadow:0 18px 40px #1018201c}
+.kt-cards img{display:block;width:100%;height:155px;object-fit:cover}
+.kt-cards>a>div{padding:16px}
+.kt-cards small,.kt-price-card header small{color:#987348;font-size:9px;font-weight:900;letter-spacing:.16em}
+.kt-cards h3{margin:7px 0 12px;font-size:16px;color:var(--heading)}
+.kt-cards span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;font-weight:800}
+.kt-alert{display:flex;gap:16px;padding:20px 22px;margin-bottom:22px;border:1px solid var(--border);border-left:3px solid #987348;border-radius:14px;background:var(--surface)}
+.kt-alert>svg{flex:none;color:#987348}
+.kt-alert b{color:var(--heading)}
+.kt-alert p{margin:7px 0;color:var(--muted);line-height:1.7;font-size:13px}
+.kt-alert small{color:var(--muted);font-size:11px;line-height:1.6}
+.kt-prices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kt-price-card{min-width:0;padding:22px;border:1px solid var(--border);border-radius:17px;background:var(--surface)}
+.kt-price-card>header{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.kt-price-card>header small{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--bg-alt)}
+.kt-price-card h3{margin:0;color:var(--heading);font-size:23px}
+.kt-price-card>header span{color:var(--muted);font-size:11px}
+.kt-price-card h4{margin:17px 0 9px;color:var(--heading);font-size:12px}
+.kt-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+.kt-table{width:100%;min-width:550px;border-collapse:collapse;text-align:right}
+.kt-table th,.kt-table td{padding:10px 11px;border-bottom:1px solid var(--border);font-size:11px;white-space:nowrap}
+.kt-table thead th{background:#18222d;color:#fff;font-size:10px}
+.kt-table th:first-child{text-align:left}
+.kt-table tbody th{color:var(--heading)}
+.kt-table td{color:var(--muted);font-variant-numeric:tabular-nums}
+.kt-table tr:last-child th,.kt-table tr:last-child td{border-bottom:0}
+.kt-route{background:var(--bg-alt)}
+.kt-stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kt-stops article,.kt-includes article{padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.kt-stops b{color:#987348;font-size:10px;letter-spacing:.14em}
+.kt-stops h3,.kt-includes h3{margin:10px 0;color:var(--heading);font-size:21px}
+.kt-stops p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.kt-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.kt-gallery img{width:100%;height:230px;object-fit:cover;border-radius:14px}
+.kt-includes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kt-includes h2{font-size:clamp(25px,3vw,36px)}
+.kt-list{display:grid;gap:12px;padding:0;margin:18px 0 0;list-style:none}
+.kt-list li{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:13px;line-height:1.7}
+.kt-list svg{flex:none;margin-top:2px;color:#987348}
+.kt-book{padding:clamp(54px,8vw,90px) 0;background:#111a23;color:white;text-align:center}
+.kt-book h2{max-width:760px;margin:12px auto;color:#fff}
+.kt-book p{max-width:640px;margin:0 auto 24px;color:#c4cbd1;line-height:1.8}
+.kt-book .btn{display:inline-flex;align-items:center;gap:9px}
+@media(max-width:1050px){.kt-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.kt-prices{grid-template-columns:1fr}}
+@media(max-width:700px){.kt-lead,.kt-includes{grid-template-columns:1fr}.kt-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-stops{grid-template-columns:1fr}.kt-gallery{grid-template-columns:1fr 1fr}.kt-gallery img{height:170px}.kt-cards img{height:130px}.kt-price-card{padding:14px}.kt-facts{gap:7px}}
+@media(max-width:420px){.kt-cards{grid-template-columns:1fr}.kt-cards img{height:190px}}
+
+.kt-price-confirm{margin-top:12px;padding:13px 15px;border-radius:10px;background:var(--bg-alt);border:1px solid var(--border)}.kt-price-confirm b{color:var(--heading);font-size:12px}.kt-price-confirm p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+
+
+/* Gujarat destination discovery page */
+.gujarat-tour .kt-trails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gujarat-tour .kt-trail,.gujarat-tour .kt-zones article,.gujarat-tour .kt-stays article{overflow:hidden;border:1px solid var(--border);border-radius:17px;background:var(--surface)}
+.gujarat-tour .kt-trail img{display:block;width:100%;height:205px;object-fit:cover}
+.gujarat-tour .kt-trail>div{padding:19px}
+.gujarat-tour .kt-trail small,.gujarat-tour .kt-zones small{color:#987348;font-size:9px;font-weight:900;letter-spacing:.16em}
+.gujarat-tour .kt-trail h3,.gujarat-tour .kt-zones h3,.gujarat-tour .kt-stays h3{margin:8px 0;color:var(--heading);font-size:21px}
+.gujarat-tour .kt-trail p,.gujarat-tour .kt-zones p,.gujarat-tour .kt-stays p{color:var(--muted);font-size:13px;line-height:1.7}
+.gujarat-tour .kt-trail span{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--heading);font-size:11px;font-weight:800}
+.gujarat-tour .kt-zones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.gujarat-tour .kt-zones img{width:100%;height:145px;object-fit:cover}
+.gujarat-tour .kt-zones article>div{padding:14px}
+.gujarat-tour .kt-zones h3{font-size:17px}
+.gujarat-tour .kt-citylist{margin-top:32px;padding:22px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
+.gujarat-tour .kt-citylist>div{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gujarat-tour .kt-citylist>div span{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--border);border-radius:99px;color:var(--heading);font-size:12px}
+.gujarat-tour .kt-citylist svg,.gujarat-tour .kt-planner svg,.gujarat-tour .kt-stays svg{color:#987348}
+.gujarat-tour .kt-planner,.gujarat-tour .kt-stays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gujarat-tour .kt-planner article{padding:25px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
+.gujarat-tour .kt-planner h3{margin:12px 0 6px;color:var(--heading);font-size:20px}
+.gujarat-tour .kt-planner p{color:var(--muted);font-size:13px;line-height:1.7}
+.gujarat-tour .kt-stays article{padding:24px}
+.gujarat-tour .kt-stays a{display:inline-flex;align-items:center;gap:7px;color:var(--heading);font-size:12px;font-weight:800;text-decoration:none}
+.gujarat-tour .kt-library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gujarat-tour .kt-library article{position:relative;overflow:hidden;min-height:250px;border-radius:16px;background:#17212b}
+.gujarat-tour .kt-library img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.gujarat-tour .kt-library article>div{position:absolute;inset:auto 0 0;padding:22px;color:white;background:linear-gradient(transparent,#101820d9)}
+.gujarat-tour .kt-library h3{margin:8px 0 3px;font-size:22px}
+.gujarat-tour .kt-library p{margin:0;color:#e3e7e9;font-size:12px}
+.gujarat-tour .kt-news{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.gujarat-tour .kt-news h2{margin:10px 0;color:var(--heading);font-size:clamp(28px,4vw,42px)}
+.gujarat-tour .kt-news p{max-width:650px;color:var(--muted);line-height:1.8}
+@media(max-width:1000px){.gujarat-tour .kt-zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.gujarat-tour .kt-trails{grid-template-columns:repeat(2,minmax(0,1fr))}.gujarat-tour .kt-planner,.gujarat-tour .kt-stays,.gujarat-tour .kt-library{grid-template-columns:1fr}.gujarat-tour .kt-zones{grid-template-columns:repeat(2,minmax(0,1fr))}.gujarat-tour .kt-news{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.gujarat-tour .kt-trails{grid-template-columns:1fr}.gujarat-tour .kt-zones{grid-template-columns:1fr}}
+
+
+/* Shared saffron/orange visual system for recently refreshed destination pages.
+   All surfaces and text inherit the active site theme; orange remains the accent. */
+.kutch-tour,.rann-package{
+  --tour-orange:#f47721;
+  --tour-orange-deep:#d95c0b;
+  --tour-orange-soft:#fff0e4;
+  --tour-accent-line:color-mix(in srgb,var(--tour-orange) 34%,var(--line));
+  --tour-accent-wash:color-mix(in srgb,var(--tour-orange) 9%,var(--surface));
+}
+:root[data-theme='dark'] .kutch-tour,:root[data-theme='dark'] .rann-package{
+  --tour-orange:#ff984f;
+  --tour-orange-deep:#ffad70;
+  --tour-orange-soft:#422718;
+  --tour-accent-line:color-mix(in srgb,var(--tour-orange) 34%,var(--line));
+  --tour-accent-wash:color-mix(in srgb,var(--tour-orange) 12%,var(--surface));
+}
+.kutch-tour .kt-label,.rann-package .ru-eyebrow,.rann-package .ru-heading>span,
+.kutch-tour .kt-cards small,.kutch-tour .kt-price-card header small,
+.kutch-tour .kt-stops b,.gujarat-tour .kt-trail small,.gujarat-tour .kt-zones small{color:var(--tour-orange-deep,var(--orange))}
+.kutch-tour .kt-lead h2 em,.kutch-tour .kt-facts svg,.kutch-tour .kt-list svg,
+.kutch-tour .kt-alert>svg,.rann-package .ru-tariff-notes svg,
+.rann-package .ru-time-dot,.rann-package .ru-important svg{color:var(--tour-orange)}
+.kutch-tour .kt-alert,.kutch-tour .kt-price-confirm,.kutch-tour .kt-cards>a,
+.kutch-tour .kt-price-card,.kutch-tour .kt-stops article,.kutch-tour .kt-includes article,
+.kutch-tour .kt-table-wrap,.rann-package .ru-season,.rann-package .ru-table-wrap,
+.rann-package .ru-surcharge,.rann-package .ru-transfer,.rann-package .ru-faq-grid details{
+  border-color:var(--tour-accent-line,var(--line));
+}
+.kutch-tour .kt-alert,.kutch-tour .kt-price-confirm{background:var(--tour-accent-wash,var(--bg-alt))}
+.kutch-tour .kt-table thead th,.rann-package .ru-table thead th{background:var(--tour-orange);color:#21170f}
+.kutch-tour .kt-table tbody tr:nth-child(even),.rann-package .ru-table tbody tr:nth-child(even){background:var(--tour-accent-wash,var(--bg-alt))}
+.kutch-tour .kt-book,.rann-package .ru-final{
+  background:linear-gradient(125deg,#9f3e08 0%,#d95c0b 55%,#f47721 100%);
+  color:#fff;
+}
+.kutch-tour .kt-book h2,.rann-package .ru-final h2{color:#fff}
+.kutch-tour .kt-book p,.rann-package .ru-final p{color:#fff1e7}
+.kutch-tour .kt-book .kt-label,.rann-package .ru-final .ru-eyebrow{color:#ffe0c7}
+.kutch-tour .kt-book .btn,.rann-package .ru-final .btn{background:#fff;color:#8c3908}
+.kutch-tour .kt-cards>a:hover{border-color:var(--tour-orange)}
+.gujarat-tour .kt-trail,.gujarat-tour .kt-zones article,.gujarat-tour .kt-stays article,
+.gujarat-tour .kt-planner article,.gujarat-tour .kt-citylist{border-color:var(--tour-accent-line,var(--line))}
+.gujarat-tour .kt-trail:hover,.gujarat-tour .kt-stays article:hover{border-color:var(--orange);box-shadow:0 16px 36px #f477211c}
+.gujarat-tour .kt-citylist>div span{border-color:var(--tour-accent-line,var(--line))}
+.gujarat-tour .kt-citylist svg,.gujarat-tour .kt-planner svg,.gujarat-tour .kt-stays svg{color:var(--orange)}
+.gujarat-tour .kt-news .btn,.gujarat-tour .kt-title .btn{background:var(--orange);color:#20150d}
+:root[data-theme='dark'] .kutch-tour .kt-table tbody th,
+:root[data-theme='dark'] .rann-package .ru-table tbody th{color:var(--heading)}
+:root[data-theme='dark'] .kutch-tour .kt-table td,
+:root[data-theme='dark'] .rann-package .ru-table td{color:var(--muted)}
+:root[data-theme='dark'] .gujarat-tour .kt-library article{background:#21170f}
+:root[data-theme='dark'] .gujarat-tour .kt-library article>div{background:linear-gradient(transparent,#160e09ed)}
+@media(prefers-contrast:more){
+ .kutch-tour .kt-label,.rann-package .ru-eyebrow,.gujarat-tour .kt-trail small{font-weight:1000}
+ .kutch-tour .kt-alert,.kutch-tour .kt-price-card,.rann-package .ru-table-wrap,.gujarat-tour .kt-trail{border-width:2px}
+}
+
+
+/* Interactive Rann Utsav stay-length itinerary selector */
+.rann-package .ru-stay-picker{max-width:760px;margin:0 auto 32px;text-align:center}
+.rann-package .ru-stay-picker h2{margin:10px 0;color:var(--heading);font-size:clamp(27px,3.4vw,40px);line-height:1.12}
+.rann-package .ru-stay-picker>p{color:var(--muted);font-size:13px}
+.rann-package .ru-stay-options{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.rann-package .ru-stay-options button{min-height:44px;padding:10px 18px;border:1px solid var(--tour-accent-line,var(--line));border-radius:999px;background:var(--surface);color:var(--heading);font-size:13px;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.rann-package .ru-stay-options button.active{border-color:var(--tour-orange);background:var(--tour-orange);color:#21170f}
+.rann-package .ru-extra-day{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;margin:24px 0;padding:25px;border:1px solid var(--tour-accent-line,var(--line));border-radius:18px;background:var(--surface)}
+.rann-package .ru-extra-day h3{margin:8px 0;font-size:24px;color:var(--heading)}
+.rann-package .ru-extra-day-head>p{color:var(--muted);font-size:13px;line-height:1.75}
+@media(max-width:760px){.rann-package .ru-extra-day{grid-template-columns:1fr;padding:17px}.rann-package .ru-stay-options{display:grid;grid-template-columns:1fr}.rann-package .ru-stay-options button{width:100%}}
+
+
+/* Car rental and one-way taxi: keep vehicle choices visible on service detail pages. */
+.service-fleet-section{background:var(--bg-alt)}
+.service-fleet-section .head{margin-bottom:32px}
+.service-fleet-section .head>p{max-width:680px;margin:10px auto 0;color:var(--muted)}
+.service-fleet-grid{align-items:stretch}
+.service-fleet-visual{min-height:230px;background:linear-gradient(145deg,var(--surface),var(--peach))}
+.service-fleet-visual>.vehicle-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px;background:var(--surface)}
+.service-fleet-visual>.vehicle-art{position:relative;z-index:1;width:min(82%,340px);max-height:165px}
+.service-fleet-grid .fleet-premium-body{min-height:190px}
+.service-fleet-grid .fleet-card-description{min-height:56px}
+.service-fleet-grid .fleet-card-actions{justify-content:flex-start}
+.service-fleet-section .fleet-disclaimer{margin-top:18px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:900px){.service-fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.service-fleet-grid{grid-template-columns:1fr}.service-fleet-visual{min-height:210px}}
+
+
+/* Kutch tariff duration switcher */
+.kutch-tour .kt-duration-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:26px 0 20px}
+.kutch-tour .kt-duration-picker button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:12px 8px;border:1px solid var(--tour-accent-line,var(--line));border-radius:12px;background:var(--surface);color:var(--heading);cursor:pointer;text-align:center;transition:background .2s,border-color .2s}
+.kutch-tour .kt-duration-picker button b{font-size:14px}
+.kutch-tour .kt-duration-picker button span{font-size:11px;color:var(--muted)}
+.kutch-tour .kt-duration-picker button.active{border-color:var(--tour-orange,#f47721);background:var(--tour-orange,#f47721);color:#21170f;box-shadow:0 8px 20px #f4772129}
+.kutch-tour .kt-duration-picker button.active span{color:#382010}
+.kutch-tour .kt-prices>article{animation:ktTariffReveal .25s ease both}
+@keyframes ktTariffReveal{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.kutch-tour .kt-duration-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.kutch-tour .kt-duration-picker button:last-child{grid-column:1/-1}}

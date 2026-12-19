@@ -49,7 +49,7 @@ export const destinations = [
   { title: 'White Desert', src: '/WHITE-RANN.png', credit: '', alt: 'White Desert salt flats of Kutch', text: 'Open salt stretching to the horizon, loved for sunsets and moonlit views.' },
   { title: 'Bhuj', ...photo('Prag Mahal Palace Bhuj.jpg'), alt: 'Prag Mahal palace in Bhuj', text: 'The district headquarters, with palaces, old bazaars and Kutchi craft.' },
   { title: 'Mandvi', ...photo('Mandvi Beach.jpg'), alt: 'Mandvi beach on the coast of Kutch', text: 'A coastal town known for its beach and wooden shipbuilding.' },
-  { title: 'Kala Dungar', ...photo('Rann of Kutch from Kala Dungar.jpg'), alt: 'View of the Rann of Kutch from Kala Dungar', text: 'The Black Hill, with wide views across the Rann.' },
+  { title: 'Kala Dungar', src: '/KALA-DUNGR.png', credit: '', alt: 'View of the Rann of Kutch from Kala Dungar', text: 'The Black Hill, with wide views across the Rann.' },
   { title: 'Aina Mahal', ...photo('Aina Mahal 01.jpg'), alt: 'Aina Mahal in Bhuj', text: 'The palace of mirrors in Bhuj, known for its ornate interiors.' },
   { title: 'Vijay Vilas Palace', ...photo('Vijay Vilas Palace.jpg'), alt: 'Vijay Vilas Palace near Mandvi', text: 'A royal summer palace near Mandvi with domes and carved stonework.' },
 ];

@@ -8,14 +8,14 @@ type Zoom = 'in' | 'out' | 'right' | 'rise' | 'left';
 
 type Slide = {
   id: string; label: string; zoom: Zoom; pos: string;
-  img?: string; fallback?: string; credit?: string;
+  img?: string; fallback?: string;
   title: string; text: string; cta: string; href: string;
 };
 
 /** Local optimized files in /public/hero are tried first; Wikimedia Commons photos are the fallback. */
-const withPhoto = (id: string, file: string, rest: Omit<Slide, 'id' | 'img' | 'fallback' | 'credit'>): Slide => {
+const withPhoto = (id: string, file: string, rest: Omit<Slide, 'id' | 'img' | 'fallback'>): Slide => {
   const p = photo(file, 2000);
-  return { id, img: `/hero/${id}.webp`, fallback: p.src, credit: p.credit, ...rest };
+  return { id, img: `/hero/${id}.webp`, fallback: p.src, ...rest };
 };
 
 export const SLIDES: Slide[] = [
@@ -30,7 +30,7 @@ export const SLIDES: Slide[] = [
     cta: 'Explore Rann Utsav', href: '/rann-utsav',
   }),
   {
-    id: 'chhapaiya', label: 'Chhapaiya Dham Yatra', zoom: 'in', pos: '50% 50%', title: 'Chhapaiya Dham Yatra, arranged with care.',
+    id: 'chhapaiya', label: 'Chhapaiya Dham Yatra', zoom: 'in', pos: '50% 50%', img: '/CHAPPIYA.png', title: 'Chhapaiya Dham Yatra, arranged with care.',
     text: 'Pilgrimage travel to the birthplace of Bhagwan Swaminarayan, planned for families and satsang groups.',
     cta: 'Plan Chhapaiya Dham Yatra', href: '/services/chhapaiya-yatra',
   },
@@ -86,7 +86,6 @@ export default function HeroSlider() {
   const [hidden, setHidden] = useState(false);
   const [offscreen, setOffscreen] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [usingFallback, setUsingFallback] = useState<Record<string, boolean>>({});
   const root = useRef<HTMLElement>(null);
   const touch = useRef<number | null>(null);
   const n = SLIDES.length;
@@ -134,7 +133,6 @@ export default function HeroSlider() {
     const img = e.currentTarget;
     if (img.dataset.fallback === '1') return;
     img.dataset.fallback = '1'; img.src = fallback;
-    setUsingFallback((f) => ({ ...f, [id]: true }));
   };
 
   const s = SLIDES[i];
@@ -206,7 +204,6 @@ export default function HeroSlider() {
           <button type="button" className="kd-hero__arrow" aria-label="Next slide" onClick={() => go(i + 1)}>›</button>
         </div>
       </div>
-      {s.credit && usingFallback[s.id] && <a className="kd-hero__credit" href={s.credit} target="_blank" rel="noopener noreferrer">Photo: Wikimedia Commons</a>}
     </section>
   );
 }

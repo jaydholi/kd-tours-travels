@@ -11,7 +11,7 @@ type Extra = Omit<ServicePageData, 'title' | 'art'>;
 /** Copy stays general on purpose: no prices, capacities, timings or terms that KD has not confirmed. */
 const extra: Record<string, Extra> = {
   'Car Rental': {
-    slug: 'car-rental', bg: 'Prag Mahal Palace Bhuj.jpg', headline: 'Comfortable car rental in Bhuj and Kutch',
+    slug: 'car-rental', bg: '/swift-kd.png', headline: 'Comfortable car rental in Bhuj and Kutch',
     intro: 'Hire a car for local sightseeing, airport or station transfers and outstation travel across Kutch and Gujarat.',
     goodFor: ['Sightseeing around Bhuj', 'Transfers', 'Outstation trips', 'Family travel'],
     share: ['Pickup point and destination', 'Travel date and time', 'Number of passengers', 'One-way or return'],
@@ -20,11 +20,11 @@ const extra: Record<string, Extra> = {
     places: ['bhuj', 'mandvi'],
   },
   'Self Drive Car': {
-    slug: 'self-drive-car', bg: 'Rann of Kutch from Kala Dungar.jpg', headline: 'Self drive car for exploring at your own pace',
+    slug: 'self-drive-car', bg: '/KALA-DUNGR.png', headline: 'Self drive car for exploring at your own pace',
     intro: 'Take the wheel and plan your own stops across Kutch and Gujarat, from viewpoints to villages.',
     goodFor: ['Independent travellers', 'Flexible itineraries', 'Small groups and families', 'Longer stays'],
     share: ['Pickup date and return date', 'Number of travellers', 'Preferred car type', 'Where you plan to go'],
-    gallery: [{ file: 'Toyota Innova Crysta.jpg', alt: 'SUV' }, { file: 'Rann of Kutch from Kala Dungar.jpg', alt: 'View from Kala Dungar' }, { file: 'Mandvi Beach.jpg', alt: 'Mandvi beach' }],
+    gallery: [{ file: 'Toyota Innova Crysta.jpg', alt: 'SUV' }, { file: '/KALA-DUNGR.png', alt: 'View from Kala Dungar' }, { file: 'Mandvi Beach.jpg', alt: 'Mandvi beach' }],
     highlights: { title: 'Drives people plan', items: ['Bhuj to Mandvi along the coast', 'Bhuj towards Dhordo and the White Rann', 'Kala Dungar viewpoint', 'Stops at villages and craft markets'] },
     places: ['kala-dungar', 'mandvi'],
     note: 'Rental terms, required documents and any deposit are confirmed by KD Tours & Travels when you enquire.',
@@ -57,7 +57,7 @@ const extra: Record<string, Extra> = {
     places: ['mandvi', 'bhuj'],
   },
   'One Way Taxi': {
-    slug: 'one-way-taxi', bg: 'Rann of Kutch - White Desert.jpg', headline: 'One way taxi between the places you choose',
+    slug: 'one-way-taxi', bg: '/swift-kd.png', headline: 'One way taxi between the places you choose',
     intro: 'A point-to-point ride for the route and destination you pick, without planning a return journey.',
     goodFor: ['Airport and station drops', 'City to city travel', 'Kutch to elsewhere in Gujarat', 'Single-direction trips'],
     share: ['Pickup point', 'Drop point', 'Date and time', 'Number of passengers'],
@@ -137,16 +137,16 @@ export const packageDetails: ServicePageData[] = [
     note: 'Itineraries and rates are shared with you at enquiry, not fixed on this page.',
   },
   {
-    slug: 'kutch-tour-package', title: 'Kutch Tour Package', art: 'desert', bg: 'Prag Mahal Palace Bhuj.jpg', headline: 'Kutch tours around Bhuj, Mandvi and the Rann',
+    slug: 'kutch-tour-package', title: 'Kutch Tour Package', art: 'desert', bg: '/WHITE-RANN.png', headline: 'Kutch tours around Bhuj, Mandvi and the Rann',
     intro: 'Bhuj palaces, Mandvi, Kala Dungar and the salt desert in a route that suits your time and group.',
     goodFor: ['First-time visitors', 'Photography trips', 'Families and friends', 'Short and longer stays'],
     share: ['Preferred dates', 'Number of days', 'Group size', 'Places on your list'],
     note: 'Itineraries and rates are shared with you at enquiry, not fixed on this page.',
   },
   {
-    slug: 'kutch-rann-utsav-package', title: 'Kutch Rann Utsav Package', art: 'tent', bg: '/RANN.jfif', headline: 'Rann Utsav season with the journey arranged',
-    intro: 'Visit the White Rann during the festival season, with travel there and back arranged for you.',
-    goodFor: ['Families and friends', 'Groups', 'Sunset and salt-desert trips', 'Visitors from outside Kutch'],
+    slug: 'kutch-rann-utsav-package', title: 'Kutch Rann Utsav Package', art: 'tent', bg: '/RANN.jfif', headline: 'Experience the White Desert of Kutch during Rann Utsav 2026–27',
+    intro: 'Discover the White Rann with cultural performances, Kutchi cuisine, tent accommodation, sunset experiences and a memorable stay at Dhordo.',
+    goodFor: ['Families and friends', 'Couples and groups', 'White Desert and full-moon experiences', 'Visitors from outside Kutch'],
     share: ['Dates you prefer', 'Number of guests', 'Where you travel from', 'Vehicle needed or not'],
     note: 'Festival dates and availability change each season and are confirmed at enquiry.',
   },
@@ -157,8 +157,8 @@ export const packageSlugFor = (title: string) => pkgSlug[title];
 
 export const packagePages = [
   { title: 'Gujarat Tour Package', file: 'Somnath temple Gujarat India.jpg', alt: 'Somnath Temple in Gujarat', text: 'Temples, coast and cities across Gujarat, planned around the dates and the people travelling.' },
-  { title: 'Kutch Tour Package', file: 'Prag Mahal Palace Bhuj.jpg', alt: 'Prag Mahal palace in Bhuj', text: 'Bhuj palaces, Mandvi, Kala Dungar and the salt desert, in a route that suits your time.' },
-  { title: 'Kutch Rann Utsav Package', file: '/RANN.jfif', alt: 'Aerial view of the Great Rann of Kutch', text: 'The White Rann festival season with the journey there and back arranged for you.' },
+  { title: 'Kutch Tour Package', file: '/WHITE-RANN.png', alt: 'White Rann salt desert in Kutch', text: 'Bhuj palaces, Mandvi, Kala Dungar and the salt desert, in a route that suits your time.' },
+  { title: 'Kutch Rann Utsav Package', file: '/RANN.jfif', alt: 'Rann Utsav and the White Rann of Kutch', text: 'The White Rann festival season with the journey there and back arranged for you.' },
 ];
 
 /** Plain-language notes on each place. Kept general: no opening hours, fees or distances. */

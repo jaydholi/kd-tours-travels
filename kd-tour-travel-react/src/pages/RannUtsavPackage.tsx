@@ -1,0 +1,113 @@
+import { useState } from 'react';
+import { CalendarDays, Check, Clock3, Moon, Utensils, Waves } from 'lucide-react';
+import { enquire, newTab } from '../data/site';
+
+const images = [
+  { src: 'https://www.dharmitourism.com/images/night-view.jpg', alt: 'Illuminated Rann Utsav Tent City at night' },
+  { src: 'https://www.dharmitourism.com/images/raan-img.jpg', alt: 'White salt desert of the Great Rann of Kutch' },
+];
+
+const tariffs = [
+  { name: 'Super Premium Tent', one: '₹9,900', two: '₹19,000', three: '₹27,500', extra: '₹5,250' },
+  { name: 'Premium Tent', one: '₹8,900', two: '₹17,000', three: '₹25,000', extra: '—' },
+  { name: 'Deluxe AC Swiss Cottage', one: '₹7,900', two: '₹15,500', three: '₹22,000', extra: '—' },
+  { name: 'Non-AC Swiss Cottage', one: '₹5,900', two: '₹11,500', three: '₹16,000', extra: '₹4,250' },
+  { name: 'Darbari Suite (4 Pax)', one: '₹70,000', two: '₹1,40,000', three: '₹2,10,000', extra: '₹7,750' },
+  { name: 'Rajwadi Suite (2 Pax)', one: '₹35,000', two: '₹70,000', three: '₹1,05,000', extra: '—' },
+];
+
+const faq = [
+  ['What stay durations are available?', 'The supplied package details cover 1-night, 2-night and 3-night stays at the Tent City.'],
+  ['Are meals and cultural activities included?', 'The itinerary lists lunch, high tea, dinner, breakfast, cultural activities and access to several activity areas. Confirm the final inclusions for your selected dates when booking.'],
+  ['Is transport from Bhuj included?', 'Fixed-time transfers from Bhuj Railway Station and Bhuj Airport are listed for Day 1. Departures are subject to change; individual transfers can be requested at an additional charge.'],
+  ['Is sightseeing included?', 'The 2-night itinerary includes complimentary sightseeing at Smritivan Earthquake Museum in Bhuj after checkout, subject to the stated schedule. The museum is closed on Mondays.'],
+  ['Are these rates inclusive of taxes?', 'No. The supplied rates are exclusive of taxes. Children below 6 years are complimentary, and single occupancy is 75% of the double-occupancy cost. Confirm the final payable amount before booking.'],
+];
+
+function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+  return <header className="ru-heading"><span>{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</header>;
+}
+
+export default function RannUtsavPackage() {
+  const [stay, setStay] = useState<'1' | '2' | '3'>('1');
+  const extraDays = stay === '2' ? 1 : stay === '3' ? 2 : 0;
+  return <div className="rann-package">
+    <section className="ru-intro section">
+      <div className="container ru-intro-grid">
+        <div className="ru-intro-copy">
+          <span className="ru-eyebrow">THE WHITE DESERT · DHORDO · GUJARAT</span>
+          <h2>Rann Utsav — experience the <em>White Desert</em> of Kutch.</h2>
+          <p>Step into the breathtaking White Rann, where endless stretches of sparkling salt desert create a landscape unlike anywhere else. During Rann Utsav, the region comes alive with folk music and dance, Kutchi cuisine, local handicrafts, luxury tent accommodation and memorable desert experiences.</p>
+          <p>From spectacular sunsets to the full moon illuminating the salt flats, Rann Utsav brings together the culture, hospitality and natural beauty of Kutch.</p>
+          <a className="btn btn-green" href={enquire('Rann Utsav 2026–27 package')} {...newTab}>Plan my Rann Utsav stay</a>
+        </div>
+        <figure className="ru-feature-image"><img src={images[1].src} alt={images[1].alt} loading="lazy"/><figcaption>The White Rann of Kutch</figcaption></figure>
+      </div>
+    </section>
+
+    <section className="ru-night section">
+      <div className="container ru-night-grid">
+        <figure><img src={images[0].src} alt={images[0].alt} loading="lazy"/></figure>
+        <div><span className="ru-eyebrow">STAY UNDER THE DESERT SKY</span><h2>Stay close to the magic.</h2><p>Wake up to serene desert mornings and unwind in thoughtfully designed tent accommodation. Refined furnishings, warm hospitality and the atmosphere of the White Desert make the stay part of the experience.</p><div className="ru-pills"><span><Moon size={15}/> Moonlit desert</span><span><Utensils size={15}/> Kutchi cuisine</span><span><Waves size={15}/> Cultural experiences</span></div></div>
+      </div>
+    </section>
+
+    <section className="section ru-tariffs" id="rann-utsav-tariffs">
+      <div className="container">
+        <SectionTitle eyebrow="2026–27 SEASON" title="Choose your Rann Utsav stay" text="Published package tariff supplied for 23 October 2026 to 4 March 2027. Rates are in INR per person, excluding taxes."/>
+        <div className="ru-season"><CalendarDays size={18}/> 23 October 2026 – 4 March 2027 <span>Peak-date surcharges may apply</span></div>
+        <div className="ru-table-wrap"><table className="ru-table"><thead><tr><th>Accommodation</th><th>1 night</th><th>2 nights</th><th>3 nights</th><th>Extra mattress / night</th></tr></thead><tbody>{tariffs.map((t)=><tr key={t.name}><th>{t.name}</th><td>{t.one}</td><td>{t.two}</td><td>{t.three}</td><td>{t.extra}</td></tr>)}</tbody></table></div>
+        <div className="ru-tariff-notes"><p><Check size={16}/> Rates are exclusive of applicable taxes.</p><p><Check size={16}/> Children below 6 years are complimentary.</p><p><Check size={16}/> Single occupancy is charged at 75% of the double-occupancy cost.</p><p><Check size={16}/> Suite rates are shown for the stated occupancy: Darbari Suite (4 guests) and Rajwadi Suite (2 guests).</p></div>
+        <div className="ru-surcharge"><h3>Additional seasonal tariff</h3><p>Extra per-person charges listed on the supplied tariff sheet, in addition to the base accommodation tariff:</p><div className="ru-table-wrap"><table className="ru-table"><thead><tr><th>Season / date category</th><th>1 night</th><th>2 nights</th><th>3 nights</th><th>Extra mattress / night</th></tr></thead><tbody><tr><th>Oct, Nov, Feb &amp; Mar full moon / Diwali; Dec &amp; Jan excluding full moon and Christmas</th><td>₹2,000</td><td>₹3,500</td><td>₹4,500</td><td>₹5,750 (tents / Deluxe AC); ₹4,750 (Non-AC)</td></tr><tr><th>Dec &amp; Jan peak dates / full moon</th><td>₹4,000</td><td>₹5,500</td><td>₹7,500</td><td>Confirm by date</td></tr></tbody></table></div><p className="ru-fineprint">The supplied second surcharge line refers to 19 Dec 2025–1 Jan 2026, which is outside the 2026–27 season shown above. Please confirm the updated 2026–27 date bands and mattress surcharge before payment.</p><a href={enquire('Rann Utsav 2026–27 tariff and surcharge confirmation')} {...newTab}>Ask for date-wise final tariff ↗</a></div>
+        <p className="ru-fineprint">All prices and availability should be reconfirmed with the booking provider for the selected dates and occupancy before confirmation.</p>
+      </div>
+    </section>
+
+    <section className="section ru-itinerary">
+      <div className="container">
+        <div className="ru-stay-picker">
+          <span className="ru-eyebrow">BUILD YOUR TENT CITY STAY</span>
+          <h2>Choose your stay duration</h2>
+          <p>Switch between the available package lengths to view the suggested day-by-day plan.</p>
+          <div className="ru-stay-options" role="group" aria-label="Choose Rann Utsav stay duration">
+            {([{value:'1',label:'1 Night / 2 Days'},{value:'2',label:'2 Nights / 3 Days'},{value:'3',label:'3 Nights / 4 Days'}] as const).map(option=><button type="button" key={option.value} className={stay===option.value?'active':''} aria-pressed={stay===option.value} onClick={()=>setStay(option.value)}>{option.label}</button>)}
+          </div>
+        </div>
+        <div className="ru-transfer"><div><span className="ru-eyebrow">DAY 1 · ARRIVAL</span><h3>Bhuj to the Tent City, Dhordo</h3><p>Check-in begins from 12:30 PM. The Tent City is approximately 85 km from Bhuj, around 1 hour 45 minutes by road.</p></div><div className="ru-departures"><h4>Fixed transfer departures from Bhuj Airport / Railway Station</h4>{[['08:15 AM','Bhuj Airport and Railway Station'],['10:00 AM','Bhuj Airport and Railway Station'],['01:30 PM','Bhuj Airport and Railway Station'],['03:30 PM','Bhuj Airport and Railway Station']].map(([time,place])=><p key={time}><b>{time}</b><span>{place}</span></p>)}</div></div>
+        <div className="ru-timeline">
+          {[
+            ['12:30 PM onwards','Warm welcome and check-in'],
+            ['12:30 PM – 02:30 PM','Lunch at the respective dining area'],
+            ['02:30 PM – 04:30 PM','Leisure time and activities: Skyzilla, Club House, craft market, selfie points, rejuvenation centre, art gallery and live Kutch craft demonstrations'],
+            ['04:00 PM – 05:00 PM','High tea'],
+            ['05:00 PM – 07:00 PM','Visit Sunset Point and the White Rann. Transfers are arranged by bus, camel cart or a combination of both.'],
+            ['07:00 PM – 07:30 PM','Return to the Tent City'],
+            ['07:30 PM – 10:00 PM','Dinner at the respective dining area'],
+            ['09:00 PM – 10:30 PM','Kutchi cultural performances and entertainment'],
+          ].map(([time,desc],i)=><article className="ru-time-item" key={time}><span className="ru-time-dot">{String(i+1).padStart(2,'0')}</span><div><b>{time}</b><p>{desc}</p></div></article>)}
+        </div>
+        {Array.from({length:extraDays},(_,index)=>(
+          <div className="ru-extra-day" key={index}>
+            <div className="ru-extra-day-head"><span className="ru-eyebrow">DAY {index+2} · FULL DAY AT TENT CITY</span><h3>A relaxed day of desert culture and experiences</h3><p>Keep the day flexible for the Tent City's scheduled activities, dining and an evening visit to the White Rann. Confirm activity access and transfer timings for your selected date.</p></div>
+            <div className="ru-departures">
+              <h4>Suggested day plan</h4>
+              <p><b>07:30 – 09:30</b><span>Breakfast</span></p>
+              <p><b>Morning</b><span>Leisure time and available Tent City activities, craft market and cultural experiences</span></p>
+              <p><b>12:30 – 02:30</b><span>Lunch</span></p>
+              <p><b>Afternoon</b><span>Free time to enjoy the facilities or optional experiences available on the day</span></p>
+              <p><b>04:00 – 05:00</b><span>High tea</span></p>
+              <p><b>Evening</b><span>Sunset Point / White Rann visit, subject to the operating schedule</span></p>
+              <p><b>Night</b><span>Dinner and Kutchi cultural performances</span></p>
+            </div>
+          </div>
+        ))}
+        <div className="ru-transfer ru-day-two"><div><span className="ru-eyebrow">DAY 2 · DEPARTURE</span><h3>A peaceful morning and return</h3><p>Enjoy a final morning at the Tent City before checkout and the return journey.</p></div><div className="ru-departures"><h4>Morning schedule</h4><p><b>06:00 – 06:30</b><span>Morning tea</span></p><p><b>06:30 – 07:30</b><span>Yoga session</span></p><p><b>07:30 – 09:30</b><span>Breakfast</span></p><p><b>09:30 onwards</b><span>Checkout</span></p>{stay !== '1' && <p><b>11:30 AM – 02:00 PM</b><span>Complimentary Smritivan Earthquake Museum sightseeing in Bhuj (approx. 2 hours); listed for the 2-night itinerary and closed Mondays. Confirm applicability for 3-night stays.</span></p>}</div></div>
+        <div className="ru-important"><Clock3 size={19}/><div><b>Transfer and check-in notes</b><p>Fixed transfer timings are subject to change. Complimentary transfers are not available after the listed departures; individual transfers can be requested at an additional charge. Early tent allotment is subject to availability.</p></div></div>
+      </div>
+    </section>
+
+    <section className="section ru-faq">
+      <div className="container"><SectionTitle eyebrow="GOOD TO KNOW" title="Rann Utsav package FAQs"/><div className="ru-faq-grid">{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div>
+    </section>
+  </div>;
+}
