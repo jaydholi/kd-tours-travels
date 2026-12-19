@@ -1936,3 +1936,76 @@ a.reason { display: block; }
 
 /* Hide every photo-source label consistently, including legacy variants. */
 .credit, .stage-credit, .kd-hero__credit { display: none !important; }
+
+
+/* Rann Utsav package editorial layout */
+.rann-package { --ru-ink:#10151b; --ru-muted:#66717c; --ru-line:rgba(16,21,27,.12); }
+.ru-intro-grid,.ru-night-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,72px); align-items:center; }
+.ru-eyebrow,.ru-heading>span { display:inline-block; color:#9a7545; font-size:10px; font-weight:900; letter-spacing:.19em; text-transform:uppercase; }
+.ru-intro-copy h2,.ru-night h2,.ru-heading h2 { margin:12px 0 16px; color:var(--heading); font-size:clamp(32px,4.4vw,56px); line-height:1.04; letter-spacing:-.045em; }
+.ru-intro-copy h2 em { color:#9a7545; font-style:normal; }
+.ru-intro-copy p,.ru-night p,.ru-heading p { max-width:65ch; color:var(--muted); line-height:1.9; margin:0 0 14px; }
+.ru-intro-copy .btn { margin-top:12px; }
+.ru-feature-image,.ru-night-grid figure { position:relative; margin:0; overflow:hidden; border-radius:20px; background:#10151b; box-shadow:0 24px 65px #10151b20; }
+.ru-feature-image { height:clamp(300px,40vw,520px); }
+.ru-feature-image img,.ru-night-grid figure img { width:100%; height:100%; display:block; object-fit:cover; }
+.ru-feature-image figcaption { position:absolute; left:18px; bottom:18px; padding:9px 13px; border-radius:99px; background:#090d12b8; color:white; font-size:11px; backdrop-filter:blur(10px); }
+.ru-night { background:#10151b; color:white; }
+.ru-night-grid figure { height:clamp(260px,34vw,420px); }
+.ru-night h2 { color:#fff; }
+.ru-night p { color:#c2c9d0; }
+.ru-pills { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
+.ru-pills span { display:inline-flex; align-items:center; gap:7px; padding:10px 13px; border:1px solid #ffffff28; border-radius:99px; color:#e9edf0; font-size:12px; }
+.ru-heading { max-width:760px; margin:0 auto 30px; text-align:center; }
+.ru-heading p { margin-inline:auto; }
+.ru-season { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0 0 16px; padding:15px 18px; border:1px solid var(--ru-line); border-radius:13px; color:var(--heading); font-weight:800; }
+.ru-season span { margin-left:auto; color:var(--muted); font-size:12px; font-weight:500; }
+.ru-table-wrap { overflow-x:auto; border:1px solid var(--ru-line); border-radius:15px; background:var(--surface); }
+.ru-table { width:100%; min-width:720px; border-collapse:collapse; text-align:left; }
+.ru-table th,.ru-table td { padding:16px 18px; border-bottom:1px solid var(--ru-line); font-size:13px; }
+.ru-table thead th { background:#111820; color:white; font-size:11px; letter-spacing:.04em; }
+.ru-table tbody th { color:var(--heading); font-weight:800; }
+.ru-table td { color:var(--muted); font-variant-numeric:tabular-nums; }
+.ru-table tbody tr:last-child th,.ru-table tbody tr:last-child td { border-bottom:0; }
+.ru-tariff-notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 22px; margin:20px 0; }
+.ru-tariff-notes p { display:flex; gap:9px; margin:0; color:var(--muted); font-size:13px; line-height:1.65; }
+.ru-tariff-notes svg { flex:none; color:#9a7545; margin-top:2px; }
+.ru-surcharge { padding:22px 24px; border:1px solid var(--ru-line); border-radius:15px; background:var(--bg-alt); }
+.ru-surcharge h3 { margin:0 0 7px; font-size:18px; }
+.ru-surcharge p,.ru-fineprint { color:var(--muted); font-size:13px; line-height:1.75; }
+.ru-surcharge a { display:inline-block; margin-top:8px; color:var(--heading); font-weight:800; text-decoration:underline; text-underline-offset:4px; }
+.ru-fineprint { margin-top:14px; }
+.ru-transfer { display:grid; grid-template-columns:.85fr 1.15fr; gap:24px; padding:25px; border:1px solid var(--ru-line); border-radius:18px; background:var(--surface); }
+.ru-transfer h3 { margin:8px 0; font-size:25px; letter-spacing:-.03em; }
+.ru-transfer p { color:var(--muted); line-height:1.75; }
+.ru-departures { padding:18px 20px; border-radius:13px; background:var(--bg-alt); }
+.ru-departures h4 { margin:0 0 12px; font-size:13px; }
+.ru-departures p { display:flex; gap:18px; justify-content:space-between; margin:0; padding:9px 0; border-bottom:1px solid var(--ru-line); font-size:12px; }
+.ru-departures p:last-child { border:0; }
+.ru-departures b { flex:none; color:var(--heading); font-variant-numeric:tabular-nums; }
+.ru-timeline { max-width:900px; margin:30px auto; }
+.ru-time-item { display:grid; grid-template-columns:48px 1fr; gap:16px; padding:16px 0; border-bottom:1px solid var(--ru-line); }
+.ru-time-dot { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--ru-line); border-radius:50%; color:#9a7545; font-size:11px; font-weight:900; }
+.ru-time-item b { color:var(--heading); font-size:13px; }
+.ru-time-item p { margin:5px 0 0; color:var(--muted); font-size:13px; line-height:1.75; }
+.ru-day-two { margin-top:26px; }
+.ru-important { display:flex; gap:13px; margin-top:18px; padding:18px 20px; border-left:3px solid #9a7545; border-radius:8px; background:var(--bg-alt); }
+.ru-important svg { flex:none; color:#9a7545; }
+.ru-important b { color:var(--heading); }
+.ru-important p { margin:5px 0 0; color:var(--muted); font-size:13px; line-height:1.75; }
+.ru-faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.ru-faq-grid details { padding:18px 20px; border:1px solid var(--ru-line); border-radius:13px; background:var(--surface); }
+.ru-faq-grid summary { color:var(--heading); font-weight:800; cursor:pointer; }
+.ru-faq-grid details p { margin:12px 0 0; color:var(--muted); font-size:13px; line-height:1.8; }
+.ru-final { padding:clamp(54px,8vw,90px) 0; background:#10151b; color:white; text-align:center; }
+.ru-final h2 { max-width:760px; margin:12px auto; color:white; font-size:clamp(32px,4.5vw,54px); line-height:1.05; letter-spacing:-.04em; }
+.ru-final p { max-width:620px; margin:0 auto 24px; color:#c2c9d0; line-height:1.8; }
+@media(max-width:760px) {
+ .ru-intro-grid,.ru-night-grid,.ru-transfer { grid-template-columns:1fr; }
+ .ru-night-grid figure { order:2; }
+ .ru-tariff-notes,.ru-faq-grid { grid-template-columns:1fr; }
+ .ru-season span { width:100%; margin-left:28px; }
+ .ru-transfer { padding:17px; }
+ .ru-departures p { gap:10px; }
+ .ru-feature-image { height:290px; }
+}
