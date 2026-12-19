@@ -5,14 +5,14 @@ import Photo from './Photo';
 /** Horizontal, swipeable row of places to combine with a trip. */
 export default function PlacesStrip() {
   return (
-    <section className="section" aria-labelledby="places-title">
+    <section className="section places-strip-section" aria-labelledby="places-title">
       <div className="container">
-        <header className="head">
+        <header className="head places-strip-heading">
           <h2 id="places-title">Places to combine with your trip</h2>
           <p>Add a stop on the way. Tell us which places you would like to see.</p>
         </header>
       </div>
-      <ul className="strip" tabIndex={0} aria-label="Kutch places, scroll sideways">
+      <ul className="strip places-strip-track" tabIndex={0} aria-label="Kutch places, scroll sideways">
         {destinations.map((d) => (
           <li key={d.title}>
             <Link to="/destinations">
