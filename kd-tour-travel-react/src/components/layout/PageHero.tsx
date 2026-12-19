@@ -12,7 +12,6 @@ export default function PageHero({ title, lead, bg, trail }: { title: string; le
   return (
     <section className="page-hero" aria-labelledby="page-title">
       {p && <Parallax><Photo src={p.src} alt="" eager /></Parallax>}
-      {video && <video className="page-hero-video" autoPlay muted loop playsInline preload="metadata" poster={p?.src}><source src={video} type="video/mp4" /></video>}
       <div className="container">
         <motion.nav aria-label="Breadcrumb" className="crumbs" {...rise(0)}>
           <Link to="/">Home</Link>
@@ -21,7 +20,6 @@ export default function PageHero({ title, lead, bg, trail }: { title: string; le
         <motion.h1 id="page-title" {...rise(0.12)}>{title}</motion.h1>
         <motion.p {...rise(0.26)}>{lead}</motion.p>
       </div>
-      {/* {p && <a className="credit" href={p.credit} {...newTab}>Photo: Wikimedia Commons</a>} */}
     </section>
   );
 }
