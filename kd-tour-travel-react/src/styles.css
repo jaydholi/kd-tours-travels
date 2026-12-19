@@ -2074,3 +2074,40 @@ a.reason { display: block; }
 @media(max-width:420px){.kt-cards{grid-template-columns:1fr}.kt-cards img{height:190px}}
 
 .kt-price-confirm{margin-top:12px;padding:13px 15px;border-radius:10px;background:var(--bg-alt);border:1px solid var(--border)}.kt-price-confirm b{color:var(--heading);font-size:12px}.kt-price-confirm p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+
+
+/* Gujarat destination discovery page */
+.gujarat-tour .kt-trails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gujarat-tour .kt-trail,.gujarat-tour .kt-zones article,.gujarat-tour .kt-stays article{overflow:hidden;border:1px solid var(--border);border-radius:17px;background:var(--surface)}
+.gujarat-tour .kt-trail img{display:block;width:100%;height:205px;object-fit:cover}
+.gujarat-tour .kt-trail>div{padding:19px}
+.gujarat-tour .kt-trail small,.gujarat-tour .kt-zones small{color:#987348;font-size:9px;font-weight:900;letter-spacing:.16em}
+.gujarat-tour .kt-trail h3,.gujarat-tour .kt-zones h3,.gujarat-tour .kt-stays h3{margin:8px 0;color:var(--heading);font-size:21px}
+.gujarat-tour .kt-trail p,.gujarat-tour .kt-zones p,.gujarat-tour .kt-stays p{color:var(--muted);font-size:13px;line-height:1.7}
+.gujarat-tour .kt-trail span{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--heading);font-size:11px;font-weight:800}
+.gujarat-tour .kt-zones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.gujarat-tour .kt-zones img{width:100%;height:145px;object-fit:cover}
+.gujarat-tour .kt-zones article>div{padding:14px}
+.gujarat-tour .kt-zones h3{font-size:17px}
+.gujarat-tour .kt-citylist{margin-top:32px;padding:22px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
+.gujarat-tour .kt-citylist>div{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gujarat-tour .kt-citylist>div span{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--border);border-radius:99px;color:var(--heading);font-size:12px}
+.gujarat-tour .kt-citylist svg,.gujarat-tour .kt-planner svg,.gujarat-tour .kt-stays svg{color:#987348}
+.gujarat-tour .kt-planner,.gujarat-tour .kt-stays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gujarat-tour .kt-planner article{padding:25px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
+.gujarat-tour .kt-planner h3{margin:12px 0 6px;color:var(--heading);font-size:20px}
+.gujarat-tour .kt-planner p{color:var(--muted);font-size:13px;line-height:1.7}
+.gujarat-tour .kt-stays article{padding:24px}
+.gujarat-tour .kt-stays a{display:inline-flex;align-items:center;gap:7px;color:var(--heading);font-size:12px;font-weight:800;text-decoration:none}
+.gujarat-tour .kt-library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gujarat-tour .kt-library article{position:relative;overflow:hidden;min-height:250px;border-radius:16px;background:#17212b}
+.gujarat-tour .kt-library img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.gujarat-tour .kt-library article>div{position:absolute;inset:auto 0 0;padding:22px;color:white;background:linear-gradient(transparent,#101820d9)}
+.gujarat-tour .kt-library h3{margin:8px 0 3px;font-size:22px}
+.gujarat-tour .kt-library p{margin:0;color:#e3e7e9;font-size:12px}
+.gujarat-tour .kt-news{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.gujarat-tour .kt-news h2{margin:10px 0;color:var(--heading);font-size:clamp(28px,4vw,42px)}
+.gujarat-tour .kt-news p{max-width:650px;color:var(--muted);line-height:1.8}
+@media(max-width:1000px){.gujarat-tour .kt-zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.gujarat-tour .kt-trails{grid-template-columns:repeat(2,minmax(0,1fr))}.gujarat-tour .kt-planner,.gujarat-tour .kt-stays,.gujarat-tour .kt-library{grid-template-columns:1fr}.gujarat-tour .kt-zones{grid-template-columns:repeat(2,minmax(0,1fr))}.gujarat-tour .kt-news{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.gujarat-tour .kt-trails{grid-template-columns:1fr}.gujarat-tour .kt-zones{grid-template-columns:1fr}}
