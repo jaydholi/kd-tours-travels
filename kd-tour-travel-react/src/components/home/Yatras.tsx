@@ -29,7 +29,6 @@ export default function Yatras() {
                   {ph ? (
                     <>
                       <Photo src={ph.src} alt={y.alt} />
-                      {ph.credit && <a className="credit" href={ph.credit} {...newTab}>Photo: Wikimedia Commons</a>}
                     </>
                   ) : (
                     <div className="place-fallback" role="img" aria-label={y.title}><MapPin size={40} aria-hidden="true" /><span>Chhapaiya Dham</span></div>
