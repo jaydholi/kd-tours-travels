@@ -24,7 +24,6 @@ export default function Packages() {
             <article className="package" key={p.title}>
               <div className="package-photo">
                 <Photo src={p.src} alt={p.alt} />
-                <a className="credit" href={p.credit} {...newTab}>Photo: Wikimedia Commons</a>
               </div>
               <h3>{p.title}</h3>
               <Link className="btn" to={packagePath(packageSlugFor(p.title))} aria-label={`Explore the ${p.title}`}>Explore All</Link>
