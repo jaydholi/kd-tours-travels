@@ -144,9 +144,9 @@ export const packageDetails: ServicePageData[] = [
     note: 'Itineraries and rates are shared with you at enquiry, not fixed on this page.',
   },
   {
-    slug: 'kutch-rann-utsav-package', title: 'Kutch Rann Utsav Package', art: 'tent', bg: '/RANN.jfif', headline: 'Rann Utsav season with the journey arranged',
-    intro: 'Visit the White Rann during the festival season, with travel there and back arranged for you.',
-    goodFor: ['Families and friends', 'Groups', 'Sunset and salt-desert trips', 'Visitors from outside Kutch'],
+    slug: 'kutch-rann-utsav-package', title: 'Kutch Rann Utsav Package', art: 'tent', bg: 'https://www.dharmitourism.com/images/night-view.jpg', headline: 'Experience the White Desert of Kutch during Rann Utsav 2026–27',
+    intro: 'Discover the White Rann with cultural performances, Kutchi cuisine, tent accommodation, sunset experiences and a memorable stay at Dhordo.',
+    goodFor: ['Families and friends', 'Couples and groups', 'White Desert and full-moon experiences', 'Visitors from outside Kutch'],
     share: ['Dates you prefer', 'Number of guests', 'Where you travel from', 'Vehicle needed or not'],
     note: 'Festival dates and availability change each season and are confirmed at enquiry.',
   },
