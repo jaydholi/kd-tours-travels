@@ -64,7 +64,7 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
           </div>
         </section>
       )}
-      {pkg && page.slug === 'kutch-rann-utsav-package' ? <RannUtsavPackage /> : pkg && page.slug === 'kutch-tour-package' ? <KutchTourPackage /> : <>
+      {pkg && page.slug === 'kutch-rann-utsav-package' ? <RannUtsavPackage /> : pkg && page.slug === 'kutch-tour-package' ? <KutchTourPackage /> : pkg && page.slug === 'gujarat-tour-package' ? <GujaratTourPackage /> : <>
       <section className="section">
         <div className="container detail">
           <div className="detail-copy service-detail-copy">
