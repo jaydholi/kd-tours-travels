@@ -2182,3 +2182,19 @@ a.reason { display: block; }
 .rann-package .ru-extra-day h3{margin:8px 0;font-size:24px;color:var(--heading)}
 .rann-package .ru-extra-day-head>p{color:var(--muted);font-size:13px;line-height:1.75}
 @media(max-width:760px){.rann-package .ru-extra-day{grid-template-columns:1fr;padding:17px}.rann-package .ru-stay-options{display:grid;grid-template-columns:1fr}.rann-package .ru-stay-options button{width:100%}}
+
+
+/* Car rental and one-way taxi: keep vehicle choices visible on service detail pages. */
+.service-fleet-section{background:var(--bg-alt)}
+.service-fleet-section .head{margin-bottom:32px}
+.service-fleet-section .head>p{max-width:680px;margin:10px auto 0;color:var(--muted)}
+.service-fleet-grid{align-items:stretch}
+.service-fleet-visual{min-height:230px;background:linear-gradient(145deg,var(--surface),var(--peach))}
+.service-fleet-visual>.vehicle-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px;background:var(--surface)}
+.service-fleet-visual>.vehicle-art{position:relative;z-index:1;width:min(82%,340px);max-height:165px}
+.service-fleet-grid .fleet-premium-body{min-height:190px}
+.service-fleet-grid .fleet-card-description{min-height:56px}
+.service-fleet-grid .fleet-card-actions{justify-content:flex-start}
+.service-fleet-section .fleet-disclaimer{margin-top:18px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:900px){.service-fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.service-fleet-grid{grid-template-columns:1fr}.service-fleet-visual{min-height:210px}}
