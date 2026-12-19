@@ -12,6 +12,7 @@ import Faq from '../components/common/Faq';
 import PlacesStrip from '../components/common/PlacesStrip';
 import RannUtsavPackage from './RannUtsavPackage';
 import KutchTourPackage from './KutchTourPackage';
+import GujaratTourPackage from './GujaratTourPackage';
 
 export default function ServicePage() {
   const page = bySlug(useParams().slug);
