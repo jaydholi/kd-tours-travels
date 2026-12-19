@@ -2072,3 +2072,5 @@ a.reason { display: block; }
 @media(max-width:1050px){.kt-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.kt-prices{grid-template-columns:1fr}}
 @media(max-width:700px){.kt-lead,.kt-includes{grid-template-columns:1fr}.kt-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-stops{grid-template-columns:1fr}.kt-gallery{grid-template-columns:1fr 1fr}.kt-gallery img{height:170px}.kt-cards img{height:130px}.kt-price-card{padding:14px}.kt-facts{gap:7px}}
 @media(max-width:420px){.kt-cards{grid-template-columns:1fr}.kt-cards img{height:190px}}
+
+.kt-price-confirm{margin-top:12px;padding:13px 15px;border-radius:10px;background:var(--bg-alt);border:1px solid var(--border)}.kt-price-confirm b{color:var(--heading);font-size:12px}.kt-price-confirm p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
