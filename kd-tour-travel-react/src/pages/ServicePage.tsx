@@ -23,6 +23,18 @@ export function PackageDetail() {
   return page ? <DetailView page={page} pkg /> : <Navigate to="/tour-packages" replace />;
 }
 
+
+/** Free Pexels stock footage grouped by service type; images remain the fallback. */
+function serviceHeroVideo(page: ServicePageData): string {
+  if (['force-urbania', 'tempo-traveller', 'mini-bus', 'group-booking'].includes(page.slug)) {
+    return 'https://videos.pexels.com/video-files/8230490/8230490-hd_1920_1080_30fps.mp4';
+  }
+  if (['self-drive-car', 'car-rental', 'one-way-taxi'].includes(page.slug)) {
+    return 'https://videos.pexels.com/video-files/25208600/25208600-hd_1920_1080_30fps.mp4';
+  }
+  return 'https://videos.pexels.com/video-files/8230676/8230676-hd_1920_1080_30fps.mp4';
+}
+
 function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
   usePageMeta(
     page ? `${page.title} in Kutch | KD Tours & Travels` : 'KD Tours & Travels',
@@ -32,7 +44,7 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
   const pathFor = (o: ServicePageData) => (pkg ? packagePath(o.slug) : servicePath(o.title));
   return (
     <main id="main" className="service-detail-page">
-      <PageHero title={page.title} lead={page.headline} bg={page.bg} trail={[pkg ? { label: 'Tour Packages', to: '/tour-packages' } : { label: 'Services', to: '/services' }, { label: page.title }]} />
+      <PageHero title={page.title} lead={page.headline} bg={page.bg} video={serviceHeroVideo(page)} trail={[pkg ? { label: 'Tour Packages', to: '/tour-packages' } : { label: 'Services', to: '/services' }, { label: page.title }]} />
       <section className="section">
         <div className="container detail">
           <div className="detail-copy service-detail-copy">
