@@ -1,8 +1,8 @@
-import { enquire, newTab, photo } from '../../data/site';
+import { enquire, newTab } from '../../data/site';
 import Parallax from '../common/Parallax';
 import Photo from '../common/Photo';
 
-const rann = photo('White Rann Longview.jpg', 2000);
+const rann = { src: '/WHITE-RANN.png', credit: '' };
 
 export default function RannUtsav() {
   return (
@@ -13,7 +13,7 @@ export default function RannUtsav() {
         <p>White salt underfoot, a warm sunset and the culture of Kutch around you. Ask us about Rann Utsav booking and the journey there and back.</p>
         <a className="btn" href={enquire('Rann Utsav')} {...newTab}>Enquire About Rann Utsav</a>
       </div>
-      <a className="credit" href={rann.credit} {...newTab}>Photo: Wikimedia Commons</a>
+      {rann.credit && <a className="credit" href={rann.credit} {...newTab}>Photo: Wikimedia Commons</a> }
     </section>
   );
 }
