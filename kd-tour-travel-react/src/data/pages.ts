@@ -79,7 +79,7 @@ const extra: Record<string, Extra> = {
     intro: 'Ask us about travel and booking help for your White Rann experience, including the journey there and back.',
     goodFor: ['Families and friends', 'Group visits', 'Sunset and salt-desert trips', 'Visitors from outside Kutch'],
     share: ['Dates you prefer', 'Number of guests', 'Where you are travelling from', 'Whether you need a vehicle'],
-    gallery: [{ file: '/rann-kd.png', alt: 'Aerial view of the Great Rann of Kutch' }, { file: '/WHITE-RANN.png', alt: 'White Desert salt flats' }],
+    gallery: [{ file: '/RANN.jfif', alt: 'Aerial view of the Great Rann of Kutch' }, { file: '/WHITE-RANN.png', alt: 'White Desert salt flats' }],
     highlights: { title: 'What to know before you go', items: ['The festival runs in a season, not all year', 'The Rann is far from Bhuj, so plan the day', 'Sunset is the busiest and most scenic time', 'Carry water, sun protection and light warm wear'] },
     places: ['great-rann-of-kutch', 'white-desert'],
     note: 'Festival dates and availability change each season, so they are confirmed with you at enquiry.',
@@ -144,7 +144,7 @@ export const packageDetails: ServicePageData[] = [
     note: 'Itineraries and rates are shared with you at enquiry, not fixed on this page.',
   },
   {
-    slug: 'kutch-rann-utsav-package', title: 'Kutch Rann Utsav Package', art: 'tent', bg: '/rann-kd.png', headline: 'Rann Utsav season with the journey arranged',
+    slug: 'kutch-rann-utsav-package', title: 'Kutch Rann Utsav Package', art: 'tent', bg: '/RANN.jfif', headline: 'Rann Utsav season with the journey arranged',
     intro: 'Visit the White Rann during the festival season, with travel there and back arranged for you.',
     goodFor: ['Families and friends', 'Groups', 'Sunset and salt-desert trips', 'Visitors from outside Kutch'],
     share: ['Dates you prefer', 'Number of guests', 'Where you travel from', 'Vehicle needed or not'],
@@ -158,7 +158,7 @@ export const packageSlugFor = (title: string) => pkgSlug[title];
 export const packagePages = [
   { title: 'Gujarat Tour Package', file: 'Somnath temple Gujarat India.jpg', alt: 'Somnath Temple in Gujarat', text: 'Temples, coast and cities across Gujarat, planned around the dates and the people travelling.' },
   { title: 'Kutch Tour Package', file: 'Prag Mahal Palace Bhuj.jpg', alt: 'Prag Mahal palace in Bhuj', text: 'Bhuj palaces, Mandvi, Kala Dungar and the salt desert, in a route that suits your time.' },
-  { title: 'Kutch Rann Utsav Package', file: '/rann-kd.png', alt: 'Aerial view of the Great Rann of Kutch', text: 'The White Rann festival season with the journey there and back arranged for you.' },
+  { title: 'Kutch Rann Utsav Package', file: '/RANN.jfif', alt: 'Aerial view of the Great Rann of Kutch', text: 'The White Rann festival season with the journey there and back arranged for you.' },
 ];
 
 /** Plain-language notes on each place. Kept general: no opening hours, fees or distances. */
