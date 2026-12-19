@@ -1933,3 +1933,6 @@ a.reason { display: block; }
 .page-hero { background: #080a0c !important; }
 .page-hero::before, .service-detail-page .page-hero::before { background: linear-gradient(90deg, rgba(0,0,0,.54), rgba(0,0,0,.25)) !important; }
 .page-hero::after, .page-hero .container::before, .page-hero .container::after, .service-detail-page .page-hero::after, .service-detail-page .page-hero h1::after { display: none !important; }
+
+/* Hide every photo-source label consistently, including legacy variants. */
+.credit, .stage-credit, .kd-hero__credit { display: none !important; }
