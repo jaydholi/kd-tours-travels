@@ -18,10 +18,17 @@ import DestinationsPage from './pages/DestinationsPage';
 import FleetPage from './pages/FleetPage';
 // import RannUtsavPage from './pages/RannUtsavPage';
 import { PackageDetail } from './pages/ServicePage';
+import { servicePages, packageDetails } from './data/pages';
 import NotFound from './pages/NotFound';
 
 export default function App() {
   const { pathname } = useLocation();
+  const routeSlug = pathname.split('/').filter(Boolean)[1];
+  const activePage = pathname.startsWith('/services/')
+    ? servicePages.find((page) => page.slug === routeSlug)
+    : pathname.startsWith('/tour-packages/')
+      ? packageDetails.find((page) => page.slug === routeSlug)
+      : undefined;
   useReveal(pathname);
   useTilt();
   return (
@@ -45,7 +52,7 @@ export default function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      {pathname !== '/contact' && <Contact />}
+      {pathname !== '/contact' && <Contact initialService={activePage?.title ?? ''} />}
       <Footer />
       <WhatsAppButton />
       <BackToTop />
