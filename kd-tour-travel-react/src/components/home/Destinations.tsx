@@ -16,7 +16,6 @@ export default function Destinations() {
               <figcaption>
                 <h3>{d.title}</h3>
                 <p>{d.text}</p>
-                <a className="credit" href={d.credit} {...newTab} aria-label={`Photo credit and licence for ${d.title}`}>Photo: Wikimedia Commons</a>
               </figcaption>
             </figure>
           ))}
