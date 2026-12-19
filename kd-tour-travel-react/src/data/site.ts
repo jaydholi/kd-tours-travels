@@ -45,7 +45,7 @@ export const photo = (file: string, width?: number) => ({
 
 
 export const destinations = [
-  { title: 'Great Rann of Kutch', src: '/rann-kd.png', credit: '', alt: 'Aerial view of the Great Rann of Kutch', text: 'A vast salt marsh that defines the northern edge of Kutch.' },
+  { title: 'Great Rann of Kutch', src: '/RANN.jfif', credit: '', alt: 'Aerial view of the Great Rann of Kutch', text: 'A vast salt marsh that defines the northern edge of Kutch.' },
   { title: 'White Desert', src: '/WHITE-RANN.png', credit: '', alt: 'White Desert salt flats of Kutch', text: 'Open salt stretching to the horizon, loved for sunsets and moonlit views.' },
   { title: 'Bhuj', ...photo('Prag Mahal Palace Bhuj.jpg'), alt: 'Prag Mahal palace in Bhuj', text: 'The district headquarters, with palaces, old bazaars and Kutchi craft.' },
   { title: 'Mandvi', ...photo('Mandvi Beach.jpg'), alt: 'Mandvi beach on the coast of Kutch', text: 'A coastal town known for its beach and wooden shipbuilding.' },
