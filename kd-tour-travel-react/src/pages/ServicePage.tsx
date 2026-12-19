@@ -33,6 +33,7 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
   return (
     <main id="main" className="service-detail-page">
       <PageHero title={page.title} lead={page.headline} bg={page.bg} trail={[pkg ? { label: 'Tour Packages', to: '/tour-packages' } : { label: 'Services', to: '/services' }, { label: page.title }]} />
+      {pkg && page.slug === 'kutch-rann-utsav-package' ? <RannUtsavPackage /> : <>
       <section className="section">
         <div className="container detail">
           <div className="detail-copy service-detail-copy">
@@ -108,6 +109,7 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
         </div>
       </section>
       <CtaBand />
+      </>}
     </main>
   );
 }
