@@ -104,11 +104,11 @@ const extra: Record<string, Extra> = {
     note: 'Route, days and rates are confirmed with you when you enquire. The photo is representative.',
   },
   'Chardham Yatra': {
-    slug: 'chardham-yatra', bg: 'Badrinath temple.jpg', headline: 'Chardham Yatra travel with a team that plans ahead',
+    slug: 'chardham-yatra', bg: '/BADRINATH.png', headline: 'Chardham Yatra travel with a team that plans ahead',
     intro: 'Travel arranged for the Chardham pilgrimage, which covers Yamunotri, Gangotri, Kedarnath and Badrinath.',
     goodFor: ['Families and senior travellers', 'Group pilgrimages', 'Multi-day yatra journeys', 'Travellers from Kutch and Gujarat'],
     share: ['Preferred dates', 'Group size', 'Starting point', 'Any needs for elders or children'],
-    gallery: [{ file: 'Badrinath temple.jpg', alt: 'Badrinath temple' }, { file: 'Gangotri temple.jpg', alt: 'Gangotri temple' }],
+    gallery: [{ file: '/YAMNOTRI.png', alt: 'Yamunotri temple' }, { file: '/gangotri-kd.png', alt: 'Gangotri temple' }, { file: '/KEDARNATH.png', alt: 'Kedarnath temple' }, { file: '/BADRINATH.png', alt: 'Badrinath temple' }],
     highlights: { title: 'The four dhams', items: ['Yamunotri: source region of the Yamuna', 'Gangotri: on the Bhagirathi river', 'Kedarnath: Himalayan Shiva temple', 'Badrinath: temple town on the Alaknanda'] },
     places: ['yamunotri', 'gangotri', 'kedarnath', 'badrinath'],
     note: 'Route, days and rates are confirmed with you when you enquire. The photo is representative.',
