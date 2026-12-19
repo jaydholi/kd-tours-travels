@@ -5,13 +5,14 @@ import Parallax from '../common/Parallax';
 import Photo from '../common/Photo';
 
 /** Photographic page header with breadcrumb and the page's single H1. */
-export default function PageHero({ title, lead, bg, trail }: { title: string; lead: string; bg: string; trail: { label: string; to?: string }[] }) {
+export default function PageHero({ title, lead, bg, video, trail }: { title: string; lead: string; bg: string; video?: string; trail: { label: string; to?: string }[] }) {
   const p = bg ? photo(bg, 1800) : null;
   const reduce = !!useReducedMotion();
   const rise = (delay: number) => ({ initial: { opacity: 0, y: reduce ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: reduce ? 0 : 0.8, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const } });
   return (
     <section className="page-hero" aria-labelledby="page-title">
       {p && <Parallax><Photo src={p.src} alt="" eager /></Parallax>}
+      {video && <video className="page-hero-video" autoPlay muted loop playsInline preload="metadata" poster={p?.src}><source src={video} type="video/mp4" /></video>}
       <div className="container">
         <motion.nav aria-label="Breadcrumb" className="crumbs" {...rise(0)}>
           <Link to="/">Home</Link>
