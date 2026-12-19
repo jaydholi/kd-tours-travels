@@ -1,12 +1,15 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import { newTab, services, wa, TEL_MAIN, TEL_ALT, PHONE_MAIN, PHONE_ALT } from '../../data/site';
 import Parallax from '../common/Parallax';
 import Photo from '../common/Photo';
 const inquiryBg = '/Kutch-contact-card.jpeg';
 
-export default function Contact() {
-  const [form, setForm] = useState({ service: '', date: '', name: '', mobile: '' });
+export default function Contact({ initialService = '' }: { initialService?: string }) {
+  const [form, setForm] = useState({ service: initialService, date: '', name: '', mobile: '' });
+  useEffect(() => {
+    setForm((current) => ({ ...current, service: initialService }));
+  }, [initialService]);
   const bind = (key: keyof typeof form) => ({
     name: key,
     value: form[key],

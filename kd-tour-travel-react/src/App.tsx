@@ -5,7 +5,7 @@ import WhatsAppButton from './components/layout/WhatsAppButton';
 import ScrollManager from './components/layout/ScrollManager';
 import ScrollProgress from './components/layout/ScrollProgress';
 import BackToTop from './components/layout/BackToTop';
-import GlobalJourneyCTA from './components/layout/GlobalJourneyCTA';
+import Contact from './components/home/Contact';
 import useTilt from './hooks/useTilt';
 import { useReveal } from './useReveal';
 import Home from './pages/Home';
@@ -18,10 +18,17 @@ import DestinationsPage from './pages/DestinationsPage';
 import FleetPage from './pages/FleetPage';
 // import RannUtsavPage from './pages/RannUtsavPage';
 import { PackageDetail } from './pages/ServicePage';
+import { servicePages, packageDetails } from './data/pages';
 import NotFound from './pages/NotFound';
 
 export default function App() {
   const { pathname } = useLocation();
+  const routeSlug = pathname.split('/').filter(Boolean)[1];
+  const activePage = pathname.startsWith('/services/')
+    ? servicePages.find((page) => page.slug === routeSlug)
+    : pathname.startsWith('/tour-packages/')
+      ? packageDetails.find((page) => page.slug === routeSlug)
+      : undefined;
   useReveal(pathname);
   useTilt();
   return (
@@ -45,7 +52,7 @@ export default function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <GlobalJourneyCTA />
+      {pathname !== '/contact' && <Contact initialService={activePage?.title ?? ''} />}
       <Footer />
       <WhatsAppButton />
       <BackToTop />

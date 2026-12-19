@@ -7,7 +7,6 @@ import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
 import Vehicle from '../components/common/Vehicle';
 import Faq from '../components/common/Faq';
-import Contact from '../components/home/Contact';
 
 const filters = ['All services', 'Vehicle & transfers', 'Tours & experiences', 'Pilgrimage & groups'] as const;
 type ServiceFilter = typeof filters[number];
@@ -125,7 +124,6 @@ export default function ServicesIndex() {
         </div>
       </section>
       <Faq />
-      <Contact />
     </main>
   );
 }
