@@ -4,7 +4,6 @@ import { enquire, newTab, photo } from '../data/site';
 import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/layout/PageHero';
 import Photo from '../components/common/Photo';
-import Contact from '../components/home/Contact';
 
 export default function TourPackages() {
   usePageMeta('Tour Packages | KD Tours & Travels, Meghpar – Kutch', 'Gujarat, Kutch and Rann Utsav tour packages for families, couples and groups, planned by KD Tours & Travels.');
@@ -30,7 +29,6 @@ export default function TourPackages() {
         </div>
         <p className="note"><Link to={servicePath('Kutch Tour Package')}>See how Kutch tour packages work</Link></p>
       </section>
-      <Contact />
     </main>
   );
 }
