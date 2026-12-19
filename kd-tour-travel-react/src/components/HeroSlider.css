@@ -12,7 +12,7 @@
 .kd-hero__mask { overflow: hidden; padding-bottom: .12em; }
 .kd-hero h1 { margin: 0; font-size: clamp(2.3rem, 6vw, 5rem); line-height: 1.03; letter-spacing: -.028em; font-weight: 700; text-wrap: balance; }
 .kd-hero__text { margin: 1.2rem 0 2rem; max-width: 52ch; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.6; color: rgba(255,255,255,.9); }
-.kd-hero__cta { display: inline-block; padding: .95rem 1.8rem; border-radius: 999px; background: var(--accent, #f47721); color: #111; font-weight: 700; text-decoration: none; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+.kd-hero__cta { display: inline-block; padding: .95rem 1.8rem; border-radius: 999px; background: #e9e9e9; color: #111; font-weight: 700; text-decoration: none; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
 .kd-hero__cta:hover, .kd-hero__cta:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,255,255,.2); }
 .kd-hero__cta:focus-visible, .kd-hero button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
@@ -26,7 +26,7 @@
 .kd-hero__arrows { display: flex; gap: 10px; margin-left: auto; }
 .kd-hero__arrow { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.28); backdrop-filter: blur(6px); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; transition: background .3s, transform .3s; }
 .kd-hero__arrow:hover { background: rgba(255,255,255,.2); transform: scale(1.06); }
-.kd-hero__credit { position: absolute; z-index: 3; right: 14px; bottom: 16px; font-size: 11px; color: #fff; text-decoration: underline; opacity: .8; }
+
 
 /* Artwork scene for slides without a photograph */
 .kd-scene { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #3b1a0a 0%, #b4541a 52%, #ffb066 100%); }
