@@ -6,7 +6,7 @@ import Photo from '../common/Photo';
 
 /** Photographic page header with breadcrumb and the page's single H1. */
 export default function PageHero({ title, lead, bg, trail }: { title: string; lead: string; bg: string; trail: { label: string; to?: string }[] }) {
-  const p = bg ? (bg.startsWith('/') ? { src: bg, credit: '' } : photo(bg, 1800)) : null;
+  const p = bg ? (bg.startsWith('/') || /^https?:\\/\\//i.test(bg) ? { src: bg, credit: '' } : photo(bg, 1800)) : null;
   const reduce = !!useReducedMotion();
   const rise = (delay: number) => ({ initial: { opacity: 0, y: reduce ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: reduce ? 0 : 0.8, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const } });
   return (
