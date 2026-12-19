@@ -2198,3 +2198,15 @@ a.reason { display: block; }
 .service-fleet-section .fleet-disclaimer{margin-top:18px;color:var(--muted);font-size:11px;text-align:center}
 @media(max-width:900px){.service-fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.service-fleet-grid{grid-template-columns:1fr}.service-fleet-visual{min-height:210px}}
+
+
+/* Kutch tariff duration switcher */
+.kutch-tour .kt-duration-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:26px 0 20px}
+.kutch-tour .kt-duration-picker button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:12px 8px;border:1px solid var(--tour-accent-line,var(--line));border-radius:12px;background:var(--surface);color:var(--heading);cursor:pointer;text-align:center;transition:background .2s,border-color .2s}
+.kutch-tour .kt-duration-picker button b{font-size:14px}
+.kutch-tour .kt-duration-picker button span{font-size:11px;color:var(--muted)}
+.kutch-tour .kt-duration-picker button.active{border-color:var(--tour-orange,#f47721);background:var(--tour-orange,#f47721);color:#21170f;box-shadow:0 8px 20px #f4772129}
+.kutch-tour .kt-duration-picker button.active span{color:#382010}
+.kutch-tour .kt-prices>article{animation:ktTariffReveal .25s ease both}
+@keyframes ktTariffReveal{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.kutch-tour .kt-duration-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.kutch-tour .kt-duration-picker button:last-child{grid-column:1/-1}}
