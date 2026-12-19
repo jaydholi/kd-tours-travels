@@ -2009,3 +2009,66 @@ a.reason { display: block; }
  .ru-departures p { gap:10px; }
  .ru-feature-image { height:290px; }
 }
+
+
+/* Premium Kutch tour package presentation */
+.kutch-tour{--kt-ink:#17212b;--kt-muted:#66727d;--kt-line:rgba(23,33,43,.13)}
+.kt-lead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.kt-label{display:inline-block;color:#987348;font-size:10px;font-weight:900;letter-spacing:.19em;text-transform:uppercase}
+.kt-lead h2,.kt-title h2,.kt-includes h2,.kt-book h2{margin:13px 0 16px;font-size:clamp(32px,4.5vw,56px);line-height:1.05;letter-spacing:-.045em;color:var(--heading)}
+.kt-lead h2 em{color:#987348;font-style:normal}
+.kt-lead p,.kt-title p{max-width:65ch;color:var(--muted);line-height:1.85}
+.kt-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.kt-facts span{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--border);border-radius:99px;font-size:12px;color:var(--heading)}
+.kt-facts svg{width:16px;color:#987348}
+.kt-lead>img{width:100%;height:clamp(300px,40vw,490px);object-fit:cover;border-radius:20px;box-shadow:0 24px 65px #10182024}
+.kt-title{max-width:760px;margin:0 auto 30px;text-align:center}
+.kt-title p{margin-inline:auto}
+.kt-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.kt-cards>a{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface);text-decoration:none;transition:transform .25s,box-shadow .25s}
+.kt-cards>a:hover{transform:translateY(-5px);box-shadow:0 18px 40px #1018201c}
+.kt-cards img{display:block;width:100%;height:155px;object-fit:cover}
+.kt-cards>a>div{padding:16px}
+.kt-cards small,.kt-price-card header small{color:#987348;font-size:9px;font-weight:900;letter-spacing:.16em}
+.kt-cards h3{margin:7px 0 12px;font-size:16px;color:var(--heading)}
+.kt-cards span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;font-weight:800}
+.kt-alert{display:flex;gap:16px;padding:20px 22px;margin-bottom:22px;border:1px solid var(--border);border-left:3px solid #987348;border-radius:14px;background:var(--surface)}
+.kt-alert>svg{flex:none;color:#987348}
+.kt-alert b{color:var(--heading)}
+.kt-alert p{margin:7px 0;color:var(--muted);line-height:1.7;font-size:13px}
+.kt-alert small{color:var(--muted);font-size:11px;line-height:1.6}
+.kt-prices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kt-price-card{min-width:0;padding:22px;border:1px solid var(--border);border-radius:17px;background:var(--surface)}
+.kt-price-card>header{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.kt-price-card>header small{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--bg-alt)}
+.kt-price-card h3{margin:0;color:var(--heading);font-size:23px}
+.kt-price-card>header span{color:var(--muted);font-size:11px}
+.kt-price-card h4{margin:17px 0 9px;color:var(--heading);font-size:12px}
+.kt-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+.kt-table{width:100%;min-width:550px;border-collapse:collapse;text-align:right}
+.kt-table th,.kt-table td{padding:10px 11px;border-bottom:1px solid var(--border);font-size:11px;white-space:nowrap}
+.kt-table thead th{background:#18222d;color:#fff;font-size:10px}
+.kt-table th:first-child{text-align:left}
+.kt-table tbody th{color:var(--heading)}
+.kt-table td{color:var(--muted);font-variant-numeric:tabular-nums}
+.kt-table tr:last-child th,.kt-table tr:last-child td{border-bottom:0}
+.kt-route{background:var(--bg-alt)}
+.kt-stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kt-stops article,.kt-includes article{padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.kt-stops b{color:#987348;font-size:10px;letter-spacing:.14em}
+.kt-stops h3,.kt-includes h3{margin:10px 0;color:var(--heading);font-size:21px}
+.kt-stops p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.kt-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.kt-gallery img{width:100%;height:230px;object-fit:cover;border-radius:14px}
+.kt-includes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kt-includes h2{font-size:clamp(25px,3vw,36px)}
+.kt-list{display:grid;gap:12px;padding:0;margin:18px 0 0;list-style:none}
+.kt-list li{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:13px;line-height:1.7}
+.kt-list svg{flex:none;margin-top:2px;color:#987348}
+.kt-book{padding:clamp(54px,8vw,90px) 0;background:#111a23;color:white;text-align:center}
+.kt-book h2{max-width:760px;margin:12px auto;color:#fff}
+.kt-book p{max-width:640px;margin:0 auto 24px;color:#c4cbd1;line-height:1.8}
+.kt-book .btn{display:inline-flex;align-items:center;gap:9px}
+@media(max-width:1050px){.kt-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.kt-prices{grid-template-columns:1fr}}
+@media(max-width:700px){.kt-lead,.kt-includes{grid-template-columns:1fr}.kt-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-stops{grid-template-columns:1fr}.kt-gallery{grid-template-columns:1fr 1fr}.kt-gallery img{height:170px}.kt-cards img{height:130px}.kt-price-card{padding:14px}.kt-facts{gap:7px}}
+@media(max-width:420px){.kt-cards{grid-template-columns:1fr}.kt-cards img{height:190px}}
