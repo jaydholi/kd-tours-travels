@@ -20,11 +20,11 @@ const extra: Record<string, Extra> = {
     places: ['bhuj', 'mandvi'],
   },
   'Self Drive Car': {
-    slug: 'self-drive-car', bg: 'Rann of Kutch from Kala Dungar.jpg', headline: 'Self drive car for exploring at your own pace',
+    slug: 'self-drive-car', bg: '/KALA-DUNGR.png', headline: 'Self drive car for exploring at your own pace',
     intro: 'Take the wheel and plan your own stops across Kutch and Gujarat, from viewpoints to villages.',
     goodFor: ['Independent travellers', 'Flexible itineraries', 'Small groups and families', 'Longer stays'],
     share: ['Pickup date and return date', 'Number of travellers', 'Preferred car type', 'Where you plan to go'],
-    gallery: [{ file: 'Toyota Innova Crysta.jpg', alt: 'SUV' }, { file: 'Rann of Kutch from Kala Dungar.jpg', alt: 'View from Kala Dungar' }, { file: 'Mandvi Beach.jpg', alt: 'Mandvi beach' }],
+    gallery: [{ file: 'Toyota Innova Crysta.jpg', alt: 'SUV' }, { file: '/KALA-DUNGR.png', alt: 'View from Kala Dungar' }, { file: 'Mandvi Beach.jpg', alt: 'Mandvi beach' }],
     highlights: { title: 'Drives people plan', items: ['Bhuj to Mandvi along the coast', 'Bhuj towards Dhordo and the White Rann', 'Kala Dungar viewpoint', 'Stops at villages and craft markets'] },
     places: ['kala-dungar', 'mandvi'],
     note: 'Rental terms, required documents and any deposit are confirmed by KD Tours & Travels when you enquire.',
