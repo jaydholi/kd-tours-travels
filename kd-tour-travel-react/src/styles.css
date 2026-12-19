@@ -2111,3 +2111,61 @@ a.reason { display: block; }
 @media(max-width:1000px){.gujarat-tour .kt-zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.gujarat-tour .kt-trails{grid-template-columns:repeat(2,minmax(0,1fr))}.gujarat-tour .kt-planner,.gujarat-tour .kt-stays,.gujarat-tour .kt-library{grid-template-columns:1fr}.gujarat-tour .kt-zones{grid-template-columns:repeat(2,minmax(0,1fr))}.gujarat-tour .kt-news{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.gujarat-tour .kt-trails{grid-template-columns:1fr}.gujarat-tour .kt-zones{grid-template-columns:1fr}}
+
+
+/* Shared saffron/orange visual system for recently refreshed destination pages.
+   All surfaces and text inherit the active site theme; orange remains the accent. */
+.kutch-tour,.rann-package{
+  --tour-orange:#f47721;
+  --tour-orange-deep:#d95c0b;
+  --tour-orange-soft:#fff0e4;
+  --tour-accent-line:color-mix(in srgb,var(--tour-orange) 34%,var(--line));
+  --tour-accent-wash:color-mix(in srgb,var(--tour-orange) 9%,var(--surface));
+}
+:root[data-theme='dark'] .kutch-tour,:root[data-theme='dark'] .rann-package{
+  --tour-orange:#ff984f;
+  --tour-orange-deep:#ffad70;
+  --tour-orange-soft:#422718;
+  --tour-accent-line:color-mix(in srgb,var(--tour-orange) 34%,var(--line));
+  --tour-accent-wash:color-mix(in srgb,var(--tour-orange) 12%,var(--surface));
+}
+.kutch-tour .kt-label,.rann-package .ru-eyebrow,.rann-package .ru-heading>span,
+.kutch-tour .kt-cards small,.kutch-tour .kt-price-card header small,
+.kutch-tour .kt-stops b,.gujarat-tour .kt-trail small,.gujarat-tour .kt-zones small{color:var(--tour-orange-deep,var(--orange))}
+.kutch-tour .kt-lead h2 em,.kutch-tour .kt-facts svg,.kutch-tour .kt-list svg,
+.kutch-tour .kt-alert>svg,.rann-package .ru-tariff-notes svg,
+.rann-package .ru-time-dot,.rann-package .ru-important svg{color:var(--tour-orange)}
+.kutch-tour .kt-alert,.kutch-tour .kt-price-confirm,.kutch-tour .kt-cards>a,
+.kutch-tour .kt-price-card,.kutch-tour .kt-stops article,.kutch-tour .kt-includes article,
+.kutch-tour .kt-table-wrap,.rann-package .ru-season,.rann-package .ru-table-wrap,
+.rann-package .ru-surcharge,.rann-package .ru-transfer,.rann-package .ru-faq-grid details{
+  border-color:var(--tour-accent-line,var(--line));
+}
+.kutch-tour .kt-alert,.kutch-tour .kt-price-confirm{background:var(--tour-accent-wash,var(--bg-alt))}
+.kutch-tour .kt-table thead th,.rann-package .ru-table thead th{background:var(--tour-orange);color:#21170f}
+.kutch-tour .kt-table tbody tr:nth-child(even),.rann-package .ru-table tbody tr:nth-child(even){background:var(--tour-accent-wash,var(--bg-alt))}
+.kutch-tour .kt-book,.rann-package .ru-final{
+  background:linear-gradient(125deg,#9f3e08 0%,#d95c0b 55%,#f47721 100%);
+  color:#fff;
+}
+.kutch-tour .kt-book h2,.rann-package .ru-final h2{color:#fff}
+.kutch-tour .kt-book p,.rann-package .ru-final p{color:#fff1e7}
+.kutch-tour .kt-book .kt-label,.rann-package .ru-final .ru-eyebrow{color:#ffe0c7}
+.kutch-tour .kt-book .btn,.rann-package .ru-final .btn{background:#fff;color:#8c3908}
+.kutch-tour .kt-cards>a:hover{border-color:var(--tour-orange)}
+.gujarat-tour .kt-trail,.gujarat-tour .kt-zones article,.gujarat-tour .kt-stays article,
+.gujarat-tour .kt-planner article,.gujarat-tour .kt-citylist{border-color:var(--tour-accent-line,var(--line))}
+.gujarat-tour .kt-trail:hover,.gujarat-tour .kt-stays article:hover{border-color:var(--orange);box-shadow:0 16px 36px #f477211c}
+.gujarat-tour .kt-citylist>div span{border-color:var(--tour-accent-line,var(--line))}
+.gujarat-tour .kt-citylist svg,.gujarat-tour .kt-planner svg,.gujarat-tour .kt-stays svg{color:var(--orange)}
+.gujarat-tour .kt-news .btn,.gujarat-tour .kt-title .btn{background:var(--orange);color:#20150d}
+:root[data-theme='dark'] .kutch-tour .kt-table tbody th,
+:root[data-theme='dark'] .rann-package .ru-table tbody th{color:var(--heading)}
+:root[data-theme='dark'] .kutch-tour .kt-table td,
+:root[data-theme='dark'] .rann-package .ru-table td{color:var(--muted)}
+:root[data-theme='dark'] .gujarat-tour .kt-library article{background:#21170f}
+:root[data-theme='dark'] .gujarat-tour .kt-library article>div{background:linear-gradient(transparent,#160e09ed)}
+@media(prefers-contrast:more){
+ .kutch-tour .kt-label,.rann-package .ru-eyebrow,.gujarat-tour .kt-trail small{font-weight:1000}
+ .kutch-tour .kt-alert,.kutch-tour .kt-price-card,.rann-package .ru-table-wrap,.gujarat-tour .kt-trail{border-width:2px}
+}
