@@ -22,7 +22,7 @@ export function useReveal(routeKey: string) {
     document.querySelectorAll<HTMLElement>(targets).forEach((el) => {
       const index = Array.prototype.indexOf.call(el.parentElement?.children ?? [], el);
       el.style.animationDelay = `${(index % 4) * 90}ms`;
-      el.classList.add(el.tagName === 'FIGURE' || el.matches('.places-strip-track > li') ? 'reveal-img' : el.classList.contains('place-copy') || el.matches('.feature-grid > div') ? 'reveal-side' : 'reveal');
+      el.classList.add(el.matches('.places-strip-track > li') || el.classList.contains('place-copy') || el.matches('.feature-grid > div') ? 'reveal-side' : el.tagName === 'FIGURE' ? 'reveal-img' : 'reveal');
       io.observe(el);
     });
     return () => io.disconnect();
