@@ -85,10 +85,11 @@ const extra: Record<string, Extra> = {
     note: 'Festival dates and availability change each season, so they are confirmed with you at enquiry.',
   },
   'Chhapaiya Dham Yatra': {
-    slug: 'chhapaiya-yatra', bg: '', headline: 'Chhapaiya Dham Yatra travel for families and groups',
+    slug: 'chhapaiya-yatra', bg: '/CHAPPIYA.png', headline: 'Chhapaiya Dham Yatra travel for families and groups',
     intro: 'Pilgrimage travel arranged by KD Tours & Travels, so your group can focus on the yatra and not on the logistics.',
     goodFor: ['Families and elders', 'Satsang and community groups', 'Group pilgrimages', 'Travellers starting from Kutch or Gujarat'],
     share: ['Preferred dates', 'Group size', 'Starting point', 'Vehicle preference, if any'],
+    gallery: [{ file: '/CHAPPIYA.png', alt: 'Chhapaiya Dham temple in Uttar Pradesh' }],
     highlights: { title: 'About Chhapaiya', items: ['A village in Gonda district, Uttar Pradesh', 'The birthplace of Bhagwan Swaminarayan', 'Holy sites include Shri Swaminarayan Mandir, Ghanshyam Bhavan and Narayan Sarovar', 'A long journey from Gujarat, so planning matters'] },
     places: ['chhapaiya'],
     note: 'Route, number of days and rates are confirmed with you when you enquire.',
