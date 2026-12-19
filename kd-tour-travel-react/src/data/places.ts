@@ -7,7 +7,7 @@ export type Place = {
 };
 
 const kutchImg = (t: string) => { const d = destinations.find((x) => x.title === t)!; return { src: d.src, credit: d.credit, alt: d.alt }; };
-const img = (file: string, alt: string) => ({ ...photo(file, 1400), alt });
+const img = (file: string, alt: string) => file.startsWith('/') ? { src: file, credit: '', alt } : ({ ...photo(file, 1400), alt });
 
 /**
  * Distances are approximate road distances and change with routes and conditions.
@@ -81,26 +81,28 @@ export const places: Place[] = [
     text: 'A Himalayan Shiva temple and one of the four Chardham sites in Uttarakhand.',
     points: ['One of the Chardham sites', 'High Himalayan setting', 'The final stretch is on foot or by other local arrangements', 'Weather and road status change quickly'],
     reach: [['Gateways', 'Haridwar, Rishikesh and Dehradun are the usual starting points.'], ['Last stretch', 'Roads end before the temple, so the final part is covered locally. Check current arrangements before you go.'], ['With us', 'Vehicle and route planning as part of the Chardham Yatra.']],
+    img: img('/KEDARNATH.png', 'Kedarnath temple in Uttarakhand'),
   },
   {
     id: 'badrinath', title: 'Badrinath', group: 'yatra', region: 'Uttarakhand', query: 'Badrinath Temple, Uttarakhand',
     text: 'A temple town on the Alaknanda river in Uttarakhand and one of the four Chardham sites.',
     points: ['One of the Chardham sites', 'Reached by road', 'Mountain scenery along the way', 'Weather and road status change quickly'],
     reach: [['Gateways', 'Haridwar and Rishikesh are the usual starting points.'], ['By road', 'A long mountain drive. Plan extra time for road conditions.'], ['With us', 'Vehicle and route planning as part of the Chardham Yatra.']],
-    img: img('Badrinath temple.jpg', 'Badrinath temple in Uttarakhand'),
+    img: img('/BADRINATH.png', 'Badrinath temple in Uttarakhand'),
   },
   {
     id: 'gangotri', title: 'Gangotri', group: 'yatra', region: 'Uttarakhand', query: 'Gangotri Temple, Uttarakhand',
     text: 'A temple town in the Himalaya on the Bhagirathi river, one of the four Chardham sites.',
     points: ['One of the Chardham sites', 'Linked with the source region of the Ganga', 'Reached by road', 'Cold, so carry warm clothes'],
     reach: [['Gateways', 'Rishikesh, Haridwar and Dehradun are the usual starting points.'], ['By road', 'A mountain drive of a full day from the plains. Approximate.'], ['With us', 'Vehicle and route planning as part of the Chardham Yatra.']],
-    img: img('Gangotri temple.jpg', 'Gangotri temple in Uttarakhand'),
+    img: img('/gangotri-kd.png', 'Gangotri temple in Uttarakhand'),
   },
   {
     id: 'yamunotri', title: 'Yamunotri', group: 'yatra', region: 'Uttarakhand', query: 'Yamunotri Temple, Uttarakhand',
     text: 'The temple at the source region of the Yamuna river and the first stop on many Chardham routes.',
     points: ['One of the Chardham sites', 'Often the first stop of the circuit', 'A trek or local arrangement covers the last stretch', 'Weather and road status change quickly'],
     reach: [['Gateways', 'Dehradun, Rishikesh and Haridwar are the usual starting points.'], ['Last stretch', 'The road ends before the temple, so the final part is covered on foot or locally.'], ['With us', 'Vehicle and route planning as part of the Chardham Yatra.']],
+    img: img('/YAMNOTRI.png', 'Yamunotri temple in Uttarakhand'),
   },
 ];
 
