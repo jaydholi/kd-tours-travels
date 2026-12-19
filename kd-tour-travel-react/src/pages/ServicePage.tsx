@@ -42,7 +42,7 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
   const pathFor = (o: ServicePageData) => (pkg ? packagePath(o.slug) : servicePath(o.title));
   return (
     <main id="main" className="service-detail-page">
-      <PageHero title={page.title} lead={page.headline} bg={page.bg} video={serviceHeroVideo(page)} trail={[pkg ? { label: 'Tour Packages', to: '/tour-packages' } : { label: 'Services', to: '/services' }, { label: page.title }]} />
+      <PageHero title={page.title} lead={page.headline} bg={page.bg} trail={[pkg ? { label: 'Tour Packages', to: '/tour-packages' } : { label: 'Services', to: '/services' }, { label: page.title }]} />
       <section className="section">
         <div className="container detail">
           <div className="detail-copy service-detail-copy">
