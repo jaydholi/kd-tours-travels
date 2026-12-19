@@ -139,7 +139,7 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
           </div>
         </div>
       </section>
-      <CtaBand />
+      {page.slug !== 'kutch-tour-package' && <CtaBand />}
       </>}
     </main>
   );
