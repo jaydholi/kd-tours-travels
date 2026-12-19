@@ -11,7 +11,7 @@ type Extra = Omit<ServicePageData, 'title' | 'art'>;
 /** Copy stays general on purpose: no prices, capacities, timings or terms that KD has not confirmed. */
 const extra: Record<string, Extra> = {
   'Car Rental': {
-    slug: 'car-rental', bg: 'Prag Mahal Palace Bhuj.jpg', headline: 'Comfortable car rental in Bhuj and Kutch',
+    slug: 'car-rental', bg: '/swift-kd.png', headline: 'Comfortable car rental in Bhuj and Kutch',
     intro: 'Hire a car for local sightseeing, airport or station transfers and outstation travel across Kutch and Gujarat.',
     goodFor: ['Sightseeing around Bhuj', 'Transfers', 'Outstation trips', 'Family travel'],
     share: ['Pickup point and destination', 'Travel date and time', 'Number of passengers', 'One-way or return'],
@@ -57,7 +57,7 @@ const extra: Record<string, Extra> = {
     places: ['mandvi', 'bhuj'],
   },
   'One Way Taxi': {
-    slug: 'one-way-taxi', bg: 'Rann of Kutch - White Desert.jpg', headline: 'One way taxi between the places you choose',
+    slug: 'one-way-taxi', bg: '/swift-kd.png', headline: 'One way taxi between the places you choose',
     intro: 'A point-to-point ride for the route and destination you pick, without planning a return journey.',
     goodFor: ['Airport and station drops', 'City to city travel', 'Kutch to elsewhere in Gujarat', 'Single-direction trips'],
     share: ['Pickup point', 'Drop point', 'Date and time', 'Number of passengers'],
