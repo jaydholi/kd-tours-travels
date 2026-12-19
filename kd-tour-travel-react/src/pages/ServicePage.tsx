@@ -60,6 +60,43 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
         </div>
       </section>
       {page.slug === 'one-way-taxi' && (<><OneWayRoutes page /><OneWayCars /></>)}
+      {page.slug === 'self-drive-car' && (
+        <section className="section trip-stops" aria-labelledby="trip-stops-title">
+          <div className="container">
+            <header className="trip-stops-heading">
+              <span>MAKE THE JOURNEY YOURS</span>
+              <h2 id="trip-stops-title">Places to combine <em>with your trip</em></h2>
+              <p>Add a stop on the way. Tell us which places you would like to see.</p>
+            </header>
+            <div className="trip-stops-track">
+              {[
+                { title: 'Great Rann of Kutch', alt: 'The salt flats of the Great Rann of Kutch', file: 'Rann of Kutch - White Desert.jpg', id: 'great-rann-of-kutch', note: 'Vast seasonal salt flats and unforgettable open horizons.' },
+                { title: 'White Desert', alt: 'Long view across the White Rann of Kutch', file: 'White Rann Longview.jpg', id: 'white-desert', note: 'A wide, open landscape made for a memorable stop.' },
+                { title: 'Bhuj', alt: 'Prag Mahal palace in Bhuj', file: 'Prag Mahal Palace Bhuj.jpg', id: 'bhuj', note: 'Explore the heritage and character of Kutch’s main city.' },
+                { title: 'Mandvi', alt: 'Mandvi beach on the coast of Kutch', file: 'Mandvi Beach.jpg', id: 'mandvi', note: 'Take in the coast, beach and sea breeze.' },
+                { title: 'Kala Dungar', alt: 'View of the Rann of Kutch from Kala Dungar', file: 'Rann of Kutch from Kala Dungar.jpg', id: 'kala-dungar', note: 'Pause for sweeping views across the Great Rann.' },
+                { title: 'Aina Mahal', alt: 'Aina Mahal in Bhuj', file: 'Aina Mahal 01.jpg', id: 'aina-mahal', note: 'Discover the palace of mirrors and Bhuj craftsmanship.' },
+              ].map((stop, index) => {
+                const ph = photo(stop.file, 1000);
+                return (
+                  <article className="trip-stop-card" key={stop.id} style={{ '--stop-index': index } as React.CSSProperties}>
+                    <Link to={`/destinations#${stop.id}`} className="trip-stop-image">
+                      <Photo src={ph.src} alt={stop.alt} />
+                      <span className="trip-stop-number">{String(index + 1).padStart(2, '0')}</span>
+                    </Link>
+                    <div className="trip-stop-copy">
+                      <span>OPTIONAL STOP</span>
+                      <h3><Link to={`/destinations#${stop.id}`}>{stop.title}</Link></h3>
+                      <p>{stop.note}</p>
+                      <Link className="trip-stop-link" to={`/destinations#${stop.id}`}>Explore place <span aria-hidden="true">↗</span></Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
       {page.slug !== 'self-drive-car' && (page.gallery || page.highlights || page.places) && (
         <section className="section tinted" aria-label={`${page.title} highlights`}>
           <div className="container">
