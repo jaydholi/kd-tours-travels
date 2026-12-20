@@ -2506,3 +2506,23 @@ a.reason { display: block; }
  .rann-package .ru-day-block .ru-timeline{grid-template-columns:1fr;gap:10px}
  .rann-package .ru-day-block .ru-time-item{min-height:0;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:12px;padding:14px}
 }
+
+
+/* Service imagery: use the full frame without stretching or cropping the subject */
+.services-card-visual{isolation:isolate;min-height:220px;background:var(--bg-alt)}
+.services-card-visual .services-card-photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.services-directory-card:hover .services-card-photo{transform:scale(1.045)}
+.services-card-visual::before{content:"";position:absolute;inset:35% 0 0;z-index:1;background:linear-gradient(180deg,transparent,#10151bc9);pointer-events:none}
+.services-card-visual::after{z-index:2}
+.services-card-visual .services-card-index,.services-card-visual .services-card-visual-caption,.services-card-visual .services-card-visual-arrow{z-index:3}
+.services-card-visual .vehicle-art{z-index:2}
+.service-detail-page .gal figure{height:clamp(220px,25vw,340px);min-height:220px;background:var(--bg-alt)}
+.service-detail-page .gal figure .photo{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.service-detail-page .detail-side .stage{min-height:240px;overflow:hidden}
+.service-detail-page .detail-side .stage img,.service-detail-page .detail-side .stage .vehicle-art{max-width:100%;object-fit:contain}
+.service-detail-page .page-hero .parallax,.service-detail-page .page-hero .parallax img{width:100%;height:100%}
+.service-detail-page .page-hero .parallax img{object-fit:cover;object-position:center}
+@media(max-width:600px){
+ .services-card-visual{min-height:205px}
+ .service-detail-page .gal figure{height:250px}
+}
