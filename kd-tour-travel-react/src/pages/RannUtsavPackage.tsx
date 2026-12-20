@@ -98,13 +98,13 @@ export default function RannUtsavPackage() {
         <div className="ru-transfer"><div><span className="ru-eyebrow">DAY 1 · ARRIVAL</span><h3>Bhuj to the Tent City, Dhordo</h3><p>Check-in begins from 12:30 PM. The Tent City is approximately 85 km from Bhuj, around 1 hour 45 minutes by road.</p></div><div className="ru-departures"><h4>Fixed transfer departures from Bhuj Airport / Railway Station</h4>{[['08:15 AM','Bhuj Airport and Railway Station'],['10:00 AM','Bhuj Airport and Railway Station'],['01:30 PM','Bhuj Airport and Railway Station'],['03:30 PM','Bhuj Airport and Railway Station']].map(([time,place])=><p key={time}><b>{time}</b><span>{place}</span></p>)}</div></div>
         <div className="ru-timeline">
           {[
-            ['12:30 PM onwards','Warm welcome and check-in'],
-            ['12:30 PM – 02:30 PM','Lunch at the respective dining area'],
-            ['02:30 PM – 04:30 PM','Leisure time and activities: Skyzilla, Club House, craft market, selfie points, rejuvenation centre, art gallery and live Kutch craft demonstrations'],
+            ['12:30 PM – 01:00 PM','Warm welcome, refreshments and check-in'],
+            ['01:00 PM – 02:30 PM','Lunch at the respective dining area'],
+            ['02:30 PM – 04:00 PM','Leisure time and activities: Skyzilla, Club House, craft market, selfie points, rejuvenation centre, art gallery and live Kutch craft demonstrations'],
             ['04:00 PM – 05:00 PM','High tea'],
             ['05:00 PM – 07:00 PM','Visit Sunset Point and the White Rann. Transfers are arranged by bus, camel cart or a combination of both.'],
             ['07:00 PM – 07:30 PM','Return to the Tent City'],
-            ['07:30 PM – 10:00 PM','Dinner at the respective dining area'],
+            ['07:30 PM – 09:00 PM','Dinner at the respective dining area'],
             ['09:00 PM – 10:30 PM','Kutchi cultural performances and entertainment'],
           ].map(([time,desc],i)=><article className="ru-time-item" key={time}><span className="ru-time-dot">{String(i+1).padStart(2,'0')}</span><div><b>{time}</b><p>{desc}</p></div></article>)}
         </div>
