@@ -3,8 +3,8 @@ import { ArrowRight, BedDouble, CalendarDays, Check, Clock3, Moon, Utensils, Wav
 import { enquire, newTab } from '../data/site';
 
 const images = [
-  { src: 'https://www.dharmitourism.com/images/night-view.jpg', alt: 'Illuminated Rann Utsav Tent City at night' },
-  { src: 'https://www.dharmitourism.com/images/raan-img.jpg', alt: 'White salt desert of the Great Rann of Kutch' },
+  { src: '/WHITE-RANN.png', alt: 'Wide view of the White Rann salt desert in Kutch' },
+  { src: '/rann-kd.png', alt: 'Rann of Kutch desert landscape' },
 ];
 
 const tariffs = [
@@ -30,7 +30,8 @@ function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string
 
 export default function RannUtsavPackage() {
   const [stay, setStay] = useState<'1' | '2' | '3'>('1');
-  const extraDays = stay === '2' ? 1 : stay === '3' ? 2 : 0;
+  const extraDays = Number(stay) - 1;
+  const departureDay = Number(stay) + 1;
   return <div className="rann-package">
     <section className="ru-intro section">
       <div className="container ru-intro-grid">
@@ -49,6 +50,17 @@ export default function RannUtsavPackage() {
       <div className="container ru-night-grid">
         <figure><img src={images[0].src} alt={images[0].alt} loading="lazy"/></figure>
         <div><span className="ru-eyebrow">STAY UNDER THE DESERT SKY</span><h2>Stay close to the magic.</h2><p>Wake up to serene desert mornings and unwind in thoughtfully designed tent accommodation. Refined furnishings, warm hospitality and the atmosphere of the White Desert make the stay part of the experience.</p><div className="ru-pills"><span><Moon size={15}/> Moonlit desert</span><span><Utensils size={15}/> Kutchi cuisine</span><span><Waves size={15}/> Cultural experiences</span></div></div>
+      </div>
+    </section>
+
+    <section className="section ru-gallery">
+      <div className="container">
+        <SectionTitle eyebrow="A GLIMPSE OF KUTCH" title="More than a desert. A world of experiences." text="Explore the landscapes and festival atmosphere that make a Rann Utsav getaway memorable."/>
+        <div className="ru-gallery-grid">
+          <figure className="ru-gallery-card ru-gallery-card-wide"><img src="/rann-kd.png" alt="Open desert landscape around the Rann of Kutch" loading="lazy"/><figcaption><b>The vast White Desert</b><span>Salt flats stretching to the horizon</span></figcaption></figure>
+          <figure className="ru-gallery-card"><img src="/RANN.jfif" alt="Rann Utsav landscape and festival setting" loading="lazy"/><figcaption><b>Festival atmosphere</b><span>Discover the spirit of Kutch</span></figcaption></figure>
+          <figure className="ru-gallery-card"><img src="/KALA-DUNGR.png" alt="Panoramic landscape of Kutch from Kala Dungar" loading="lazy"/><figcaption><b>Landscapes of Kutch</b><span>See the region beyond the salt flats</span></figcaption></figure>
+        </div>
       </div>
     </section>
 
@@ -96,34 +108,41 @@ export default function RannUtsavPackage() {
           </div>
         </div>
         <div className="ru-transfer"><div><span className="ru-eyebrow">DAY 1 · ARRIVAL</span><h3>Bhuj to the Tent City, Dhordo</h3><p>Check-in begins from 12:30 PM. The Tent City is approximately 85 km from Bhuj, around 1 hour 45 minutes by road.</p></div><div className="ru-departures"><h4>Fixed transfer departures from Bhuj Airport / Railway Station</h4>{[['08:15 AM','Bhuj Airport and Railway Station'],['10:00 AM','Bhuj Airport and Railway Station'],['01:30 PM','Bhuj Airport and Railway Station'],['03:30 PM','Bhuj Airport and Railway Station']].map(([time,place])=><p key={time}><b>{time}</b><span>{place}</span></p>)}</div></div>
-        <div className="ru-timeline">
-          {[
-            ['12:30 PM – 01:00 PM','Warm welcome, refreshments and check-in'],
-            ['01:00 PM – 02:30 PM','Lunch at the respective dining area'],
-            ['02:30 PM – 04:00 PM','Leisure time and activities: Skyzilla, Club House, craft market, selfie points, rejuvenation centre, art gallery and live Kutch craft demonstrations'],
-            ['04:00 PM – 05:00 PM','High tea'],
-            ['05:00 PM – 07:00 PM','Visit Sunset Point and the White Rann. Transfers are arranged by bus, camel cart or a combination of both.'],
-            ['07:00 PM – 07:30 PM','Return to the Tent City'],
-            ['07:30 PM – 09:00 PM','Dinner at the respective dining area'],
-            ['09:00 PM – 10:30 PM','Kutchi cultural performances and entertainment'],
-          ].map(([time,desc],i)=><article className="ru-time-item" key={time}><span className="ru-time-dot">{String(i+1).padStart(2,'0')}</span><div><b>{time}</b><p>{desc}</p></div></article>)}
+        <div className="ru-itinerary-summary">
+          <span><CalendarDays size={16}/> {stay} {stay === '1' ? 'night' : 'nights'} / {departureDay} days</span>
+          <span><Check size={16}/> {extraDays === 0 ? 'Arrival, desert evening and departure' : extraDays === 1 ? 'Arrival, one full experience day and departure' : 'Arrival, two full experience days and departure'}</span>
+        </div>
+        <div className="ru-day-block">
+          <div className="ru-day-heading"><span>DAY 01</span><div><h3>Arrival at the White Desert</h3><p>Settle in, explore the Tent City and enjoy your first evening in Kutch.</p></div></div>
+          <div className="ru-timeline">
+            {[
+              ['12:30 PM – 01:00 PM','Warm welcome, refreshments and check-in'],
+              ['01:00 PM – 02:30 PM','Lunch at the respective dining area'],
+              ['02:30 PM – 04:00 PM','Leisure time and activities: Skyzilla, Club House, craft market, selfie points, rejuvenation centre, art gallery and live Kutch craft demonstrations'],
+              ['04:00 PM – 05:00 PM','High tea'],
+              ['05:00 PM – 07:00 PM','Visit Sunset Point and the White Rann. Transfers are arranged by bus, camel cart or a combination of both.'],
+              ['07:00 PM – 07:30 PM','Return to the Tent City'],
+              ['07:30 PM – 09:00 PM','Dinner at the respective dining area'],
+              ['09:00 PM – 10:30 PM','Kutchi cultural performances and entertainment'],
+            ].map(([time,desc],i)=><article className="ru-time-item" key={time}><span className="ru-time-dot">{String(i+1).padStart(2,'0')}</span><div><b>{time}</b><p>{desc}</p></div></article>)}
+          </div>
         </div>
         {Array.from({length:extraDays},(_,index)=>(
           <div className="ru-extra-day" key={index}>
-            <div className="ru-extra-day-head"><span className="ru-eyebrow">DAY {index+2} · FULL DAY AT TENT CITY</span><h3>A relaxed day of desert culture and experiences</h3><p>Keep the day flexible for the Tent City's scheduled activities, dining and an evening visit to the White Rann. Confirm activity access and transfer timings for your selected date.</p></div>
+            <div className="ru-extra-day-head"><span className="ru-eyebrow">DAY {index+2} · FULL DAY AT TENT CITY</span><h3>{index===0?'Discover more of the desert and its culture':'Take another day at your own pace'}</h3><p>{index===0?'Enjoy a full day to explore Tent City experiences, local crafts and the changing colours of the White Rann.':'Use your additional day for a slower desert escape, revisit favourite experiences or explore more of the region at your own pace.'} Activity access and sunset transfers are subject to the operating schedule on your selected date.</p></div>
             <div className="ru-departures">
-              <h4>Suggested day plan</h4>
-              <p><b>07:30 – 09:30</b><span>Breakfast</span></p>
-              <p><b>Morning</b><span>Leisure time and available Tent City activities, craft market and cultural experiences</span></p>
+              <h4>Day {index+2} suggested schedule</h4>
+              <p><b>07:30 – 09:30</b><span>Breakfast at the dining area</span></p>
+              <p><b>09:30 – 12:30</b><span>{index===0?'Explore Tent City facilities, craft market and available cultural activities':'Leisure time, optional experiences and local craft discoveries'}</span></p>
               <p><b>12:30 – 02:30</b><span>Lunch</span></p>
-              <p><b>Afternoon</b><span>Free time to enjoy the facilities or optional experiences available on the day</span></p>
+              <p><b>02:30 – 04:00</b><span>Relax, enjoy the facilities or choose an available activity</span></p>
               <p><b>04:00 – 05:00</b><span>High tea</span></p>
-              <p><b>Evening</b><span>Sunset Point / White Rann visit, subject to the operating schedule</span></p>
-              <p><b>Night</b><span>Dinner and Kutchi cultural performances</span></p>
+              <p><b>05:00 – 07:30</b><span>Sunset / White Rann visit and return, subject to the day's transfer schedule</span></p>
+              <p><b>07:30 PM onwards</b><span>Dinner followed by Kutchi cultural performances</span></p>
             </div>
           </div>
         ))}
-        <div className="ru-transfer ru-day-two"><div><span className="ru-eyebrow">DAY 2 · DEPARTURE</span><h3>A peaceful morning and return</h3><p>Enjoy a final morning at the Tent City before checkout and the return journey.</p></div><div className="ru-departures"><h4>Morning schedule</h4><p><b>06:00 – 06:30</b><span>Morning tea</span></p><p><b>06:30 – 07:30</b><span>Yoga session</span></p><p><b>07:30 – 09:30</b><span>Breakfast</span></p><p><b>09:30 onwards</b><span>Checkout</span></p>{stay !== '1' && <p><b>11:30 AM – 02:00 PM</b><span>Complimentary Smritivan Earthquake Museum sightseeing in Bhuj (approx. 2 hours); listed for the 2-night itinerary and closed Mondays. Confirm applicability for 3-night stays.</span></p>}</div></div>
+        <div className="ru-transfer ru-day-two"><div><span className="ru-eyebrow">DAY {String(departureDay).padStart(2,'0')} · DEPARTURE</span><h3>A peaceful morning and return</h3><p>Enjoy breakfast, complete checkout and begin your return journey from the Tent City.</p></div><div className="ru-departures"><h4>Departure morning schedule</h4><p><b>06:00 – 06:30</b><span>Morning tea</span></p><p><b>06:30 – 07:30</b><span>Yoga session</span></p><p><b>07:30 – 09:30</b><span>Breakfast</span></p><p><b>09:30 onwards</b><span>Checkout and departure transfers</span></p>{stay === '2' && <p><b>11:30 AM – 02:00 PM</b><span>Complimentary Smritivan Earthquake Museum sightseeing in Bhuj, subject to schedule and museum opening days (closed Mondays). Confirm this inclusion for your travel date.</span></p>}</div></div>
         <div className="ru-important"><Clock3 size={19}/><div><b>Transfer and check-in notes</b><p>Fixed transfer timings are subject to change. Complimentary transfers are not available after the listed departures; individual transfers can be requested at an additional charge. Early tent allotment is subject to availability.</p></div></div>
       </div>
     </section>
