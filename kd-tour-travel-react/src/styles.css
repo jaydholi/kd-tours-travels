@@ -2394,3 +2394,49 @@ a.reason { display: block; }
  .rann-package .ru-itinerary-summary{align-items:stretch;flex-direction:column}
  .rann-package .ru-itinerary-summary span{justify-content:center;border-radius:12px}
 }
+
+
+/* Final Rann Utsav polish: stronger hierarchy, responsive selected-rate feedback */
+.rann-package .ru-primary-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin-top:14px;padding:13px 22px;border:1px solid var(--tour-orange);border-radius:999px;background:var(--tour-orange);color:#21170f;font-size:12px;font-weight:900;letter-spacing:.015em;box-shadow:0 12px 28px #f4772130;transition:transform .2s ease,box-shadow .2s ease}
+.rann-package .ru-primary-cta:hover{transform:translateY(-2px);box-shadow:0 16px 34px #f4772140}
+.rann-package .ru-intro{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 88% 8%,var(--tour-accent-wash),transparent 42%),var(--surface)}
+.rann-package .ru-intro-copy{position:relative;z-index:1}
+.rann-package .ru-intro-copy h2{max-width:13ch}
+.rann-package .ru-feature-image{isolation:isolate}
+.rann-package .ru-night-grid figure{isolation:isolate}
+.rann-package .ru-gallery-grid{grid-template-columns:1.15fr .85fr}
+.rann-package .ru-gallery-card-wide{min-height:360px}
+.rann-package .ru-gallery-card:not(.ru-gallery-card-wide){min-height:360px}
+.rann-package .ru-selected-rate{margin-top:22px;padding:20px;border:1px solid var(--tour-accent-line);border-radius:18px;background:var(--surface);text-align:left;box-shadow:0 12px 30px #10151b08}
+.rann-package .ru-selected-rate-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.rann-package .ru-selected-rate-heading>span{display:inline-flex;align-items:center;gap:7px;color:var(--tour-orange-deep);font-size:10px;font-weight:950;letter-spacing:.13em}
+.rann-package .ru-selected-rate-heading>b{padding:8px 12px;border-radius:999px;background:var(--tour-accent-wash);color:var(--heading);font-size:10px;letter-spacing:.07em}
+.rann-package .ru-selected-rate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rann-package .ru-selected-rate-item{display:flex;min-width:0;flex-direction:column;gap:7px;padding:13px 14px;border:1px solid var(--tour-accent-line);border-radius:12px;background:var(--bg-alt)}
+.rann-package .ru-selected-rate-item>span{color:var(--muted);font-size:11px;line-height:1.45}
+.rann-package .ru-selected-rate-item>strong{color:var(--heading);font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rann-package .ru-selected-rate>p{margin-top:13px;color:var(--muted);font-size:10px;line-height:1.7}
+.rann-package .ru-stay-picker{scroll-margin-top:100px}
+.rann-package .ru-stay-options button{position:relative;border:1px solid var(--tour-accent-line);font-weight:850;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.rann-package .ru-stay-options button:hover{transform:translateY(-2px);border-color:var(--tour-orange)}
+.rann-package .ru-stay-options button.active{box-shadow:0 10px 24px #f4772130}
+.rann-package .ru-day-block,.rann-package .ru-extra-day,.rann-package .ru-transfer{box-shadow:0 14px 36px #10151b08}
+.rann-package .ru-time-item{align-items:start}
+.rann-package .ru-time-item:last-child{border-bottom:0}
+.rann-package .ru-faq-grid details{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.rann-package .ru-faq-grid details:hover{border-color:var(--tour-accent-line);box-shadow:0 12px 28px #10151b0c}
+:root[data-theme='dark'] .rann-package .ru-selected-rate{background:var(--surface);box-shadow:0 16px 38px #00000025}
+:root[data-theme='dark'] .rann-package .ru-selected-rate-item{background:var(--bg-alt)}
+@media(max-width:760px){
+ .rann-package .ru-gallery-grid{grid-template-columns:1fr}
+ .rann-package .ru-gallery-card-wide,.rann-package .ru-gallery-card:not(.ru-gallery-card-wide){min-height:260px}
+ .rann-package .ru-selected-rate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rann-package .ru-selected-rate-heading{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:420px){
+ .rann-package .ru-selected-rate{padding:14px}
+ .rann-package .ru-selected-rate-grid{grid-template-columns:1fr}
+ .rann-package .ru-selected-rate-item{flex-direction:row;align-items:center;justify-content:space-between}
+ .rann-package .ru-selected-rate-item>span{max-width:65%}
+ .rann-package .ru-selected-rate-item>strong{font-size:15px}
+}
