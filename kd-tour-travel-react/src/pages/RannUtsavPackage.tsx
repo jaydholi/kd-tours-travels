@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, BedDouble, CalendarDays, Check, Clock3, Moon, Utensils, Waves } from 'lucide-react';
+import { ArrowRight, BedDouble, CalendarDays, Check, Clock3, Moon, Music2, Sparkles, Utensils } from 'lucide-react';
 import { enquire, newTab } from '../data/site';
 
 const images = [
@@ -40,7 +40,7 @@ export default function RannUtsavPackage() {
           <h2>Rann Utsav — experience the <em>White Desert</em> of Kutch.</h2>
           <p>Step into the breathtaking White Rann, where endless stretches of sparkling salt desert create a landscape unlike anywhere else. During Rann Utsav, the region comes alive with folk music and dance, Kutchi cuisine, local handicrafts, luxury tent accommodation and memorable desert experiences.</p>
           <p>From spectacular sunsets to the full moon illuminating the salt flats, Rann Utsav brings together the culture, hospitality and natural beauty of Kutch.</p>
-          <a className="btn btn-green" href={enquire('Rann Utsav 2026–27 package')} {...newTab}>Plan my Rann Utsav stay</a>
+          <a className="ru-primary-cta" href={enquire('Rann Utsav 2026–27 package')} {...newTab}>Plan my Rann Utsav stay <ArrowRight size={16}/></a>
         </div>
         <figure className="ru-feature-image"><img src={images[1].src} alt={images[1].alt} loading="lazy"/><figcaption>The White Rann of Kutch</figcaption></figure>
       </div>
@@ -49,7 +49,7 @@ export default function RannUtsavPackage() {
     <section className="ru-night section">
       <div className="container ru-night-grid">
         <figure><img src={images[0].src} alt={images[0].alt} loading="lazy"/></figure>
-        <div><span className="ru-eyebrow">STAY UNDER THE DESERT SKY</span><h2>Stay close to the magic.</h2><p>Wake up to serene desert mornings and unwind in thoughtfully designed tent accommodation. Refined furnishings, warm hospitality and the atmosphere of the White Desert make the stay part of the experience.</p><div className="ru-pills"><span><Moon size={15}/> Moonlit desert</span><span><Utensils size={15}/> Kutchi cuisine</span><span><Waves size={15}/> Cultural experiences</span></div></div>
+        <div><span className="ru-eyebrow">STAY UNDER THE DESERT SKY</span><h2>Stay close to the magic.</h2><p>Wake up to serene desert mornings and unwind in thoughtfully designed tent accommodation. Refined furnishings, warm hospitality and the atmosphere of the White Desert make the stay part of the experience.</p><div className="ru-pills"><span><Moon size={15}/> Moonlit desert</span><span><Utensils size={15}/> Kutchi cuisine</span><span><Music2 size={15}/> Cultural experiences</span></div></div>
       </div>
     </section>
 
@@ -57,9 +57,8 @@ export default function RannUtsavPackage() {
       <div className="container">
         <SectionTitle eyebrow="A GLIMPSE OF KUTCH" title="More than a desert. A world of experiences." text="Explore the landscapes and festival atmosphere that make a Rann Utsav getaway memorable."/>
         <div className="ru-gallery-grid">
-          <figure className="ru-gallery-card ru-gallery-card-wide"><img src="/rann-kd.png" alt="Open desert landscape around the Rann of Kutch" loading="lazy"/><figcaption><b>The vast White Desert</b><span>Salt flats stretching to the horizon</span></figcaption></figure>
-          <figure className="ru-gallery-card"><img src="/RANN.jfif" alt="Rann Utsav landscape and festival setting" loading="lazy"/><figcaption><b>Festival atmosphere</b><span>Discover the spirit of Kutch</span></figcaption></figure>
-          <figure className="ru-gallery-card"><img src="/KALA-DUNGR.png" alt="Panoramic landscape of Kutch from Kala Dungar" loading="lazy"/><figcaption><b>Landscapes of Kutch</b><span>See the region beyond the salt flats</span></figcaption></figure>
+          <figure className="ru-gallery-card ru-gallery-card-wide"><img src="/KALA-DUNGR.png" alt="Panoramic view of Kutch from Kala Dungar" loading="lazy"/><figcaption><b>Beyond the White Rann</b><span>Discover Kutch from its panoramic highlands</span></figcaption></figure>
+          <figure className="ru-gallery-card"><img src="/RANN.jfif" alt="Rann Utsav festival setting in Kutch" loading="lazy"/><figcaption><b>The festival after sunset</b><span>Culture, colour and memorable evenings</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -99,12 +98,19 @@ export default function RannUtsavPackage() {
 
     <section className="section ru-itinerary">
       <div className="container">
-        <div className="ru-stay-picker">
+        <div className="ru-stay-picker" id="ru-duration-picker">
           <span className="ru-eyebrow">BUILD YOUR TENT CITY STAY</span>
           <h2>Choose your stay duration</h2>
           <p>Switch between the available package lengths to view the suggested day-by-day plan.</p>
           <div className="ru-stay-options" role="group" aria-label="Choose Rann Utsav stay duration">
             {([{value:'1',label:'1 Night / 2 Days'},{value:'2',label:'2 Nights / 3 Days'},{value:'3',label:'3 Nights / 4 Days'}] as const).map(option=><button type="button" key={option.value} className={stay===option.value?'active':''} aria-pressed={stay===option.value} onClick={()=>setStay(option.value)}>{option.label}</button>)}
+          </div>
+          <div className="ru-selected-rate" aria-live="polite">
+            <div className="ru-selected-rate-heading"><span><Sparkles size={15}/> YOUR SELECTED PACKAGE</span><b>{stay} {stay === '1' ? 'NIGHT' : 'NIGHTS'} · {departureDay} DAYS</b></div>
+            <div className="ru-selected-rate-grid">
+              {tariffs.map((item)=><div className="ru-selected-rate-item" key={item.name}><span>{item.name}</span><strong>{stay === '1' ? item.one : stay === '2' ? item.two : item.three}</strong></div>)}
+            </div>
+            <p>Listed tariff for your selected duration, based on the supplied rate sheet. Seasonal supplements, occupancy conditions and applicable taxes may change the final quote.</p>
           </div>
         </div>
         <div className="ru-transfer"><div><span className="ru-eyebrow">DAY 1 · ARRIVAL</span><h3>Bhuj to the Tent City, Dhordo</h3><p>Check-in begins from 12:30 PM. The Tent City is approximately 85 km from Bhuj, around 1 hour 45 minutes by road.</p></div><div className="ru-departures"><h4>Fixed transfer departures from Bhuj Airport / Railway Station</h4>{[['08:15 AM','Bhuj Airport and Railway Station'],['10:00 AM','Bhuj Airport and Railway Station'],['01:30 PM','Bhuj Airport and Railway Station'],['03:30 PM','Bhuj Airport and Railway Station']].map(([time,place])=><p key={time}><b>{time}</b><span>{place}</span></p>)}</div></div>
