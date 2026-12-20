@@ -2228,3 +2228,99 @@ a.reason { display: block; }
  .kutch-tour .kt-prices>article>h4:nth-of-type(2),
  .kutch-tour .kt-prices>article>.kt-scroll:nth-of-type(2){grid-column:1;grid-row:auto}
 }
+
+
+/* Rann Utsav page – refined premium layout and content alignment */
+.rann-package{--ru-radius:22px}
+.rann-package>.section{padding-block:clamp(58px,7vw,92px)}
+.rann-package .container{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.rann-package .ru-intro-grid,.rann-package .ru-night-grid{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(34px,6vw,88px)}
+.rann-package .ru-intro-copy{max-width:590px}
+.rann-package .ru-intro-copy h2{max-width:12ch;font-size:clamp(38px,5vw,64px);line-height:1.02}
+.rann-package .ru-intro-copy p{font-size:14px;line-height:1.9}
+.rann-package .ru-intro-copy .btn{min-height:48px;padding:13px 22px;border-radius:999px;background:var(--tour-orange);color:#21170f;font-weight:850;box-shadow:0 10px 26px #f4772128}
+.rann-package .ru-feature-image,.rann-package .ru-night-grid figure{border-radius:var(--ru-radius);box-shadow:0 24px 65px #10151b24}
+.rann-package .ru-feature-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#090d12a8);pointer-events:none}
+.rann-package .ru-feature-image figcaption{z-index:1;left:22px;bottom:22px;padding:11px 16px;border:1px solid #ffffff38;font-weight:750;letter-spacing:.04em}
+.rann-package .ru-night{position:relative;overflow:hidden}
+.rann-package .ru-night:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 82% 18%,#f4772128,transparent 44%);pointer-events:none}
+.rann-package .ru-night-grid{position:relative}
+.rann-package .ru-night-grid>div{max-width:570px}
+.rann-package .ru-night h2{font-size:clamp(34px,4.2vw,52px)}
+.rann-package .ru-night p{font-size:14px;line-height:1.9}
+.rann-package .ru-pills span{border-color:#ffffff35;background:#ffffff0b;padding:11px 15px}
+.rann-package .ru-heading{max-width:820px;margin-bottom:38px}
+.rann-package .ru-heading h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.04em}
+.rann-package .ru-heading p{font-size:14px;line-height:1.85}
+.rann-package .ru-season{min-height:58px;padding:16px 20px;border-radius:14px;background:var(--tour-accent-wash);font-size:13px}
+.rann-package .ru-season>svg{color:var(--tour-orange)}
+.rann-package .ru-table-wrap{border-radius:16px;box-shadow:0 12px 34px #10151b0a}
+.rann-package .ru-table{min-width:760px}
+.rann-package .ru-table th,.rann-package .ru-table td{padding:17px 20px}
+.rann-package .ru-table thead th{font-size:10px;text-transform:uppercase;letter-spacing:.09em}
+.rann-package .ru-table tbody tr{transition:background .18s ease}
+.rann-package .ru-table tbody tr:hover{background:var(--tour-accent-wash)}
+.rann-package .ru-tariff-notes{gap:13px 26px;margin:24px 0 28px}
+.rann-package .ru-tariff-notes p{padding:12px 14px;border:1px solid var(--tour-accent-line);border-radius:12px;background:var(--surface)}
+.rann-package .ru-tariff-notes svg{width:17px;height:17px}
+.rann-package .ru-surcharge{padding:26px;border-radius:18px;background:var(--surface)}
+.rann-package .ru-surcharge h3{font-size:21px;color:var(--heading)}
+.rann-package .ru-surcharge>p{line-height:1.8}
+.rann-package .ru-surcharge .ru-table-wrap{margin-top:16px}
+.rann-package .ru-surcharge>a{display:inline-flex;align-items:center;min-height:42px;margin-top:16px;padding:10px 16px;border-radius:999px;background:var(--tour-accent-wash);color:var(--heading);text-decoration:none}
+.rann-package .ru-fineprint{font-size:12px;line-height:1.8}
+.rann-package .ru-stay-picker{max-width:none;margin:0 auto 34px;padding:clamp(24px,4vw,38px);border:1px solid var(--tour-accent-line);border-radius:22px;background:linear-gradient(135deg,var(--tour-accent-wash),var(--surface) 68%);text-align:center}
+.rann-package .ru-stay-picker h2{font-size:clamp(30px,4vw,44px)}
+.rann-package .ru-stay-picker>p{max-width:620px;margin:0 auto;color:var(--muted);line-height:1.8}
+.rann-package .ru-stay-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.rann-package .ru-stay-options button{min-height:58px;width:100%;padding:13px 16px;border-radius:14px;background:var(--surface);box-shadow:0 5px 18px #10151b0a}
+.rann-package .ru-stay-options button.active{background:var(--tour-orange);border-color:var(--tour-orange);color:#21170f;box-shadow:0 10px 24px #f4772130}
+.rann-package .ru-transfer{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:28px;padding:clamp(22px,3vw,34px);border-radius:20px;box-shadow:0 12px 34px #10151b08}
+.rann-package .ru-transfer h3{font-size:clamp(23px,2.5vw,30px);line-height:1.15}
+.rann-package .ru-transfer>div:first-child>p{font-size:14px;line-height:1.85}
+.rann-package .ru-departures{border:1px solid var(--tour-accent-line);border-radius:15px}
+.rann-package .ru-departures h4{color:var(--heading);font-size:13px;letter-spacing:.02em}
+.rann-package .ru-departures p{align-items:flex-start;line-height:1.6}
+.rann-package .ru-timeline{max-width:960px;margin:38px auto 42px;padding:8px 0 8px 10px}
+.rann-package .ru-time-item{grid-template-columns:48px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--tour-accent-line)}
+.rann-package .ru-time-dot{width:40px;height:40px;background:var(--tour-accent-wash);border-color:var(--tour-accent-line)}
+.rann-package .ru-time-item b{font-size:13px;letter-spacing:.02em}
+.rann-package .ru-time-item p{font-size:13px;line-height:1.8}
+.rann-package .ru-extra-day{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:26px;margin:22px 0;padding:clamp(22px,3vw,32px);border-radius:20px;box-shadow:0 12px 34px #10151b08}
+.rann-package .ru-extra-day h3{font-size:clamp(22px,2.5vw,29px);line-height:1.18}
+.rann-package .ru-extra-day-head>p{font-size:13px;line-height:1.85}
+.rann-package .ru-day-two{margin-top:28px}
+.rann-package .ru-important{align-items:flex-start;margin-top:22px;padding:20px 22px;border:1px solid var(--tour-accent-line);border-left:4px solid var(--tour-orange);border-radius:14px;background:var(--tour-accent-wash)}
+.rann-package .ru-faq-grid{gap:14px}
+.rann-package .ru-faq-grid details{padding:21px 23px;border-radius:15px;transition:border-color .2s,box-shadow .2s}
+.rann-package .ru-faq-grid details[open]{box-shadow:0 12px 30px #10151b0d}
+.rann-package .ru-faq-grid summary{line-height:1.55}
+.rann-package .ru-faq-grid details p{line-height:1.85}
+:root[data-theme='dark'] .rann-package .ru-stay-picker{background:linear-gradient(135deg,#3b2418,var(--surface) 75%)}
+:root[data-theme='dark'] .rann-package .ru-tariff-notes p{background:var(--surface)}
+:root[data-theme='dark'] .rann-package .ru-table-wrap{box-shadow:0 14px 36px #00000024}
+@media(max-width:900px){
+ .rann-package .ru-intro-grid,.rann-package .ru-night-grid{gap:30px}
+ .rann-package .ru-extra-day{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .rann-package>.section{padding-block:52px}
+ .rann-package .container{width:min(100% - 32px,680px)}
+ .rann-package .ru-intro-grid,.rann-package .ru-night-grid{grid-template-columns:1fr}
+ .rann-package .ru-intro-copy{max-width:none}
+ .rann-package .ru-intro-copy h2{max-width:15ch}
+ .rann-package .ru-night-grid figure{order:0}
+ .rann-package .ru-feature-image{height:300px}
+ .rann-package .ru-tariff-notes{grid-template-columns:1fr}
+ .rann-package .ru-stay-options{grid-template-columns:1fr}
+ .rann-package .ru-transfer{grid-template-columns:1fr}
+ .rann-package .ru-extra-day{grid-template-columns:1fr;padding:20px}
+ .rann-package .ru-timeline{margin:26px auto}
+ .rann-package .ru-faq-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+ .rann-package .container{width:calc(100% - 26px)}
+ .rann-package .ru-intro-copy h2{font-size:36px}
+ .rann-package .ru-table th,.rann-package .ru-table td{padding:14px 15px}
+ .rann-package .ru-season{align-items:flex-start}
+}
