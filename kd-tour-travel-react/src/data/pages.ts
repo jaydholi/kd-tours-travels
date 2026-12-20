@@ -95,14 +95,17 @@ const extra: Record<string, Extra> = {
     note: 'Route, number of days and rates are confirmed with you when you enquire.',
   },
   'Nepal Yatra': {
-    slug: 'nepal-yatra', bg: '', headline: 'Nepal yatra travel arranged for you',
+    slug: 'nepal-yatra', bg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pashupatinath%20Temple%20-%20Kathmandu%2C%20Nepal.jpg?width=1280', headline: 'Nepal yatra travel arranged for you',
     intro: 'Yatra and tour travel to Nepal for families and groups, planned together with you before you leave.',
     goodFor: ['Family yatras', 'Group tours', 'Longer multi-day journeys', 'Travellers from Kutch and Gujarat'],
     share: ['Preferred dates', 'Number of travellers', 'Starting point', 'Places you wish to include'],
-    gallery: [],
+    gallery: [
+      { file: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pashupatinath%20Temple%20-%20Kathmandu%2C%20Nepal.jpg?width=1280', alt: 'Pashupatinath Temple on the banks of the Bagmati River in Kathmandu, Nepal' },
+      { file: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pashupatinath%20Temple%2C%20Kathmandu.jpg?width=960', alt: 'Pashupatinath Temple complex in Kathmandu, Nepal' },
+    ],
     highlights: { title: 'A Nepal yatra can include', items: ['Kathmandu as the base', 'Pashupatinath Temple on the Bagmati river', 'Other temples and sights, as you choose', 'Border and document guidance before you leave'] },
     places: ['pashupatinath-nepal'],
-    note: 'Route, days and rates are confirmed with you when you enquire. The photo is representative.',
+    note: 'Route, days and rates are confirmed with you when you enquire. Temple photographs: Wikimedia Commons (CC BY-SA); see image source links for photographer credits.',
   },
   'Chardham Yatra': {
     slug: 'chardham-yatra', bg: '/BADRINATH.png', headline: 'Chardham Yatra travel with a team that plans ahead',
