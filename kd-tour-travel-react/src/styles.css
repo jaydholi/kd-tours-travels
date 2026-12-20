@@ -2324,3 +2324,39 @@ a.reason { display: block; }
  .rann-package .ru-table th,.rann-package .ru-table td{padding:14px 15px}
  .rann-package .ru-season{align-items:flex-start}
 }
+
+
+/* Reference-led premium Rann Utsav content sections */
+.rann-package .ru-accommodations{background:linear-gradient(180deg,var(--bg-alt),var(--surface))}
+.rann-package .ru-stay-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rann-package .ru-stay-card{display:flex;min-width:0;flex-direction:column;padding:23px;border:1px solid var(--tour-accent-line);border-radius:19px;background:var(--surface);box-shadow:0 12px 32px #10151b08;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.rann-package .ru-stay-card:hover{transform:translateY(-5px);border-color:var(--tour-orange);box-shadow:0 20px 42px #10151b14}
+.rann-package .ru-stay-card-mark{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:22px;color:var(--tour-orange)}
+.rann-package .ru-stay-card-mark>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tour-accent-wash);color:var(--tour-orange);font-size:18px}
+.rann-package .ru-stay-card>small{color:var(--tour-orange-deep);font-size:9px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.rann-package .ru-stay-card h3{min-height:48px;margin:9px 0;color:var(--heading);font-size:19px;line-height:1.25;letter-spacing:-.02em}
+.rann-package .ru-stay-card>p{flex:1;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.rann-package .ru-stay-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;padding-top:15px;border-top:1px solid var(--tour-accent-line)}
+.rann-package .ru-stay-card-foot>b{color:var(--heading);font-size:13px;white-space:nowrap}
+.rann-package .ru-stay-card-foot>a{display:inline-flex;align-items:center;gap:5px;color:var(--tour-orange-deep);font-size:11px;font-weight:900;text-decoration:none;white-space:nowrap}
+.rann-package .ru-stay-disclaimer{margin:17px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+.rann-package .ru-enquiry-band{position:relative;overflow:hidden;padding:clamp(40px,6vw,68px) 0;background:linear-gradient(115deg,#171c27 0%,#29243a 58%,#503019 100%);color:#fff}
+.rann-package .ru-enquiry-band:after{content:"";position:absolute;width:420px;height:420px;right:-100px;top:-260px;border:1px solid #ff984f55;border-radius:50%;box-shadow:0 0 0 38px #ff984f0b,0 0 0 78px #ff984f08;pointer-events:none}
+.rann-package .ru-enquiry-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.rann-package .ru-enquiry-inner>div{max-width:680px}
+.rann-package .ru-enquiry-inner h2{margin:10px 0 12px;color:#fff;font-size:clamp(29px,4vw,45px);line-height:1.08;letter-spacing:-.04em}
+.rann-package .ru-enquiry-inner p{max-width:620px;margin:0;color:#e0dce4;font-size:13px;line-height:1.85}
+.rann-package .ru-enquiry-link{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 22px;border-radius:999px;background:var(--tour-orange);color:#21170f;font-size:12px;font-weight:900;text-decoration:none;box-shadow:0 12px 30px #f4772135;transition:transform .2s ease,box-shadow .2s ease}
+.rann-package .ru-enquiry-link:hover{transform:translateY(-3px);box-shadow:0 16px 36px #f4772145}
+.rann-package .ru-intro-copy .ru-eyebrow,.rann-package .ru-night .ru-eyebrow{color:var(--tour-orange-deep)}
+.rann-package .ru-table tbody tr:hover{background:var(--tour-accent-wash)}
+.rann-package .ru-tariffs .ru-season{margin-bottom:18px}
+.rann-package .ru-faq{background:var(--bg-alt)}
+.rann-package .ru-faq-grid details{box-shadow:0 6px 22px #10151b06}
+@media(max-width:1050px){.rann-package .ru-stay-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .rann-package .ru-enquiry-inner{align-items:flex-start;flex-direction:column;gap:22px}
+ .rann-package .ru-enquiry-link{width:100%}
+ .rann-package .ru-stay-card{padding:19px}
+}
+@media(max-width:480px){.rann-package .ru-stay-cards{grid-template-columns:1fr}.rann-package .ru-stay-card h3{min-height:0}}
