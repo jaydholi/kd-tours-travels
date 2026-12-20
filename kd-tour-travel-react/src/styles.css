@@ -2360,3 +2360,37 @@ a.reason { display: block; }
  .rann-package .ru-stay-card{padding:19px}
 }
 @media(max-width:480px){.rann-package .ru-stay-cards{grid-template-columns:1fr}.rann-package .ru-stay-card h3{min-height:0}}
+
+
+/* Rann Utsav duration-driven itinerary and destination image gallery */
+.rann-package .ru-gallery{background:var(--bg-alt)}
+.rann-package .ru-gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;align-items:stretch}
+.rann-package .ru-gallery-card{position:relative;isolation:isolate;min-height:280px;overflow:hidden;border-radius:20px;background:var(--surface);box-shadow:0 18px 42px #10151b18}
+.rann-package .ru-gallery-card-wide{min-height:340px}
+.rann-package .ru-gallery-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.rann-package .ru-gallery-card:hover img{transform:scale(1.055)}
+.rann-package .ru-gallery-card:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#080b12d9);z-index:0}
+.rann-package .ru-gallery-card figcaption{position:absolute;z-index:1;right:20px;bottom:19px;left:20px;display:flex;flex-direction:column;gap:4px;color:#fff}
+.rann-package .ru-gallery-card figcaption b{font-size:16px;letter-spacing:-.02em}
+.rann-package .ru-gallery-card figcaption span{color:#f0edf0;font-size:11px}
+.rann-package .ru-itinerary-summary{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 auto 24px}
+.rann-package .ru-itinerary-summary span{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--tour-accent-line);border-radius:999px;background:var(--surface);color:var(--heading);font-size:12px;font-weight:800}
+.rann-package .ru-itinerary-summary svg{color:var(--tour-orange)}
+.rann-package .ru-day-block{margin:0 auto 26px;padding:clamp(20px,3vw,32px);border:1px solid var(--tour-accent-line);border-radius:22px;background:var(--surface);box-shadow:0 14px 36px #10151b08}
+.rann-package .ru-day-heading{display:flex;align-items:flex-start;gap:17px;padding-bottom:18px;border-bottom:1px solid var(--tour-accent-line)}
+.rann-package .ru-day-heading>span{display:grid;place-items:center;flex:none;min-width:66px;height:38px;padding:0 10px;border-radius:999px;background:var(--tour-orange);color:#21170f;font-size:10px;font-weight:950;letter-spacing:.08em}
+.rann-package .ru-day-heading h3{color:var(--heading);font-size:clamp(20px,2.5vw,27px);line-height:1.2}
+.rann-package .ru-day-heading p{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.7}
+.rann-package .ru-day-block .ru-timeline{max-width:none;margin:10px 0 0;padding:0}
+.rann-package .ru-extra-day{margin:0 0 20px}
+.rann-package .ru-extra-day .ru-eyebrow{display:inline-block;margin-bottom:6px}
+.rann-package .ru-day-two{margin-top:0}
+@media(max-width:900px){.rann-package .ru-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rann-package .ru-gallery-card-wide{grid-column:1/-1;min-height:300px}}
+@media(max-width:600px){
+ .rann-package .ru-gallery-grid{grid-template-columns:1fr}
+ .rann-package .ru-gallery-card,.rann-package .ru-gallery-card-wide{grid-column:auto;min-height:250px}
+ .rann-package .ru-day-heading{gap:12px}
+ .rann-package .ru-day-heading>span{min-width:58px}
+ .rann-package .ru-itinerary-summary{align-items:stretch;flex-direction:column}
+ .rann-package .ru-itinerary-summary span{justify-content:center;border-radius:12px}
+}
