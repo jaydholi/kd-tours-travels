@@ -22,6 +22,7 @@ const serviceImages: Record<string, { src: string; alt: string }> = {
   'chhapaiya-yatra': { src: '/CHAPPIYA.png', alt: 'Chhapaiya Dham temple' },
   'chardham-yatra': { src: '/BADRINATH.png', alt: 'Badrinath temple in the Himalayas' },
   'group-booking': { src: '/tempo-traveller-kd.png', alt: 'Group travel vehicle' },
+  'nepal-yatra': { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pashupatinath%20Temple%20-%20Kathmandu%2C%20Nepal.jpg?width=1280', alt: 'Pashupatinath Temple in Kathmandu, Nepal' },
 };
 type ServiceFilter = typeof filters[number];
 
@@ -103,7 +104,7 @@ export default function ServicesIndex() {
                   <article className="services-directory-card" key={service.slug}>
                     <Link className="services-card-visual" to={servicePath(service.title)} aria-label={`View ${service.title} details`}>
                       <span className="services-card-index">KD JOURNEYS <b>{String(index + 1).padStart(2, '0')}</b></span>
-                      {serviceImages[service.slug] ? <img className={`services-card-photo ${['car-rental', 'self-drive-car', 'tempo-traveller', 'force-urbania', 'mini-bus', 'one-way-taxi', 'group-booking'].includes(service.slug) ? 'is-vehicle-photo' : 'is-destination-photo'}`} src={serviceImages[service.slug].src} alt={serviceImages[service.slug].alt} loading="lazy" /> : service.slug === 'nepal-yatra' ? <div className="services-card-placeholder services-nepal-placeholder"><Mountain size={54} strokeWidth={1.15}/><span>NEPAL YATRA</span><small>Kathmandu · Himalayan pilgrimage</small></div> : <Vehicle kind={service.art} label={service.title} />}
+                      {serviceImages[service.slug] ? <img className={`services-card-photo ${['car-rental', 'self-drive-car', 'tempo-traveller', 'force-urbania', 'mini-bus', 'one-way-taxi', 'group-booking'].includes(service.slug) ? 'is-vehicle-photo' : 'is-destination-photo'}`} src={serviceImages[service.slug].src} alt={serviceImages[service.slug].alt} loading="lazy" /> : <Vehicle kind={service.art} label={service.title} />}
                       <span className="services-card-visual-caption">{categoryFor(service.title)}</span>
                       <span className="services-card-visual-arrow"><ArrowUpRight size={19} /></span>
                     </Link>
