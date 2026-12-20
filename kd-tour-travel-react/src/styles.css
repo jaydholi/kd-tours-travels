@@ -2440,3 +2440,69 @@ a.reason { display: block; }
  .rann-package .ru-selected-rate-item>span{max-width:65%}
  .rann-package .ru-selected-rate-item>strong{font-size:15px}
 }
+
+
+/* Rann Utsav Day 01: convert the long vertical timeline into a premium 3-column activity grid */
+.rann-package .ru-day-block .ru-timeline{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  max-width:none;
+  margin:22px 0 0;
+  padding:0;
+}
+.rann-package .ru-day-block .ru-time-item{
+  position:relative;
+  display:flex;
+  min-width:0;
+  min-height:142px;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:13px;
+  padding:18px;
+  overflow:hidden;
+  border:1px solid var(--tour-accent-line);
+  border-radius:16px;
+  background:linear-gradient(145deg,var(--surface),var(--bg-alt));
+  box-shadow:0 8px 22px #10151b08;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.rann-package .ru-day-block .ru-time-item:hover{
+  transform:translateY(-3px);
+  border-color:var(--tour-orange);
+  box-shadow:0 15px 30px #10151b12;
+}
+.rann-package .ru-day-block .ru-time-dot{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  flex:none;
+  border:0;
+  border-radius:11px;
+  background:var(--tour-accent-wash);
+  color:var(--tour-orange-deep);
+  font-size:11px;
+  font-weight:950;
+}
+.rann-package .ru-day-block .ru-time-item>div{min-width:0}
+.rann-package .ru-day-block .ru-time-item b{
+  display:block;
+  color:var(--heading);
+  font-size:12px;
+  line-height:1.5;
+  letter-spacing:.015em;
+}
+.rann-package .ru-day-block .ru-time-item p{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.65;
+}
+@media(max-width:900px){
+ .rann-package .ru-day-block .ru-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .rann-package .ru-day-block .ru-timeline{grid-template-columns:1fr;gap:10px}
+ .rann-package .ru-day-block .ru-time-item{min-height:0;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:12px;padding:14px}
+}
