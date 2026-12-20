@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, CheckCircle2, Compass, MapPinned, MessageCircle, Search, ShieldCheck, Sparkles, UsersRound, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Compass, MapPinned, MessageCircle, Mountain, Search, ShieldCheck, Sparkles, UsersRound, X } from 'lucide-react';
 import { servicePages, servicePath } from '../data/pages';
 import { enquire, newTab } from '../data/site';
 import usePageMeta from '../hooks/usePageMeta';
@@ -103,7 +103,7 @@ export default function ServicesIndex() {
                   <article className="services-directory-card" key={service.slug}>
                     <Link className="services-card-visual" to={servicePath(service.title)} aria-label={`View ${service.title} details`}>
                       <span className="services-card-index">KD JOURNEYS <b>{String(index + 1).padStart(2, '0')}</b></span>
-                      {serviceImages[service.slug] ? <img className="services-card-photo" src={serviceImages[service.slug].src} alt={serviceImages[service.slug].alt} loading="lazy" /> : <Vehicle kind={service.art} label={service.title} />}
+                      {serviceImages[service.slug] ? <img className={`services-card-photo ${['car-rental', 'self-drive-car', 'tempo-traveller', 'force-urbania', 'mini-bus', 'one-way-taxi', 'group-booking'].includes(service.slug) ? 'is-vehicle-photo' : 'is-destination-photo'}`} src={serviceImages[service.slug].src} alt={serviceImages[service.slug].alt} loading="lazy" /> : service.slug === 'nepal-yatra' ? <div className="services-card-placeholder services-nepal-placeholder"><Mountain size={54} strokeWidth={1.15}/><span>NEPAL YATRA</span><small>Kathmandu · Himalayan pilgrimage</small></div> : <Vehicle kind={service.art} label={service.title} />}
                       <span className="services-card-visual-caption">{categoryFor(service.title)}</span>
                       <span className="services-card-visual-arrow"><ArrowUpRight size={19} /></span>
                     </Link>
