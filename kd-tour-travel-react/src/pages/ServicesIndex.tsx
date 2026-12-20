@@ -9,6 +9,20 @@ import Vehicle from '../components/common/Vehicle';
 import Faq from '../components/common/Faq';
 
 const filters = ['All services', 'Vehicle & transfers', 'Tours & experiences', 'Pilgrimage & groups'] as const;
+
+const serviceImages: Record<string, { src: string; alt: string }> = {
+  'car-rental': { src: '/swift-kd.png', alt: 'KD Tours car rental sedan' },
+  'self-drive-car': { src: '/innova-kd.png', alt: 'Car for self-drive and road trips' },
+  'tempo-traveller': { src: '/tempo-traveller-kd.png', alt: 'Tempo Traveller for group journeys' },
+  'force-urbania': { src: '/urbania-kd.png', alt: 'Force Urbania premium group vehicle' },
+  'mini-bus': { src: '/minibus-kd.png', alt: 'Mini bus for group transport' },
+  'one-way-taxi': { src: '/swift-kd.png', alt: 'KD Tours one-way taxi sedan' },
+  'kutch-tour-package': { src: '/WHITE-RANN.png', alt: 'White Rann salt desert in Kutch' },
+  'rann-utsav-booking': { src: '/RANN.jfif', alt: 'Great Rann of Kutch during festival season' },
+  'chhapaiya-yatra': { src: '/CHAPPIYA.png', alt: 'Chhapaiya Dham temple' },
+  'chardham-yatra': { src: '/BADRINATH.png', alt: 'Badrinath temple in the Himalayas' },
+  'group-booking': { src: '/tempo-traveller-kd.png', alt: 'Group travel vehicle' },
+};
 type ServiceFilter = typeof filters[number];
 
 function categoryFor(title: string): Exclude<ServiceFilter, 'All services'> {
@@ -33,7 +47,7 @@ export default function ServicesIndex() {
 
   return (
     <main id="main" className="services-directory">
-      <PageHero title="A better way to get there." lead="From a local ride around Bhuj to a thoughtfully planned Kutch escape or group yatra, find the service that fits your journey." bg="White Rann Longview.jpg" trail={[{ label: 'Services' }]} />
+      <PageHero title="A better way to get there." lead="From a local ride around Bhuj to a thoughtfully planned Kutch escape or group yatra, find the service that fits your journey." bg="/WHITE-RANN.png" trail={[{ label: 'Services' }]} />
 
       <section className="services-trustbar" aria-label="KD Tours and Travels service highlights">
         <div className="container services-trustbar-inner">
@@ -89,7 +103,7 @@ export default function ServicesIndex() {
                   <article className="services-directory-card" key={service.slug}>
                     <Link className="services-card-visual" to={servicePath(service.title)} aria-label={`View ${service.title} details`}>
                       <span className="services-card-index">KD JOURNEYS <b>{String(index + 1).padStart(2, '0')}</b></span>
-                      <Vehicle kind={service.art} label={service.title} />
+                      {serviceImages[service.slug] ? <img className="services-card-photo" src={serviceImages[service.slug].src} alt={serviceImages[service.slug].alt} loading="lazy" /> : <Vehicle kind={service.art} label={service.title} />}
                       <span className="services-card-visual-caption">{categoryFor(service.title)}</span>
                       <span className="services-card-visual-arrow"><ArrowUpRight size={19} /></span>
                     </Link>
