@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarDays, Check, Clock3, Moon, Utensils, Waves } from 'lucide-react';
+import { ArrowRight, BedDouble, CalendarDays, Check, Clock3, Moon, Utensils, Waves } from 'lucide-react';
 import { enquire, newTab } from '../data/site';
 
 const images = [
@@ -54,12 +54,34 @@ export default function RannUtsavPackage() {
 
     <section className="section ru-tariffs" id="rann-utsav-tariffs">
       <div className="container">
-        <SectionTitle eyebrow="2026–27 SEASON" title="Choose your Rann Utsav stay" text="Published package tariff supplied for 23 October 2026 to 4 March 2027. Rates are in INR per person, excluding taxes."/>
+        <SectionTitle eyebrow="2026–27 SEASON" title="Clear pricing for your desert stay" text="Explore the supplied accommodation tariffs and seasonal supplements. Rates are in INR per person, excluding applicable taxes; final availability and date-wise pricing must be reconfirmed."/>
         <div className="ru-season"><CalendarDays size={18}/> 23 October 2026 – 4 March 2027 <span>Peak-date surcharges may apply</span></div>
         <div className="ru-table-wrap"><table className="ru-table"><thead><tr><th>Accommodation</th><th>1 night</th><th>2 nights</th><th>3 nights</th><th>Extra mattress / night</th></tr></thead><tbody>{tariffs.map((t)=><tr key={t.name}><th>{t.name}</th><td>{t.one}</td><td>{t.two}</td><td>{t.three}</td><td>{t.extra}</td></tr>)}</tbody></table></div>
         <div className="ru-tariff-notes"><p><Check size={16}/> Rates are exclusive of applicable taxes.</p><p><Check size={16}/> Children below 6 years are complimentary.</p><p><Check size={16}/> Single occupancy is charged at 75% of the double-occupancy cost.</p><p><Check size={16}/> Suite rates are shown for the stated occupancy: Darbari Suite (4 guests) and Rajwadi Suite (2 guests).</p></div>
         <div className="ru-surcharge"><h3>Additional seasonal tariff</h3><p>Extra per-person charges listed on the supplied tariff sheet, in addition to the base accommodation tariff:</p><div className="ru-table-wrap"><table className="ru-table"><thead><tr><th>Season / date category</th><th>1 night</th><th>2 nights</th><th>3 nights</th><th>Extra mattress / night</th></tr></thead><tbody><tr><th>Oct, Nov, Feb &amp; Mar full moon / Diwali; Dec &amp; Jan excluding full moon and Christmas</th><td>₹2,000</td><td>₹3,500</td><td>₹4,500</td><td>₹5,750 (tents / Deluxe AC); ₹4,750 (Non-AC)</td></tr><tr><th>Dec &amp; Jan peak dates / full moon</th><td>₹4,000</td><td>₹5,500</td><td>₹7,500</td><td>Confirm by date</td></tr></tbody></table></div><p className="ru-fineprint">The supplied second surcharge line refers to 19 Dec 2025–1 Jan 2026, which is outside the 2026–27 season shown above. Please confirm the updated 2026–27 date bands and mattress surcharge before payment.</p><a href={enquire('Rann Utsav 2026–27 tariff and surcharge confirmation')} {...newTab}>Ask for date-wise final tariff ↗</a></div>
         <p className="ru-fineprint">All prices and availability should be reconfirmed with the booking provider for the selected dates and occupancy before confirmation.</p>
+      </div>
+    </section>
+
+    <section className="section ru-accommodations" id="rann-utsav-stays">
+      <div className="container">
+        <SectionTitle eyebrow="STAY YOUR WAY" title="Find your place in the White Desert" text="Choose the accommodation style that suits your trip. The final room category and occupancy are confirmed against availability for your dates."/>
+        <div className="ru-stay-cards">
+          {[
+            {name:'Super Premium Tent',tag:'Elevated comfort',desc:'A more indulgent tent-city stay for guests who want extra comfort during their desert escape.',price:'From ₹9,900',icon:'✦'},
+            {name:'Premium Tent',tag:'A refined favourite',desc:'A comfortable base for enjoying the White Rann, cultural evenings and Tent City experiences.',price:'From ₹8,900',icon:'✧'},
+            {name:'Deluxe AC Swiss Cottage',tag:'Comfort essentials',desc:'A practical air-conditioned cottage option for a relaxed stay close to the festival atmosphere.',price:'From ₹7,900',icon:'◇'},
+            {name:'Non-AC Swiss Cottage',tag:'Simple desert stay',desc:'A simpler accommodation choice for travellers who want to focus on the destination and experiences.',price:'From ₹5,900',icon:'⌂'}
+          ].map((item)=><article className="ru-stay-card" key={item.name}><div className="ru-stay-card-mark"><BedDouble size={21}/><span>{item.icon}</span></div><small>{item.tag}</small><h3>{item.name}</h3><p>{item.desc}</p><div className="ru-stay-card-foot"><b>{item.price}</b><a href={enquire('Rann Utsav – '+item.name)} {...newTab}>Enquire <ArrowRight size={14}/></a></div></article>)}
+        </div>
+        <p className="ru-stay-disclaimer">Starting prices are indicative per person for the 1-night package, based on the supplied tariff. Taxes, occupancy rules and date-wise surcharges apply. Please confirm the final quote before booking.</p>
+      </div>
+    </section>
+
+    <section className="ru-enquiry-band">
+      <div className="container ru-enquiry-inner">
+        <div><span className="ru-eyebrow">MAKE IT YOUR DESERT ESCAPE</span><h2>Let’s plan your Rann Utsav journey.</h2><p>Share your travel dates, group size and preferred stay. Our team can help you check accommodation, transfers and the applicable seasonal tariff.</p></div>
+        <a className="ru-enquiry-link" href={enquire('Rann Utsav 2026–27 – availability and package enquiry')} {...newTab}>Enquire about your stay <ArrowRight size={17}/></a>
       </div>
     </section>
 
@@ -107,7 +129,7 @@ export default function RannUtsavPackage() {
     </section>
 
     <section className="section ru-faq">
-      <div className="container"><SectionTitle eyebrow="GOOD TO KNOW" title="Rann Utsav package FAQs"/><div className="ru-faq-grid">{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div>
+      <div className="container"><SectionTitle eyebrow="PLAN WITH CONFIDENCE" title="Frequently asked questions" text="A few useful details to help you prepare for your stay at the White Desert."/><div className="ru-faq-grid">{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div>
     </section>
   </div>;
 }
