@@ -102,7 +102,7 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
             )}
             {page.gallery && (
               <ul className="gal">
-                {page.gallery.map((g) => { const ph = g.file.startsWith('/') ? { src: g.file, credit: '' } : photo(g.file, 900); return (
+                {page.gallery.map((g) => { const ph = g.file.startsWith('/') || g.file.startsWith('http') ? { src: g.file, credit: '' } : photo(g.file, 900); return (
                   <li key={g.file}><figure><Photo src={ph.src} alt={g.alt} /></figure></li>
                 ); })}
               </ul>
