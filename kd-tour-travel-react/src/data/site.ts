@@ -87,7 +87,7 @@ export const vehiclePhotos: { fleet: Partial<Record<VehicleKind, VehiclePhoto>> 
     // The SUV category uses the available KD Innova fleet photo.
     suv: { src: '/innova-kd.png' },
     urbania: { src: '/urbania-kd.png' },
-    bus: { src: '/minibus-kd.png' },
+    bus: { src: '/mini-bus.png' },
     traveller: { src: '/tempo-traveller-kd.png' },
   },
 };
