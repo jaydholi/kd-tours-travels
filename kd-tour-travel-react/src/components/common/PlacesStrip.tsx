@@ -1,17 +1,51 @@
 import { Link, useLocation } from 'react-router-dom';
-import { destinations, nepalDestinations, chhapaiyaDestinations, photo } from '../../data/site';
+import { destinations, nepalDestinations, chhapaiyaDestinations } from '../../data/site';
 import Photo from './Photo';
 
 
 const chardhamDestinations = [
-  { title: 'Yamunotri Temple', ...photo('Yamunotri Temple Uttarakhand.jpg'), alt: 'Yamunotri Temple in the Garhwal Himalayas' },
-  { title: 'Gangotri Temple', ...photo('Gangotri Temple Uttarakhand.jpg'), alt: 'Gangotri Temple in Uttarakhand' },
-  { title: 'Kedarnath Temple', ...photo('Kedarnath Temple Uttarakhand.jpg'), alt: 'Kedarnath Temple with Himalayan peaks behind it' },
-  { title: 'Badrinath Temple', ...photo('Badrinath Temple Uttarakhand.jpg'), alt: 'Badrinath Temple in Uttarakhand' },
-  { title: 'Mana Village', ...photo('Mana village Uttarakhand.jpg'), alt: 'Mana village near Badrinath in Uttarakhand' },
-  { title: 'Rishikesh', ...photo('Lakshman Jhula Rishikesh.jpg'), alt: 'Ganges river and suspension bridge in Rishikesh' },
-  { title: 'Haridwar', ...photo('Har Ki Pauri Haridwar.jpg'), alt: 'Har Ki Pauri ghat on the Ganges in Haridwar' },
-];
+  {
+    title: 'Yamunotri Temple',
+    src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yamunotri%20shrine.jpg?width=1600',
+    credit: 'https://commons.wikimedia.org/wiki/File:Yamunotri_shrine.jpg',
+    alt: 'Yamunotri shrine in the Garhwal Himalayas',
+  },
+  {
+    title: 'Gangotri Temple',
+    src: 'https://topplacesindia.com/img/attractions/uttarakhand/gangotri-temple/gangotri-temple-hero.jpg',
+    credit: 'https://topplacesindia.com/states/uttarakhand/best-time-to-visit',
+    alt: 'White Gangotri Temple against the Himalayan mountains',
+  },
+  {
+    title: 'Kedarnath Temple',
+    src: 'https://www.tourmyholiday.com/pdf/1696918694krdar.jpg',
+    credit: 'https://www.tourmyholiday.com/seightdetail/A-Journey-to-the-Sacred-Abode-of-Lord-Shiva',
+    alt: 'Kedarnath Temple beneath snow-covered Himalayan peaks',
+  },
+  {
+    title: 'Badrinath Temple',
+    src: 'https://s7ap1.scene7.com/is/image/incredibleindia/badrinath-temple-badrinath-uttarakhand-hero?qlt=90&ts=1726646535454',
+    credit: 'https://www.incredibleindia.gov.in/en/uttarakhand/badrinath',
+    alt: 'Colourful entrance of Badrinath Temple in Uttarakhand',
+  },
+  {
+    title: 'Mana Village',
+    src: 'https://badrinathkedarnath.com/wp-content/uploads/2023/04/mmv.jpg',
+    credit: 'https://badrinathkedarnath.com/mana-village/',
+    alt: 'Mana village beneath the high Himalayan mountains',
+  },
+  {
+    title: 'Rishikesh',
+    src: 'https://images.squarespace-cdn.com/content/v1/54aa8731e4b0a068cec7600b/1649322535358-ZQSC0L28GVGWDPYVHE6S/IMG_2411.jpg',
+    credit: 'https://www.capetownretreats.co.za/blog/2022/4/7/welcome-to-the-yoga-capital-of-the-world',
+    alt: 'Suspension bridge across the Ganges in Rishikesh',
+  },
+  {
+    title: 'Haridwar',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Clock_Tower%2C_at_Har-ki-Pauri%2C_Haridwar.jpg/1600px-Clock_Tower%2C_at_Har-ki-Pauri%2C_Haridwar.jpg',
+    credit: 'https://commons.wikimedia.org/wiki/File:Clock_Tower,_at_Har-ki-Pauri,_Haridwar.jpg',
+    alt: 'Har Ki Pauri ghat and clock tower beside the Ganges in Haridwar',
+  },;
 
 /** Continuously moving destination marquee; duplicate set makes the loop seamless. */
 export default function PlacesStrip() {
