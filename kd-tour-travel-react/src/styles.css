@@ -2684,3 +2684,26 @@ a.reason { display: block; }
   object-fit: contain;
   background: var(--bg-alt);
 }
+
+
+/* Fleet vehicle photo areas stay pure white in every theme and section. */
+#fleet .stage,
+.fleet-premium-visual,
+.service-fleet-visual,
+.service-detail-page .service-detail-side .stage,
+.service-detail-page .detail-side:has(.vehicle-photo) .stage,
+.services-card-visual:has(.services-card-photo.is-vehicle-photo) {
+  background: #fff !important;
+}
+#fleet .stage .vehicle-photo,
+.fleet-premium-visual > .vehicle-photo,
+.service-fleet-visual > .vehicle-photo,
+.service-detail-page .service-detail-side .vehicle-photo,
+.service-detail-page .detail-side .stage .vehicle-photo,
+.services-card-visual .services-card-photo.is-vehicle-photo {
+  background: #fff !important;
+}
+.service-fleet-visual:before,
+.services-card-visual:has(.services-card-photo.is-vehicle-photo):before {
+  background: none !important;
+}
