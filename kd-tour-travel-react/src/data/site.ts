@@ -44,6 +44,15 @@ export const photo = (file: string, width?: number) => ({
 });
 
 
+export const nepalDestinations = [
+  { title: 'Pashupatinath Temple', ...photo('Pashupatinath Temple - Kathmandu, Nepal.jpg'), alt: 'Pashupatinath Temple beside the Bagmati River in Kathmandu', text: 'Nepal’s revered Shiva temple and an essential spiritual stop in Kathmandu.' },
+  { title: 'Boudhanath Stupa', ...photo('Boudhanath Temple Kathmandu.jpg'), alt: 'Boudhanath Buddhist stupa in Kathmandu, Nepal', text: 'A landmark Buddhist stupa surrounded by prayer wheels, monasteries and local life.' },
+  { title: 'Pokhara & Phewa Lake', ...photo('Phewa Lake in Pokhara, Nepal.jpg'), alt: 'Phewa Lake with mountain reflections in Pokhara, Nepal', text: 'A relaxed lakeside city with boating, mountain views and beautiful scenery.' },
+  { title: 'Lumbini', ...photo('MayaDevi Temple, Lumbini.jpg'), alt: 'Maya Devi Temple in the sacred garden at Lumbini, Nepal', text: 'A peaceful Buddhist pilgrimage site traditionally recognised as the Buddha’s birthplace.' },
+  { title: 'Chitwan National Park', ...photo('Chitwan National Park.jpg'), alt: 'Landscape of Chitwan National Park in Nepal', text: 'Explore Nepal’s lowland nature, forests and wildlife with authorised local guides.' },
+  { title: 'Nagarkot', ...photo('Nagarkot Himalayas.jpg'), alt: 'Himalayan mountain range seen from Nagarkot, Nepal', text: 'A hilltop escape near Kathmandu known for sunrise and Himalayan panoramas on clear days.' },
+];
+
 export const destinations = [
   { title: 'Great Rann of Kutch', src: '/RANN.jfif', credit: '', alt: 'Aerial view of the Great Rann of Kutch', text: 'A vast salt marsh that defines the northern edge of Kutch.' },
   { title: 'White Desert', src: '/WHITE-RANN.png', credit: '', alt: 'White Desert salt flats of Kutch', text: 'Open salt stretching to the horizon, loved for sunsets and moonlit views.' },
