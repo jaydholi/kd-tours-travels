@@ -12,26 +12,26 @@ const chardhamDestinations = [
   },
   {
     title: 'Gangotri Temple',
-    src: 'https://topplacesindia.com/img/attractions/uttarakhand/gangotri-temple/gangotri-temple-hero.jpg',
-    credit: 'https://topplacesindia.com/states/uttarakhand/best-time-to-visit',
+    src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gangotri_temple_front_view_WTK20150915-IMG_0518.jpg?width=1400',
+    credit: 'https://commons.wikimedia.org/wiki/File:Gangotri_temple_front_view_WTK20150915-IMG_0518.jpg',
     alt: 'White Gangotri Temple against the Himalayan mountains',
   },
   {
     title: 'Kedarnath Temple',
-    src: 'https://www.tourmyholiday.com/pdf/1696918694krdar.jpg',
-    credit: 'https://www.tourmyholiday.com/seightdetail/A-Journey-to-the-Sacred-Abode-of-Lord-Shiva',
+    src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kedarnath_Temple.jpg?width=1400',
+    credit: 'https://commons.wikimedia.org/wiki/File:Kedarnath_Temple.jpg',
     alt: 'Kedarnath Temple beneath snow-covered Himalayan peaks',
   },
   {
     title: 'Badrinath Temple',
-    src: 'https://s7ap1.scene7.com/is/image/incredibleindia/badrinath-temple-badrinath-uttarakhand-hero?qlt=90&ts=1726646535454',
-    credit: 'https://www.incredibleindia.gov.in/en/uttarakhand/badrinath',
+    src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Badrinath_Temple.jpg?width=1400',
+    credit: 'https://commons.wikimedia.org/wiki/File:Badrinath_Temple.jpg',
     alt: 'Colourful entrance of Badrinath Temple in Uttarakhand',
   },
   {
     title: 'Mana Village',
-    src: 'https://badrinathkedarnath.com/wp-content/uploads/2023/04/mmv.jpg',
-    credit: 'https://badrinathkedarnath.com/mana-village/',
+    src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mana_Village_badrinath.jpg?width=1200',
+    credit: 'https://commons.wikimedia.org/wiki/File:Mana_Village_badrinath.jpg',
     alt: 'Mana village beneath the high Himalayan mountains',
   },
   {
@@ -45,7 +45,8 @@ const chardhamDestinations = [
     src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Clock_Tower%2C_at_Har-ki-Pauri%2C_Haridwar.jpg/1600px-Clock_Tower%2C_at_Har-ki-Pauri%2C_Haridwar.jpg',
     credit: 'https://commons.wikimedia.org/wiki/File:Clock_Tower,_at_Har-ki-Pauri,_Haridwar.jpg',
     alt: 'Har Ki Pauri ghat and clock tower beside the Ganges in Haridwar',
-  },;
+  },
+];
 
 /** Continuously moving destination marquee; duplicate set makes the loop seamless. */
 export default function PlacesStrip() {
