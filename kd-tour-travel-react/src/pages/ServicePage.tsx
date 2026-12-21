@@ -86,7 +86,7 @@ function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
           </div>
           <aside className="detail-side service-detail-side" aria-label="Service enquiry">
             <div className="service-detail-side-heading"><span>YOUR NEXT JOURNEY</span><h3>Let’s plan it together.</h3><p>Share a few details and our team can help with the next step.</p></div>
-            <div className="stage"><Vehicle kind={page.art} label={page.title} /></div>
+            <div className="stage">{page.slug === 'nepal-yatra' ? <img className="service-minibus-photo" src="/minibus-kd.png" alt="KD Tours mini bus for Nepal Yatra group travel" loading="lazy" /> : <Vehicle kind={page.art} label={page.title} />}</div>
             <p className="note">Images are representative. Availability is confirmed at enquiry.</p>
           </aside>
         </div>
