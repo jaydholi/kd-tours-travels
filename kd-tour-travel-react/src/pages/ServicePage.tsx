@@ -28,7 +28,7 @@ export function PackageDetail() {
 
 function DetailView({ page, pkg }: { page: ServicePageData; pkg?: boolean }) {
   usePageMeta(
-    page ? `${page.title} in Kutch | KD Tours & Travels` : 'KD Tours & Travels',
+    page ? (page.slug === 'nepal-yatra' ? 'Nepal Yatra Tour Packages | KD Tours & Travels' : `${page.title} in Kutch | KD Tours & Travels`) : 'KD Tours & Travels',
     page ? `${page.intro} Enquire with KD Tours & Travels, Meghpar – Kutch.` : '',
   );
   const others = pkg ? packageDetails.filter((p) => p.slug !== page.slug) : servicePages.filter((p) => p.slug !== page.slug).slice(0, 4);
