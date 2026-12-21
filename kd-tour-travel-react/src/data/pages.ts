@@ -101,7 +101,7 @@ const extra: Record<string, Extra> = {
     share: ['Preferred dates', 'Number of travellers', 'Starting point', 'Places you wish to include'],
     gallery: [
       { file: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pashupatinath%20Temple%20-%20Kathmandu%2C%20Nepal.jpg?width=1280', alt: 'Pashupatinath Temple on the banks of the Bagmati River in Kathmandu, Nepal' },
-      { file: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pashupatinath%20Temple%2C%20Kathmandu.jpg?width=960', alt: 'Pashupatinath Temple complex in Kathmandu, Nepal' },
+      { file: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pashupatinath%20Temple%2C%20Kathmandu%2C%20Nepal.jpg?width=1280', alt: 'Pashupatinath Temple complex in Kathmandu, Nepal' },
     ],
     highlights: { title: 'A Nepal yatra can include', items: ['Kathmandu as the base', 'Pashupatinath Temple on the Bagmati river', 'Other temples and sights, as you choose', 'Border and document guidance before you leave'] },
     places: ['pashupatinath-nepal'],
