@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { destinations, nepalDestinations, chhapaiyaDestinations } from '../../data/site';
+import { destinations, nepalDestinations, chhapaiyaDestinations, chardhamDestinations } from '../../data/site';
 import Photo from './Photo';
 
 /** Continuously moving destination marquee; duplicate set makes the loop seamless. */
@@ -7,7 +7,8 @@ export default function PlacesStrip() {
   const path = useLocation().pathname.replace(/\/$/, '');
   const isNepalYatra = path === '/services/nepal-yatra';
   const isChhapaiyaYatra = path === '/services/chhapaiya-yatra';
-  const places = isNepalYatra ? nepalDestinations : isChhapaiyaYatra ? chhapaiyaDestinations : destinations;
+  const isChardhamYatra = path === '/services/chardham-yatra';
+  const places = isNepalYatra ? nepalDestinations : isChhapaiyaYatra ? chhapaiyaDestinations : isChardhamYatra ? chardhamDestinations : destinations;
   return (
     <section className="section places-strip-section" aria-labelledby="places-title">
       <div className="container">
@@ -16,7 +17,7 @@ export default function PlacesStrip() {
           <p>Add a stop on the way. Tell us which places you would like to see.</p>
         </header>
       </div>
-      <div className="places-marquee" aria-label={isNepalYatra ? "Nepal destinations" : isChhapaiyaYatra ? "Chhapaiya and Ayodhya pilgrimage places" : "Kutch destinations"}>
+      <div className="places-marquee" aria-label={isNepalYatra ? "Nepal destinations" : isChhapaiyaYatra ? "Chhapaiya and Ayodhya pilgrimage places" : isChardhamYatra ? "Chardham Yatra destinations" : "Kutch destinations"}>
         <ul className="strip places-strip-track" aria-label={isNepalYatra ? "Nepal places moving from right to left" : isChhapaiyaYatra ? "Chhapaiya and Ayodhya places moving from right to left" : "Kutch places moving from right to left"}>
           {[...places, ...places].map((d, index) => (
             <li key={`${d.title}-${index}`} aria-hidden={index >= places.length}>
