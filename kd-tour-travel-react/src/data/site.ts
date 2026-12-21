@@ -53,6 +53,15 @@ export const nepalDestinations = [
   { title: 'Nagarkot', ...photo('Nagarkot Himalayas.jpg'), alt: 'Himalayan mountain range seen from Nagarkot, Nepal', text: 'A hilltop escape near Kathmandu known for sunrise and Himalayan panoramas on clear days.' },
 ];
 
+export const chhapaiyaDestinations = [
+  { title: 'Shree Swaminarayan Mandir', ...photo('Swaminarayan Ghanshyam Chappaiya.jpg'), alt: 'Swaminarayan pilgrimage site in Chhapaiya, Uttar Pradesh', text: 'The sacred temple at the birthplace of Bhagwan Swaminarayan in Chhapaiya.' },
+  { title: 'Ghanshyam Bhavan', ...photo('Swaminarayan Ghanshyam Chappaiya.jpg'), alt: 'Sacred birthplace associated with Ghanshyam Maharaj in Chhapaiya', text: 'Visit the revered birthplace memorial and learn about the early life of Ghanshyam Maharaj.' },
+  { title: 'Narayan Sarovar', ...photo('Narayan Sarovar Chhapaiya.jpg'), alt: 'Narayan Sarovar sacred pond at Chhapaiya', text: 'A sacred pond beside the temple associated with the childhood pastimes of Ghanshyam Maharaj.' },
+  { title: 'Meen Sarovar', ...photo('Meen Sarovar Chhapaiya.jpg'), alt: 'Meen Sarovar in Chhapaiya, Uttar Pradesh', text: 'A local pilgrimage stop connected with stories from Bhagwan Swaminarayan’s childhood.' },
+  { title: 'Hanuman Garhi, Ayodhya', ...photo('Hanuman Garhi Temple, a major religious site in Ayodhya utter pradesh.jpg'), alt: 'Hanuman Garhi Temple in Ayodhya, Uttar Pradesh', text: 'A well-known Hanuman shrine and popular pilgrimage stop in nearby Ayodhya.' },
+  { title: 'Saryu River & Ram Ki Paidi', ...photo('Saryu River Bank, Ayodhya, Faizabad, (U.P.), India..JPG'), alt: 'Saryu riverfront and ghats in Ayodhya', text: 'Spend time along Ayodhya’s sacred riverfront and visit its historic bathing ghats.' },
+];
+
 export const destinations = [
   { title: 'Great Rann of Kutch', src: '/RANN.jfif', credit: '', alt: 'Aerial view of the Great Rann of Kutch', text: 'A vast salt marsh that defines the northern edge of Kutch.' },
   { title: 'White Desert', src: '/WHITE-RANN.png', credit: '', alt: 'White Desert salt flats of Kutch', text: 'Open salt stretching to the horizon, loved for sunsets and moonlit views.' },
