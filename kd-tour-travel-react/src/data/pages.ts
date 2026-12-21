@@ -105,7 +105,7 @@ const extra: Record<string, Extra> = {
     ],
     highlights: { title: 'A Nepal yatra can include', items: ['Kathmandu as the base', 'Pashupatinath Temple on the Bagmati river', 'Other temples and sights, as you choose', 'Border and document guidance before you leave'] },
     places: ['pashupatinath-nepal'],
-    note: 'Route, days and rates are confirmed with you when you enquire. Temple photographs: Wikimedia Commons (CC BY-SA); see image source links for photographer credits.',
+    note: '',
   },
   'Chardham Yatra': {
     slug: 'chardham-yatra', bg: '/BADRINATH.png', headline: 'Chardham Yatra travel with a team that plans ahead',
