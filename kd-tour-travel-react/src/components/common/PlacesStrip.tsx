@@ -4,7 +4,7 @@ import Photo from './Photo';
 
 /** Continuously moving destination marquee; duplicate set makes the loop seamless. */
 export default function PlacesStrip() {
-  const isNepalYatra = useLocation().pathname.replace(/\\/$/, '') === '/services/nepal-yatra';
+  const isNepalYatra = useLocation().pathname.replace(/\/$/, '') === '/services/nepal-yatra';
   const places = isNepalYatra ? nepalDestinations : destinations;
   return (
     <section className="section places-strip-section" aria-labelledby="places-title">
@@ -18,8 +18,8 @@ export default function PlacesStrip() {
         <ul className="strip places-strip-track" aria-label={isNepalYatra ? "Nepal places moving from right to left" : "Kutch places moving from right to left"}>
           {[...places, ...places].map((d, index) => (
             <li key={`${d.title}-${index}`} aria-hidden={index >= places.length}>
-              <Link to="/destinations" tabIndex={index >= destinations.length ? -1 : 0}>
-                <div className="strip-photo"><Photo src={d.src} alt={index >= destinations.length ? '' : d.alt} /></div>
+              <Link to="/destinations" tabIndex={index >= places.length ? -1 : 0}>
+                <div className="strip-photo"><Photo src={d.src} alt={index >= places.length ? '' : d.alt} /></div>
                 <h3>{d.title}</h3>
               </Link>
             </li>
