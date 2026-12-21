@@ -2668,3 +2668,16 @@ a.reason { display: block; }
 @media(prefers-reduced-motion:reduce){
   #fleet .vehicle:hover .stage .vehicle-photo{transform:none}
 }
+
+
+/* Keep complete photos visible inside image frames instead of cropping them. */
+.strip-photo, .package-photo, .shots figure, .gal figure {
+  display: grid;
+  place-items: center;
+  background: var(--bg-alt);
+}
+.strip-photo .photo, .package-photo .photo, .shots figure .photo, .gal figure .photo,
+.tile .photo, .vehicle-photo, .service-minibus-photo {
+  object-fit: contain;
+  background: var(--bg-alt);
+}
