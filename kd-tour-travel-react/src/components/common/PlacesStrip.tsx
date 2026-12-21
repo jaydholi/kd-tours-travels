@@ -42,8 +42,8 @@ const chardhamDestinations = [
   },
   {
     title: 'Haridwar',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Clock_Tower%2C_at_Har-ki-Pauri%2C_Haridwar.jpg/1600px-Clock_Tower%2C_at_Har-ki-Pauri%2C_Haridwar.jpg',
-    credit: 'https://commons.wikimedia.org/wiki/File:Clock_Tower,_at_Har-ki-Pauri,_Haridwar.jpg',
+    src: 'https://upload.wikimedia.org/wikipedia/commons/1/11/Haridwar_Ganga_6.JPG',
+    credit: 'https://en.wikipedia.org/wiki/Hindu_genealogy_registers_at_Haridwar',
     alt: 'Har Ki Pauri ghat and clock tower beside the Ganges in Haridwar',
   },
 ];
