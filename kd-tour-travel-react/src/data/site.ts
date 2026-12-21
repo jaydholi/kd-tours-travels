@@ -63,15 +63,6 @@ export const chhapaiyaDestinations = [
 ];
 
 
-export const chardhamDestinations = [
-  { title: 'Yamunotri Temple', ...photo('Yamunotri Temple Uttarakhand.jpg'), alt: 'Yamunotri Temple in the Garhwal Himalayas', text: 'The source shrine of the Yamuna, set among the high Himalayan mountains.' },
-  { title: 'Gangotri Temple', ...photo('Gangotri Temple Uttarakhand.jpg'), alt: 'Gangotri Temple in Uttarakhand', text: 'A revered temple near the origin of the River Ganga.' },
-  { title: 'Kedarnath Temple', ...photo('Kedarnath Temple Uttarakhand.jpg'), alt: 'Kedarnath Temple with Himalayan peaks behind it', text: 'One of the twelve Jyotirlingas, surrounded by dramatic Himalayan scenery.' },
-  { title: 'Badrinath Temple', ...photo('Badrinath Temple Uttarakhand.jpg'), alt: 'Badrinath Temple in Uttarakhand', text: 'The sacred Vishnu temple on the banks of the Alaknanda River.' },
-  { title: 'Mana Village', ...photo('Mana village Uttarakhand.jpg'), alt: 'Mana village near Badrinath in Uttarakhand', text: 'A Himalayan village near the Indo-Tibetan border, with traditional sites and mountain views.' },
-  { title: 'Rishikesh', ...photo('Lakshman Jhula Rishikesh.jpg'), alt: 'Ganges river and suspension bridge in Rishikesh', text: 'A riverside spiritual town known for its ashrams, ghats and Ganga views.' },
-  { title: 'Haridwar', ...photo('Har Ki Pauri Haridwar.jpg'), alt: 'Har Ki Pauri ghat on the Ganges in Haridwar', text: 'A major pilgrimage city known for its sacred Ganga ghats and evening aarti.' },
-];
 
 export const destinations = [
   { title: 'Great Rann of Kutch', src: '/RANN.jfif', credit: '', alt: 'Aerial view of the Great Rann of Kutch', text: 'A vast salt marsh that defines the northern edge of Kutch.' },
