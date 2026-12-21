@@ -18,6 +18,11 @@ const guides: Record<string, Guide> = {
   'aina-mahal': { duration: '1–2 hours', timing: 'During the palace’s published visitor hours; verify before arrival.', experience: 'Explore the palace at an easy pace and pair it with nearby Bhuj heritage sights.', tip: 'Check opening days and ticket arrangements. Respect photography restrictions and heritage interiors.' },
   'vijay-vilas-palace': { duration: '2–3 hours', timing: 'Choose comfortable daylight hours and confirm visitor access.', experience: 'Combine the palace visit with Mandvi for a relaxed coastal day.', tip: 'Check current entry timings and photography rules. Carry water and sun protection for the outdoor areas.' },
   'pashupatinath-nepal': { duration: '1 day in Kathmandu', timing: 'Check temple schedules, local festivals and current travel conditions.', experience: 'Keep a dedicated visit window for the temple complex and plan other Kathmandu stops separately.', tip: 'Carry valid travel documents for the Nepal journey, dress respectfully and follow temple access rules.' },
+  'boudhanath-nepal': { duration: '2–3 hours', timing: 'Throughout the year; check local events and access before visiting.', experience: 'Combine the stupa walk with nearby monasteries and a relaxed Kathmandu sightseeing day.', tip: 'Walk clockwise around the stupa, dress respectfully and follow local photography guidance.' },
+  'pokhara-nepal': { duration: '1–2 days', timing: 'Clear-weather periods offer the best chance of mountain views; conditions vary by season.', experience: 'Enjoy Phewa Lake, the lakeside area and nearby viewpoints at an unhurried pace.', tip: 'Allow extra time for road transfers and check local weather before booking outdoor activities.' },
+  'lumbini-nepal': { duration: 'Half day to 1 day', timing: 'Throughout the year; check monastery and site access arrangements.', experience: 'Visit the Maya Devi Temple, sacred garden and international monastery zone.', tip: 'Dress respectfully, follow quiet-zone guidance and allow time for walking around the large site.' },
+  'chitwan-nepal': { duration: '2–3 days', timing: 'Wildlife and park activities vary by season and local conservation rules.', experience: 'Plan guided nature activities with authorised local operators and time to enjoy the park region.', tip: 'Wildlife sightings are not guaranteed. Follow guide instructions and keep a respectful distance from animals.' },
+  'nagarkot-nepal': { duration: 'Half day or 1 night', timing: 'Choose a forecast with clear skies for the best chance of Himalayan views.', experience: 'Stay overnight if you want to try for a sunrise view over the mountains.', tip: 'Mountain visibility depends on weather; carry a warm layer for early mornings.' },
   chhapaiya: { duration: '2–3 days including onward travel planning', timing: 'Coordinate with temple events, group dates and the wider journey.', experience: 'Allow time for darshan and the associated pilgrimage places without compressing the travel days.', tip: 'Confirm group size, accommodation, temple timings and the route before departure; keep essential medicines and documents handy.' },
   kedarnath: { duration: 'Multi-day yatra', timing: 'Only during the officially announced pilgrimage season; check weather and route advisories.', experience: 'Build in acclimatisation, registration and buffer time for the mountain journey and final trek/local transfer.', tip: 'Check official registration, health guidance, weather and route status. Pack warm layers, rain protection and sturdy walking footwear.' },
   badrinath: { duration: 'Multi-day yatra', timing: 'During the officially announced temple season; verify road and weather advisories.', experience: 'Plan the mountain drive with overnight breaks and enough time for darshan.', tip: 'Mountain roads can change quickly. Carry warm layers, personal medicines and keep buffer time in the itinerary.' },
@@ -26,7 +31,7 @@ const guides: Record<string, Guide> = {
 };
 
 function PlaceBlock({ p, i }: { p: Place; i: number }) {
-  const svc = ({ 'pashupatinath-nepal': 'Nepal Yatra', chhapaiya: 'Chhapaiya Dham Yatra', kedarnath: 'Chardham Yatra', badrinath: 'Chardham Yatra', gangotri: 'Chardham Yatra', yamunotri: 'Chardham Yatra' } as Record<string, string>)[p.id] ?? 'Kutch Tour Package';
+  const svc = ({ 'pashupatinath-nepal': 'Nepal Yatra', 'boudhanath-nepal': 'Nepal Yatra', 'pokhara-nepal': 'Nepal Yatra', 'lumbini-nepal': 'Nepal Yatra', 'chitwan-nepal': 'Nepal Yatra', 'nagarkot-nepal': 'Nepal Yatra', chhapaiya: 'Chhapaiya Dham Yatra', kedarnath: 'Chardham Yatra', badrinath: 'Chardham Yatra', gangotri: 'Chardham Yatra', yamunotri: 'Chardham Yatra' } as Record<string, string>)[p.id] ?? 'Kutch Tour Package';
   const guide = guides[p.id];
   return (
     <article className={i % 2 ? 'place place-full flip' : 'place place-full'} id={p.id}>
@@ -73,7 +78,7 @@ function PlaceBlock({ p, i }: { p: Place; i: number }) {
 }
 
 export default function DestinationsPage() {
-  usePageMeta('Destinations in Kutch and Yatra Places | KD Tours & Travels', 'Explore Kutch destinations and yatra places with curated trip guides, travel tips and itinerary planning by KD Tours & Travels.');
+  usePageMeta('Destinations in Kutch, Nepal and India | KD Tours & Travels', 'Explore Kutch destinations and Nepal and India yatra places with curated trip guides, travel tips and itinerary planning by KD Tours & Travels.');
   const kutch = places.filter((p) => p.group === 'kutch');
   const yatra = places.filter((p) => p.group === 'yatra');
   return (
